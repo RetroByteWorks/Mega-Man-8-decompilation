@@ -1,0 +1,10 @@
+{
+  "address": "0x80104c58",
+  "instruction_count": 0,
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/subsystem_object_movement_001/build/gcc-2.8.0-psx-o2-g0/main__MAIN__80104c58/main__MAIN__80104c58.o",
+  "reason": "[Errno 2] No such file or directory: './analysis/reconstruction_pipeline/historical_runs/subsystem_object_movement_001/build/gcc-2.8.0-psx-o2-g0/main__MAIN__80104c58/main__MAIN__80104c58.o'",
+  "relocation_count": 0,
+  "status": "blocked",
+  "unresolved_relocation_count": 0
+}

@@ -1,0 +1,106 @@
+{
+  "address": "0x801df478",
+  "candidate_sha256": "f144e90f0a13d9c63a3e657bf6d57e061d1a83ed51bf99e0e932114cf3b67831",
+  "instruction_count": 13,
+  "mismatch_count": 12,
+  "mismatches": [
+    {
+      "candidate": "0x90830051",
+      "mask": "0xffffffff",
+      "offset": 0,
+      "target": "0x90820051"
+    },
+    {
+      "candidate": "0x24a50000",
+      "mask": "0x0000ffff",
+      "offset": 8,
+      "target": "0x00021080"
+    },
+    {
+      "candidate": "0x00031880",
+      "mask": "0xffffffff",
+      "offset": 12,
+      "target": "0x3c01801e"
+    },
+    {
+      "candidate": "0x00651021",
+      "mask": "0xffffffff",
+      "offset": 16,
+      "target": "0x00220821"
+    },
+    {
+      "candidate": "0x24a50002",
+      "mask": "0xffffffff",
+      "offset": 20,
+      "target": "0x94231e54"
+    },
+    {
+      "candidate": "0x94420000",
+      "mask": "0xffffffff",
+      "offset": 24,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x00651821",
+      "mask": "0xffffffff",
+      "offset": 28,
+      "target": "0xa483000e"
+    },
+    {
+      "candidate": "0xa482000e",
+      "mask": "0xffffffff",
+      "offset": 32,
+      "target": "0x3c01801e"
+    },
+    {
+      "candidate": "0x94620000",
+      "mask": "0xffffffff",
+      "offset": 36,
+      "target": "0x00220821"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "offset": 40,
+      "target": "0x94221e56"
+    },
+    {
+      "candidate": "0xa4820012",
+      "mask": "0xffffffff",
+      "offset": 44,
+      "target": "0x03e00008"
+    },
+    {
+      "candidate": "0x8000003c",
+      "mask": "0xffffffff",
+      "offset": 48,
+      "target": "0xa4820012"
+    }
+  ],
+  "module": "STAGE0A",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/correction_004_007/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE0A__801df478/overlay__STAGE0A__801df478.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 4,
+      "section": ".rel.text",
+      "symbol": "DAT_801e1e54",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 8,
+      "section": ".rel.text",
+      "symbol": "DAT_801e1e54",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    }
+  ],
+  "status": "nonmatching",
+  "target_sha256": "bd5b6b56cfc0052f1892c703bf6a9af14f872acf48ca817d6001f559c372f971",
+  "unresolved_relocation_count": 0
+}

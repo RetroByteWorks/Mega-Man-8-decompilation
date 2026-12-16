@@ -1,0 +1,41 @@
+name: SLUS_004.53
+sha1: 51bd31fd7b71328e085c91c374667cb07f0640c9
+options:
+  basename: slus_004.53
+  target_path: <external SLUS_004.53>
+  elf_path: build/slus_004.53.elf
+  base_path: .
+  platform: psx
+  compiler: PSYQ
+  ld_script_path: slus_004.53.ld
+  ld_dependencies: True
+  find_file_boundaries: False
+  # Splat infers this working GP from the executable image. The PS-X header
+  # gp0 field itself is 0x00000000; keep those facts separate in psx_probe.json.
+  gp_value: 0x800F05E0
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  section_order: [".rodata", ".text", ".data", ".bss"]
+  symbol_addrs_path:
+    - symbol_addrs.txt
+  reloc_addrs_path:
+    - reloc_addrs.txt
+  extensions_path: tools/splat_ext
+  subalign: 2
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+segments:
+  - name: header
+    type: header
+    start: 0x0
+  - name: main
+    type: code
+    start: 0x800
+    vram: 0x800C0000
+    subsegments:
+      - [0x800, rodata, 800]
+      - [0x132C, asm, 132C]
+      - [0x18BE8, data, 18BE8]
+  - [0x113800]

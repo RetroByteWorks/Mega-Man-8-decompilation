@@ -1,0 +1,16 @@
+{
+  "compile_reused": 0,
+  "compile_work_seconds": 0.261151,
+  "elapsed_seconds": 0.422411,
+  "functions": 7,
+  "functions_per_second": 16.571539,
+  "manifest": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_object_movement_001.csv",
+  "object_work_seconds": 0.0,
+  "profile_id": "gcc-2.8.0-psx-o2-g0",
+  "resolve_symbols": true,
+  "reuse_enabled": true,
+  "status": {
+    "nonmatching": 7
+  },
+  "workers": 4
+}

@@ -1,0 +1,16 @@
+{
+  "compile_reused": 0,
+  "compile_work_seconds": 4.459422,
+  "elapsed_seconds": 5.699717,
+  "functions": 25,
+  "functions_per_second": 4.386183,
+  "manifest": "./analysis/reconstruction_pipeline/manual_batch_004_manifest.csv",
+  "object_work_seconds": 6.88018,
+  "profile_id": "modern-gcc-12.4.0",
+  "reuse_enabled": true,
+  "status": {
+    "matching": 3,
+    "nonmatching": 22
+  },
+  "workers": 4
+}

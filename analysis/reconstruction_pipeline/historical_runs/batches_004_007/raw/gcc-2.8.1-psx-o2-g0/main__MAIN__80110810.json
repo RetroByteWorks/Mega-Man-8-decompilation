@@ -1,0 +1,51 @@
+{
+  "address": "0x80110810",
+  "candidate_sha256": "f0965cb2b0e65b71b229332291a1ff4d78edef2f0c9ba68b666a2cd15cdaa8fd",
+  "instruction_count": 12,
+  "mismatch_count": 6,
+  "mismatches": [
+    {
+      "candidate": "0x14400005",
+      "mask": "0xffffffff",
+      "offset": 12,
+      "target": "0x10400003"
+    },
+    {
+      "candidate": "0x10400004",
+      "mask": "0xffffffff",
+      "offset": 20,
+      "target": "0x0804420e"
+    },
+    {
+      "candidate": "0x24020040",
+      "mask": "0xffffffff",
+      "offset": 24,
+      "target": "0xa0800025"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "offset": 28,
+      "target": "0x10400002"
+    },
+    {
+      "candidate": "0xa0820025",
+      "mask": "0xffffffff",
+      "offset": 32,
+      "target": "0x34020040"
+    },
+    {
+      "candidate": "0xa0800025",
+      "mask": "0xffffffff",
+      "offset": 36,
+      "target": "0xa0820025"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.8.1-psx-o2-g0/main__MAIN__80110810/main__MAIN__80110810.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "status": "nonmatching",
+  "target_sha256": "71a34d543a87d9488348b39e98eeb1c8665008d05c560648963912a81128d4b0",
+  "unresolved_relocation_count": 0
+}

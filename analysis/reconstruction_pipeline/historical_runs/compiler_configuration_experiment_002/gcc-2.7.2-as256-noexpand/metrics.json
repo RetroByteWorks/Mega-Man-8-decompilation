@@ -1,0 +1,39 @@
+{
+  "abi_mode": "psx-o32-default",
+  "aspsx_version": "2.56",
+  "assembler_flags": [
+    "-mips1",
+    "-G0"
+  ],
+  "average_instruction_delta": 0.2,
+  "average_sequence_ratio": 0.83959,
+  "base_profile": "gcc-2.7.2-psx-o2-g0",
+  "branch_delay_slot_matches": 10,
+  "canonical_exact": 6,
+  "change": "assembler release after compiler change: aspsx 2.56",
+  "compile_ready": 10,
+  "compiler": "./.toolchain/compilers/gcc-2.7.2-psx/gcc",
+  "compiler_flags": [
+    "-O2",
+    "-G0"
+  ],
+  "configuration_id": "gcc-2.7.2-as256-noexpand",
+  "elapsed_seconds": 1.909994,
+  "expand_div": false,
+  "functions": 10,
+  "gp_mode": "G0",
+  "overlay_canonical_exact": 0,
+  "overlay_functions": 0,
+  "overlay_raw_exact": 0,
+  "raw_exact": 0,
+  "raw_exact_any": 0,
+  "raw_exact_with_unresolved_relocations": 0,
+  "raw_nonmatching": 0,
+  "register_allocation_matches": 7,
+  "relocation_rows": 0,
+  "resident_canonical_exact": 2,
+  "resident_functions": 4,
+  "resident_raw_exact": 0,
+  "stack_frame_matches": 0,
+  "status_path": "analysis/reconstruction_pipeline/historical_runs/compiler_configuration_experiment_002/gcc-2.7.2-as256-noexpand/status.csv"
+}

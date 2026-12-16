@@ -1,0 +1,18 @@
+function_key,module,category,next_action,retry_profile,first_difference,raw_status
+main:MAIN:8010179c,MAIN,none,retain matching candidate,none,,exact
+overlay:STAGE08:801de210,STAGE08,none,retain matching candidate,none,,exact
+overlay:STAGE0D:801ece30,STAGE0D,none,retain matching candidate,none,,exact
+overlay:STAGE05:801e7a58,STAGE05,none,retain matching candidate,none,,exact
+overlay:STAGE0A:801df540,STAGE0A,none,retain matching candidate,none,,exact
+overlay:STAGE07:801dcde4,STAGE07,none,retain matching candidate,none,,exact
+overlay:STAGE0D:801f2d9c,STAGE0D,none,retain matching candidate,none,,exact
+overlay:STAGE0C:801e88e8,STAGE0C,none,retain matching candidate,none,,exact
+main:MAIN:80104d00,MAIN,none,retain matching candidate,none,,exact
+main:MAIN:80104d18,MAIN,none,retain matching candidate,none,,exact
+overlay:STAGE0A:801dfa74,STAGE0A,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,2,nonmatching
+main:MAIN:801174d4,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+main:MAIN:80104c34,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+main:MAIN:80105864,MAIN,none,retain matching candidate,none,,exact
+main:MAIN:80104ccc,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,1,nonmatching
+main:MAIN:800f7ecc,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+main:MAIN:801189b0,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching

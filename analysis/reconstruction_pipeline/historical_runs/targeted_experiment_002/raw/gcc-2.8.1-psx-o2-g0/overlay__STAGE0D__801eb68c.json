@@ -1,0 +1,53 @@
+{
+  "address": "0x801eb68c",
+  "candidate_sha256": "c737f9a359fa46ce2f491e52f26bbaa4e29f4f82418199c591fbd7236739dd47",
+  "instruction_count": 11,
+  "mismatch_count": 3,
+  "mismatches": [
+    {
+      "candidate": "0x24020004",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020004",
+      "offset": 4,
+      "resolved": false,
+      "target": "0x34020004"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bd0018",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE0D",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/targeted_experiment_002/build/gcc-2.8.1-psx-o2-g0/overlay__STAGE0D__801eb68c/overlay__STAGE0D__801eb68c.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 20,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801ece30",
+      "section": ".rel.text",
+      "symbol": "FUN_801ece30",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 1,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "5e135ec9520dd332e3fa99417414f0836bb7aefd0a6aa6f2ba0de584cb468b38",
+  "unresolved_relocation_count": 0
+}

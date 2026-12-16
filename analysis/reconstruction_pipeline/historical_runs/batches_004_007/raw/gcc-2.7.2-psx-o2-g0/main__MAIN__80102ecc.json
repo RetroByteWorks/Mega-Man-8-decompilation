@@ -1,0 +1,31 @@
+{
+  "address": "0x80102ecc",
+  "candidate_sha256": "df361dbc1a5d2c53730c1d8edf326020d83440961596387ffc73b5bc733ed236",
+  "instruction_count": 10,
+  "mismatch_count": 1,
+  "mismatches": [
+    {
+      "candidate": "0x0c000000",
+      "mask": "0x03ffffff",
+      "offset": 16,
+      "target": "0x0c040bbd"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.7.2-psx-o2-g0/main__MAIN__80102ecc/main__MAIN__80102ecc.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 16,
+      "section": ".rel.text",
+      "symbol": "FUN_80102ef4",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "status": "nonmatching",
+  "target_sha256": "b8c58c7ede9f90d4e4d886f5e3c0d497c5c66bebff9e3e0d5862cb885bcb2302",
+  "unresolved_relocation_count": 1
+}

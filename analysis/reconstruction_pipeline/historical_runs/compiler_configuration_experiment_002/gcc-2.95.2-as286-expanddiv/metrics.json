@@ -1,0 +1,39 @@
+{
+  "abi_mode": "psx-o32-default",
+  "aspsx_version": "2.86",
+  "assembler_flags": [
+    "-mips1",
+    "-G0"
+  ],
+  "average_instruction_delta": 0.4,
+  "average_sequence_ratio": 0.75054,
+  "base_profile": "gcc-2.95.2-psx-o2-g0",
+  "branch_delay_slot_matches": 10,
+  "canonical_exact": 5,
+  "change": "maspsx expand-div only",
+  "compile_ready": 10,
+  "compiler": "./.toolchain/compilers/gcc-2.95.2-psx/gcc",
+  "compiler_flags": [
+    "-O2",
+    "-G0"
+  ],
+  "configuration_id": "gcc-2.95.2-as286-expanddiv",
+  "elapsed_seconds": 2.059521,
+  "expand_div": true,
+  "functions": 10,
+  "gp_mode": "G0",
+  "overlay_canonical_exact": 0,
+  "overlay_functions": 0,
+  "overlay_raw_exact": 0,
+  "raw_exact": 0,
+  "raw_exact_any": 0,
+  "raw_exact_with_unresolved_relocations": 0,
+  "raw_nonmatching": 0,
+  "register_allocation_matches": 6,
+  "relocation_rows": 0,
+  "resident_canonical_exact": 2,
+  "resident_functions": 4,
+  "resident_raw_exact": 0,
+  "stack_frame_matches": 0,
+  "status_path": "analysis/reconstruction_pipeline/historical_runs/compiler_configuration_experiment_002/gcc-2.95.2-as286-expanddiv/status.csv"
+}

@@ -1,0 +1,82 @@
+{
+  "address": "0x80112040",
+  "candidate_sha256": "aa78fcef39ceb10aefbe245237fc3cf7962f0cb813415f1a5775b028f3305ec1",
+  "instruction_count": 15,
+  "mismatch_count": 5,
+  "mismatches": [
+    {
+      "candidate": "0x3c020000",
+      "mask": "0x0000ffff",
+      "offset": 0,
+      "target": "0x3c058016"
+    },
+    {
+      "candidate": "0x24450000",
+      "mask": "0x0000ffff",
+      "offset": 4,
+      "target": "0x24a59064"
+    },
+    {
+      "candidate": "0x3c030000",
+      "mask": "0x0000ffff",
+      "offset": 40,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "offset": 44,
+      "target": "0x3c018017"
+    },
+    {
+      "candidate": "0xa0620000",
+      "mask": "0x0000ffff",
+      "offset": 48,
+      "target": "0xa022ca90"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.8.0-psx-o2-g0/main__MAIN__80112040/main__MAIN__80112040.o",
+  "relocation_count": 4,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 0,
+      "section": ".rel.text",
+      "symbol": "DAT_80159064",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 4,
+      "section": ".rel.text",
+      "symbol": "DAT_80159064",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 40,
+      "section": ".rel.text",
+      "symbol": "DAT_8016ca90",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 48,
+      "section": ".rel.text",
+      "symbol": "DAT_8016ca90",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    }
+  ],
+  "status": "nonmatching",
+  "target_sha256": "60ff661f4db18f692cbf92be83a3dde07a598cb1c932011a54becf883966c00c",
+  "unresolved_relocation_count": 0
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "purpose": "25-function validation of the observed GCC 2.7.2/aspsx 2.56/expand-div improvement",
+  "baseline": "gcc-2.95.2-psx-o2-g0-baseline",
+  "configurations": [
+    {
+      "id": "gcc-2.7.2-psx-o2-g0-as256-expanddiv-validation",
+      "base_profile": "gcc-2.7.2-psx-o2-g0",
+      "change": "observed best calibration configuration: GCC 2.7.2, aspsx 2.56, expand-div"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o2-g0-baseline-validation",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "change": "baseline GCC 2.95.2, O2, G0, aspsx 2.86"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o1-g0-as286-validation",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O1", "-G0"],
+      "assembler_flags": ["-mips1", "-G0"],
+      "change": "control with observed GCC 2.95.2 O1 improvement"
+    }
+  ]
+}

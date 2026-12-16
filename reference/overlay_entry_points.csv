@@ -1,0 +1,16 @@
+file,stage_id,overlay_index,resource_index,cd_lba,size_bytes,load_base,code_start_offset,entry_address,entry_status,evidence
+DEMO.BIN,5,0,8,0x1ecaa,0x41c8,0x801d8000,0xa8,0x801d80a8,verified,entry table 0x80137658[0] equals base plus first MIPS prologue
+STAGE00.BIN,6,1,9,0x1ecb3,0xa9b0,0x801d8000,0x1b4,0x801d81b4,verified,entry table 0x80137658[1] equals base plus first MIPS prologue
+STAGE01.BIN,7,2,10,0x1ecc9,0xf11c,0x801d8000,0x2c,0x801d802c,verified,entry table 0x80137658[2] equals base plus first MIPS prologue
+STAGE02.BIN,8,3,11,0x1ece8,0x10dc8,0x801d8000,0x54,0x801d8054,verified,entry table 0x80137658[3] equals base plus first MIPS prologue
+STAGE03.BIN,9,4,12,0x1ed0a,0x12130,0x801d8000,0xac,0x801d80ac,verified,entry table 0x80137658[4] equals base plus first MIPS prologue
+STAGE04.BIN,10,5,13,0x1ed2f,0xf57c,0x801d8000,0x04,0x801d8004,verified,entry table 0x80137658[5] equals base plus first MIPS prologue
+STAGE05.BIN,11,6,14,0x1ed4e,0x12e10,0x801d8000,0xa8,0x801d80a8,verified,entry table 0x80137658[6] equals base plus first MIPS prologue
+STAGE06.BIN,12,7,15,0x1ed74,0xdccc,0x801d8000,0x128,0x801d8128,verified,entry table 0x80137658[7] equals base plus first MIPS prologue
+STAGE07.BIN,13,8,16,0x1ed90,0x8cb0,0x801d8000,0x5c,0x801d805c,verified,entry table 0x80137658[8] equals base plus first MIPS prologue
+STAGE08.BIN,14,9,17,0x1eda2,0x9394,0x801d8000,0x34,0x801d8034,verified,entry table 0x80137658[9] equals base plus first MIPS prologue
+STAGE09.BIN,15,10,18,0x1edb5,0x3b44,0x801d8000,0x18,0x801d8018,verified,entry table 0x80137658[10] equals base plus first MIPS prologue
+STAGE0A.BIN,16,11,19,0x1edbd,0xa1d0,0x801d8000,0x78,0x801d8078,verified,entry table 0x80137658[11] equals base plus first MIPS prologue
+STAGE0B.BIN,17,12,20,0x1edd2,0x10884,0x801d8000,0xd8,0x801d80d8,verified,entry table 0x80137658[12] equals base plus first MIPS prologue
+STAGE0C.BIN,18,13,21,0x1edf4,0x130dc,0x801d8000,0x1ac,0x801d81ac,verified,entry table 0x80137658[13] equals base plus first MIPS prologue
+STAGE0D.BIN,19,14,22,0x1ee1b,0x2123c,0x801d8000,0x48,0x801d8048,verified,entry table 0x80137658[14] equals base plus first MIPS prologue

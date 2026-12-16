@@ -1,0 +1,93 @@
+{
+  "address": "0x801eeb40",
+  "candidate_sha256": "80ec753b98552886b58db4d776957f6cc95fa3480ecd3221c7e168b4d69e27c9",
+  "instruction_count": 11,
+  "mismatch_count": 8,
+  "mismatches": [
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 4,
+      "resolved": false,
+      "target": "0x8c83004c"
+    },
+    {
+      "candidate": "0x14400006",
+      "mask": "0xffffffff",
+      "object_candidate": "0x14400006",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x14400004"
+    },
+    {
+      "candidate": "0x8c82004c",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8c82004c",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x90620056"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x0807bad9"
+    },
+    {
+      "candidate": "0x90420056",
+      "mask": "0xffffffff",
+      "object_candidate": "0x90420056",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x0800000d",
+      "mask": "0x03ffffff",
+      "object_candidate": "0x0800000d",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x90620057"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x03e00008"
+    },
+    {
+      "candidate": "0x8c82004c",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8c82004c",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE0D",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/compiler_configuration_validation_001/gcc-2.7.2-psx-o2-g0-as256-expanddiv-validation/build/overlay__STAGE0D__801eeb40/overlay__STAGE0D__801eeb40.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 32,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    }
+  ],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "a37030cc0317350c5b6e1db3a416b04257439dcb969a5a365d0a3b0a6319a818",
+  "unresolved_relocation_count": 0
+}

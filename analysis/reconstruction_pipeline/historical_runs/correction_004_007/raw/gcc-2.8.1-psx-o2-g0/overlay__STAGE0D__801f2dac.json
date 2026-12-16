@@ -1,0 +1,10 @@
+{
+  "address": "0x801f2dac",
+  "instruction_count": 0,
+  "module": "STAGE0D",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/correction_004_007/build/gcc-2.8.1-psx-o2-g0/overlay__STAGE0D__801f2dac/overlay__STAGE0D__801f2dac.o",
+  "reason": "[Errno 2] No such file or directory: './analysis/reconstruction_pipeline/historical_runs/correction_004_007/build/gcc-2.8.1-psx-o2-g0/overlay__STAGE0D__801f2dac/overlay__STAGE0D__801f2dac.o'",
+  "relocation_count": 0,
+  "status": "blocked",
+  "unresolved_relocation_count": 0
+}

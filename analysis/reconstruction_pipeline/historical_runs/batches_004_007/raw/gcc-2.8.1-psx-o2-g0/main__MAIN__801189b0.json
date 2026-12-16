@@ -1,0 +1,103 @@
+{
+  "address": "0x801189b0",
+  "candidate_sha256": "59a60d19877927383ed285ac93fbe99d214074bab050ba2a3e652da4163334ee",
+  "instruction_count": 14,
+  "mismatch_count": 7,
+  "mismatches": [
+    {
+      "candidate": "0x3c020000",
+      "mask": "0x0000ffff",
+      "offset": 0,
+      "target": "0x3c058016"
+    },
+    {
+      "candidate": "0x94450002",
+      "mask": "0x0000ffff",
+      "offset": 4,
+      "target": "0x94a5e24a"
+    },
+    {
+      "candidate": "0x3c020000",
+      "mask": "0x0000ffff",
+      "offset": 8,
+      "target": "0x3c068016"
+    },
+    {
+      "candidate": "0x84460002",
+      "mask": "0x0000ffff",
+      "offset": 12,
+      "target": "0x84c6e24e"
+    },
+    {
+      "candidate": "0x0c000000",
+      "mask": "0x03ffffff",
+      "offset": 32,
+      "target": "0x0c04629b"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "offset": 44,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "offset": 52,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.8.1-psx-o2-g0/main__MAIN__801189b0/main__MAIN__801189b0.o",
+  "relocation_count": 5,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 0,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e248",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 4,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e248",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 8,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e24c",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 12,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e24c",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 32,
+      "section": ".rel.text",
+      "symbol": "FUN_80118a6c",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "status": "nonmatching",
+  "target_sha256": "44dc96d792fec257323320089ac02388ca4c5c4b34db7987469ae91997e936d0",
+  "unresolved_relocation_count": 5
+}

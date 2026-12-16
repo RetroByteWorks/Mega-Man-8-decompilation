@@ -1,0 +1,6 @@
+function_key,previous_gcc272_raw_mismatches,current_gcc272_raw_mismatches,gcc272_status,previous_control_mismatches,current_control_mismatches,instruction_count_before,instruction_count_after,improvement,remaining_difference
+main:MAIN:8010559c,1,1,nonmatching,6,6,18,18,0,"local R_MIPS_26 jump remains unresolved; global HI16/LO16 fields resolve"
+main:MAIN:80105628,1,1,nonmatching,6,6,18,18,0,"local R_MIPS_26 jump remains unresolved; global HI16/LO16 fields resolve"
+main:MAIN:801056b4,1,0,exact_with_resolved_relocations,6,6,16,16,1,"GCC 2.7.2 raw exact after first-inactive branch correction; GCC 2.8/2.95 controls retain six mismatches"
+main:MAIN:801056f4,2,0,exact_with_resolved_relocations,7,6,16,16,2,"GCC 2.7.2 raw exact after first-inactive branch and 0x50 stride correction; controls improve by one word"
+main:MAIN:80105770,1,0,exact_with_resolved_relocations,6,6,16,16,1,"GCC 2.7.2 raw exact after first-inactive branch correction; controls retain six mismatches"

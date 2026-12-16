@@ -1,0 +1,16 @@
+{
+  "address": "0x801e7a58",
+  "candidate_sha256": "546ff291f7e74033c17d1bf88d97ef0ce4f9d6ecf28a726710f9d0b3e20b8c3b",
+  "instruction_count": 2,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "module": "STAGE05",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/compiler_configuration_experiment_002/gcc-2.95.2-as256-expanddiv-interaction/build/overlay__STAGE05__801e7a58/overlay__STAGE05__801e7a58.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "exact",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "546ff291f7e74033c17d1bf88d97ef0ce4f9d6ecf28a726710f9d0b3e20b8c3b",
+  "unresolved_relocation_count": 0
+}

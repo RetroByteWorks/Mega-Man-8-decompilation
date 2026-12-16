@@ -1,0 +1,57 @@
+{
+  "address": "0x801d8d70",
+  "candidate_sha256": "65d3367de9cbc9cec87a1d728d1e8453564d905c0c2b1b9324a6f5640b9b44c5",
+  "instruction_count": 11,
+  "mismatch_count": 7,
+  "mismatches": [
+    {
+      "candidate": "0x10400003",
+      "mask": "0xffffffff",
+      "offset": 12,
+      "target": "0x14400005"
+    },
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "offset": 16,
+      "target": "0x00001021"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "offset": 20,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0x00001021",
+      "mask": "0xffffffff",
+      "offset": 24,
+      "target": "0x34030004"
+    },
+    {
+      "candidate": "0x24030004",
+      "mask": "0xffffffff",
+      "offset": 28,
+      "target": "0xa0830001"
+    },
+    {
+      "candidate": "0xa0830001",
+      "mask": "0xffffffff",
+      "offset": 32,
+      "target": "0xa0800002"
+    },
+    {
+      "candidate": "0xa0800002",
+      "mask": "0xffffffff",
+      "offset": 40,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE05",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/correction_004_007/build/gcc-2.8.0-psx-o2-g0/overlay__STAGE05__801d8d70/overlay__STAGE05__801d8d70.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "status": "nonmatching",
+  "target_sha256": "f0f5910f908c7c3f432d6f88ac2a6cc694b917347b37ef31d779e5751fac35f2",
+  "unresolved_relocation_count": 0
+}

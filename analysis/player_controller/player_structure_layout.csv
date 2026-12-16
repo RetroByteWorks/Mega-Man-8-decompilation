@@ -1,0 +1,50 @@
+scope,offset,size,provisional_field,confidence,evidence,player_specific
+common,0x00,1,active/occupied,verified,"All recovered allocators test byte 0; 0x8011ef28 dispatches active pool-E slots; 0x80105864 clears it.",no
+common,0x01,1,state-or-flag,observed,"State routines test/write it in multiple families; no single global meaning proved.",no
+common,0x02,1,substate-or-animation-state,observed,"Stage physics and animation routines use it for transitions; semantics vary by family.",no
+common,0x03,1,update/lifecycle-state,observed,"State-machine routines test/write it; pool-E dispatcher does not use it as occupancy.",no
+common,0x04,1,physics-or-transition-flag,observed,"Used by movement/collision routines, including STAGE03 0x801e4dac/0x801e4ef0.",no
+common,0x05,1,visibility/mode,observed,"0x80104a68 and object routines update/read it for screen visibility or mode.",no
+common,0x06,1,type/dispatch-id,verified,"Allocators/queries assign or filter it; pool-E dispatcher indexes 0x8015029c with it.",no
+common,0x07,1,subtype/orientation extension,high,"Creators and collision/render routines use it; vertical-flip bit 0x80 is observed.",no
+common,0x08,4,owner/back-reference,high,"Pool-A owner-aware destruction and several creators use a pointer here; not universal.",no
+common,0x0c,4,x-position Q16.16,verified,"0x80104c34 integrates it; high half at +0x0e is used as integer x.",no
+common,0x0e,2,x-position integer/high half,verified,"Creators write sh +0x0e; movement, rendering, and collision read it.",no
+common,0x10,4,y-position Q16.16,verified,"0x80104c34 subtracts y velocity from it; high half at +0x12 is used as integer y.",no
+common,0x12,2,y-position integer/high half,verified,"Creators write sh +0x12; collision and rendering read it.",no
+common,0x14,4,x-velocity/delta,verified,"Movement helpers add it to x; callers set fixed-point values such as +/-0x40000.",no
+common,0x18,4,y-velocity/delta,verified,"Movement helpers subtract it from y; callers use fixed-point gravity/launch values.",no
+common,0x1c,4,x-acceleration,high,"0x80104c58 adds it to +0x14; STAGE03 input candidate writes +/-0x1800.",no
+common,0x20,4,y-acceleration/gravity,high,"0x80104c58 subtracts it from +0x18; STAGE03 candidate writes -0x800 on a transition.",no
+common,0x24,1,collision/render flag,observed,"Object and stage routines use it, but meaning changes by family.",no
+common,0x25,1,orientation/flip flags,high,"Collision/render code tests bits 0x40 and 0x80; creators copy it from parent objects.",no
+common,0x27,1,animation group/index,high,"0x8010488c indexes an animation pointer table with it.",no
+common,0x28,4,animation data cursor,verified,"0x8010488c stores a table-derived pointer; 0x801049c0 advances it.",no
+common,0x2e,2,current animation/frame value,high,"Animation selection/advance read/write it; stage code tests it for completion.",no
+common,0x2c,2,animation record padding,medium,"8010488c/801049c0 address frame at +0x2e; no verified semantic field at +0x2c/+0x2d.",no
+common,0x30,1,animation sequence index,high,"8010488c stores the selected sequence index at +0x30; 801048dc updates it after offsetting.",no
+common,0x31,1,animation timer,high,"0x801049c0 decrements or reloads timing state.",no
+common,0x32,1,secondary animation timer/flags,high,"Animation-capable routines read it; exact command encoding unresolved.",no
+pool_E,0x34,2,integer x shadow,verified,"0x8011ef28 copies +0x0e here before dispatch.",no
+pool_E,0x36,2,integer y shadow,verified,"0x8011ef28 copies +0x12 here before dispatch.",no
+stage03_candidate,0x33,1,collision orientation/flags,medium,"0x801e4ef0 tests mask 0x30 and reverses velocity.",no
+stage03_candidate,0x38,4,shape pointer,medium,"0x801e4ef0 assigns local shape-table pointers before 0x80106214.",no
+stage03_candidate,0x42,1,animation/phase selector,low,"Compared with 0x3f in local transition logic; not a common field contract.",no
+stage03_candidate,0x47,1,collision/transition latch,medium,"0x801e4dac sets it on vertical transition; 0x801e4ef0 branches on it.",no
+stage03_candidate,0x4c,1,velocity-direction/collision latch,medium,"Set from velocity/acceleration sign and used to choose integration path.",no
+stage03_candidate,0x4d,1,transition latch,medium,"Cleared at entry and set after a vertical threshold; not found in resident player evidence.",no
+unresolved_player,UNRESOLVED,UNRESOLVED,health/damage/state-table fields,unresolved,"No verified player-owned writes or reads were isolated in this pass.",yes
+player_candidate,0x06,1,type/dispatch ID initialized to 2,high,"STAGE00 0x801df5b8 allocates pool B and writes byte +6=2; STAGE00 frame loop dispatches through table 0x8015222c.",yes
+player_candidate,0x07,1,subtype initialized to 0,high,"STAGE00 0x801df5b8 writes byte +7=0; later child/effect objects use different subtype values.",yes
+player_candidate,0x24,1,stage-derived collision/render value,medium,"STAGE00 constructor writes DAT_80159f6d+2; exact meaning is unresolved.",yes
+player_candidate,0x27,1,animation group/index initialized to 9,high,"STAGE00 constructor writes +0x27=9 then selects animation 7 through 0x8010488c.",yes
+player_candidate,0x38,4,shape/animation pointer initialized to 0x801e28f8,high,"STAGE00 constructor writes +0x38 and +0x3c to the same local data pointer.",yes
+player_candidate,0x3c,4,stage-owner pointer field,high,"STAGE00 source stage object receives the returned pool-B pointer at source +0x3c; candidate record itself uses +0x3c as a data pointer.",yes
+player_candidate,0x43,1,physics/lifecycle latch initialized to 1,high,"STAGE00 constructor writes +0x43=1; candidate handler branches on it when setting recoil/gravity.",yes
+player_candidate,0x44,1,collision/lifecycle byte initialized to 4,medium,"STAGE00 constructor writes +0x44=4; exact semantic role unresolved.",yes
+player_candidate,0x46,1,collision/lifecycle byte initialized to 0,medium,"STAGE00 constructor writes +0x46=0; enemy/pool-B routines use related eligibility bytes.",yes
+player_candidate,0x47,1,interaction/lifecycle byte initialized to 2,medium,"STAGE00 constructor writes +0x47=2; generic interaction code reads nearby eligibility fields.",yes
+player_candidate,0x54,1,externally injected interaction state,high,"0x80110bec and 0x80110c78 write candidate +0x54 via 0x801b2980; 0x80116574 switches on it.",yes
+player_candidate,0x5c,1,state timer initialized to 0xb4,high,"STAGE00 constructor writes +0x5c=0xb4; 0x80116574 decrements it in the zero/terminal states.",yes
+player_candidate,0x801b2980,4,resident pointer to candidate record,high,"STAGE00 0x801df5b8 stores allocator return; 0x80110bec/0x80110c78 read it; 0x801160c8/0x80116574 clear it.",yes
+player_candidate,0x801b2949,1,active/count guard,medium,"0x80110bec/0x80110c78 require nonzero; 0x801160c8/0x80116574 decrement it on cleanup.",yes

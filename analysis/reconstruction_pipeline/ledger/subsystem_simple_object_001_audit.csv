@@ -1,0 +1,11 @@
+function_key,module,address,profile_rows,nonblocked_rows,raw_exact_rows,raw_mismatch_rows,raw_blocked_rows,classification,similarity_rank,action
+main:MAIN:801174d4,MAIN,0x801174d4,4,4,4,0,0,exact-canonical-and-raw,verified,preserve anchor; consolidated baseline remains one unique row
+main:MAIN:80100888,MAIN,0x80100888,4,4,0,4,0,genuine-instruction-mismatch,3,corrected store order; queue corrected source
+main:MAIN:8011efe0,MAIN,0x8011efe0,4,4,0,4,0,genuine-instruction-mismatch,4,defer; register reuse and initialization scheduling remain
+main:MAIN:8010f548,MAIN,0x8010f548,4,4,0,4,0,genuine-instruction-mismatch,2,defer; flag-test scheduling remains
+main:MAIN:8010f508,MAIN,0x8010f508,4,3,0,3,1,source-compile-failure-under-gcc-2.8.1-and-mismatch-otherwise,corrected,queue corrected source; GCC 2.8.1 row is compile-failed, not nonmatching
+main:MAIN:80133200,MAIN,0x80133200,4,3,0,3,1,source-compile-failure-under-gcc-2.8.1-and-mismatch-otherwise,5,defer; GCC 2.8.1 row is compile-failed, not nonmatching
+main:MAIN:80133228,MAIN,0x80133228,4,4,0,4,0,genuine-instruction-mismatch,corrected,queue corrected source
+main:MAIN:8011c34c,MAIN,0x8011c34c,4,4,0,4,0,genuine-instruction-mismatch-with-relocations,6,defer; global relocation and scheduling evidence insufficient
+main:MAIN:80103d34,MAIN,0x80103d34,4,4,0,4,0,genuine-instruction-mismatch-with-relocations,7,defer; indexed arithmetic and relocation form remain
+main:MAIN:80111ff4,MAIN,0x80111ff4,4,4,0,4,0,genuine-instruction-mismatch-with-relocations,8,defer; global addressing and signedness remain

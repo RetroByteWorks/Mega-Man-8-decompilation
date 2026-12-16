@@ -1,0 +1,121 @@
+{
+  "compile_failures": 0,
+  "elapsed_seconds": 26.142387,
+  "functions": 23,
+  "object_failures": 0,
+  "profile_failures": 0,
+  "profile_reports": [
+    {
+      "compile_failures": 0,
+      "compile_ready": 23,
+      "elapsed_seconds": 6.167791,
+      "expected": 23,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 2.38761,
+        "elapsed_seconds": 5.839862,
+        "functions": 23,
+        "functions_per_second": 3.938449,
+        "manifest": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_001_correction_001_plus_subsystem_simple_object_002.csv",
+        "object_work_seconds": 1.282958,
+        "profile_id": "gcc-2.95.2-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "nonmatching": 23
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.95.2-psx-o2-g0",
+      "report_complete": true,
+      "rows": 23
+    },
+    {
+      "compile_failures": 0,
+      "compile_ready": 23,
+      "elapsed_seconds": 7.177091,
+      "expected": 23,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 2.646058,
+        "elapsed_seconds": 6.839083,
+        "functions": 23,
+        "functions_per_second": 3.363024,
+        "manifest": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_001_correction_001_plus_subsystem_simple_object_002.csv",
+        "object_work_seconds": 1.45301,
+        "profile_id": "gcc-2.8.1-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "nonmatching": 23
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.8.1-psx-o2-g0",
+      "report_complete": true,
+      "rows": 23
+    },
+    {
+      "compile_failures": 0,
+      "compile_ready": 23,
+      "elapsed_seconds": 6.522987,
+      "expected": 23,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 2.514399,
+        "elapsed_seconds": 6.140661,
+        "functions": 23,
+        "functions_per_second": 3.745525,
+        "manifest": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_001_correction_001_plus_subsystem_simple_object_002.csv",
+        "object_work_seconds": 1.2676,
+        "profile_id": "gcc-2.8.0-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "nonmatching": 23
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.8.0-psx-o2-g0",
+      "report_complete": true,
+      "rows": 23
+    },
+    {
+      "compile_failures": 0,
+      "compile_ready": 23,
+      "elapsed_seconds": 6.229353,
+      "expected": 23,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 2.246256,
+        "elapsed_seconds": 5.88472,
+        "functions": 23,
+        "functions_per_second": 3.908427,
+        "manifest": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_001_correction_001_plus_subsystem_simple_object_002.csv",
+        "object_work_seconds": 1.212967,
+        "profile_id": "gcc-2.7.2-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "nonmatching": 23
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.7.2-psx-o2-g0",
+      "report_complete": true,
+      "rows": 23
+    }
+  ],
+  "queue": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_001_correction_001_plus_subsystem_simple_object_002.csv",
+  "results_dir": "./analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_001_correction_001_plus_subsystem_simple_object_002",
+  "reuse": true,
+  "workers": 4
+}

@@ -1,0 +1,85 @@
+{
+  "address": "0x801d939c",
+  "candidate_sha256": "8fbeca79e113fef431164a2f67e0af79a4b01666fb4bdbbf5a288ad1bf007b78",
+  "instruction_count": 9,
+  "mismatch_count": 7,
+  "mismatches": [
+    {
+      "candidate": "0xafb00010",
+      "mask": "0xffffffff",
+      "object_candidate": "0xafb00010",
+      "offset": 4,
+      "resolved": false,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0xafbf0014",
+      "mask": "0xffffffff",
+      "object_candidate": "0xafbf0014",
+      "offset": 8,
+      "resolved": false,
+      "target": "0xafbf0010"
+    },
+    {
+      "candidate": "0x00808021",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00808021",
+      "offset": 16,
+      "resolved": false,
+      "target": "0xa0820002"
+    },
+    {
+      "candidate": "0x8fbf0014",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8fbf0014",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x8fbf0010"
+    },
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020001",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0xa2020002",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa2020002",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x03e00008"
+    },
+    {
+      "candidate": "0x8fb00010",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8fb00010",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE05",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/compiler_configuration_experiment_002/gcc-2.95.2-as256-noexpand/build/overlay__STAGE05__801d939c/overlay__STAGE05__801d939c.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 12,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801d9290",
+      "section": ".rel.text",
+      "symbol": "FUN_801d9290",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 1,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "39cf03cf774a5e5b99813101c9e2237e072e643cca91eb928c0cec610751b808",
+  "unresolved_relocation_count": 0
+}

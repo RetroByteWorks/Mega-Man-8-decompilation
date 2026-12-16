@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "queue_comparisons": 1600,
+  "profile_count": 4,
+  "profile_result": "398/400 compile-ready in every profile; two source failures repeated per profile",
+  "failed_functions": [
+    {
+      "function_key": "main:MAIN:800f7ecc",
+      "cause": "decompiler export declared DAT_801fc100 as an unsigned byte, then used it as a pointer/array",
+      "repair": "typed the global as a pointer to a two-halfword ThreadControl record and added the ChangeTh prototype"
+    },
+    {
+      "function_key": "main:MAIN:801189b0",
+      "cause": "decompiler export used bitfield syntax on byte globals (DAT_8015e248._2_2_ and DAT_8015e24c._2_2_)",
+      "repair": "typed each global as a pair of halfwords and declared FUN_80118a6c with its observed signature"
+    }
+  ],
+  "small_batch_recheck": {
+    "manifest": "analysis/reconstruction_pipeline/manual_batch_001_manifest.csv",
+    "functions": 17,
+    "profiles_attempted": 4,
+    "status": "sandbox-runtime-blocked",
+    "detail": "The local rerun was stopped by the host with SIGSYS before old GCC produced output; the completed external queue remains the historical evidence."
+  },
+  "policy": "Do not rerun the 400-function historical queue for these two source repairs; recheck only the 17-function batch in an environment where the pinned old compilers run."
+}

@@ -1,0 +1,24 @@
+{
+  "all_historical_matches_raw_exact": false,
+  "baseline_elapsed_seconds": 6.89379,
+  "baseline_functions_per_second": 0.7252904425577222,
+  "comparison_classification_counts": {
+    "exact-canonical-and-raw": 6,
+    "genuine-instruction-mismatch": 2,
+    "genuine-instruction-mismatch-with-relocations": 12
+  },
+  "functions": 5,
+  "historical_verified_raw_status_counts": {
+    "exact": 6,
+    "nonmatching": 2
+  },
+  "historically_verified_functions": 2,
+  "modern_raw_exact_historical_nonmatch_count": 0,
+  "modern_raw_exact_historical_nonmatches": [],
+  "profile_rows": 20,
+  "profiles": 4,
+  "raw_audit_csv": "analysis/reconstruction_pipeline/historical_runs/compiler_experiments_001/historical_raw_audit.csv",
+  "raw_policy": "metadata only; target bytes are read from the external manifest and never copied",
+  "results_dir": "./analysis/reconstruction_pipeline/historical_runs/compiler_experiments_001",
+  "schema": 1
+}

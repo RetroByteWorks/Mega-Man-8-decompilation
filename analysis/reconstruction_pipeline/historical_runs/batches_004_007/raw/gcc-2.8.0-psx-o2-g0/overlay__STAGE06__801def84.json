@@ -1,0 +1,27 @@
+{
+  "address": "0x801def84",
+  "candidate_sha256": "dc5579e9b132d75a0a5fcced61acb97bb1c3996149d70f47d55aee4d2576894f",
+  "instruction_count": 13,
+  "mismatch_count": 2,
+  "mismatches": [
+    {
+      "candidate": "0x24020003",
+      "mask": "0xffffffff",
+      "offset": 20,
+      "target": "0x34020003"
+    },
+    {
+      "candidate": "0x24020003",
+      "mask": "0xffffffff",
+      "offset": 36,
+      "target": "0x34020003"
+    }
+  ],
+  "module": "STAGE06",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.8.0-psx-o2-g0/overlay__STAGE06__801def84/overlay__STAGE06__801def84.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "status": "nonmatching",
+  "target_sha256": "0cb28302a405770365ae608b3f631d214c5b09e7734823f7f71d16defaad35da",
+  "unresolved_relocation_count": 0
+}

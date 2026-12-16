@@ -1,0 +1,26 @@
+function_key,module,category,next_action,retry_profile,first_difference,raw_status
+overlay:STAGE0D:801f4dd4,STAGE0D,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,7,nonmatching
+overlay:STAGE04:801dad0c,STAGE04,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+overlay:STAGE05:801d8d70,STAGE05,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+overlay:STAGE0A:801dc068,STAGE0A,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+main:MAIN:800fb6c4,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,4,nonmatching
+overlay:STAGE07:801dcdf4,STAGE07,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,1,nonmatching
+overlay:STAGE0D:801f2dac,STAGE0D,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,1,nonmatching
+main:MAIN:800fd100,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+main:MAIN:80104c04,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+overlay:STAGE05:801e8200,STAGE05,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,2,nonmatching
+overlay:STAGE05:801d939c,STAGE05,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+overlay:STAGE0A:801df478,STAGE0A,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+overlay:STAGE0A:801dfa44,STAGE0A,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,2,nonmatching
+main:MAIN:80102ecc,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+main:MAIN:8012adb8,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+main:MAIN:8012ade0,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+overlay:STAGE08:801dff4c,STAGE08,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,3,nonmatching
+overlay:STAGE0D:801eeb6c,STAGE0D,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,3,nonmatching
+main:MAIN:80104c9c,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+main:MAIN:80111434,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+overlay:STAGE05:801dfb9c,STAGE05,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching
+overlay:STAGE05:801e77d0,STAGE05,none,retain matching candidate,none,,exact
+overlay:STAGE06:801e18b0,STAGE06,none,retain matching candidate,none,,exact
+overlay:STAGE0C:801e8520,STAGE0C,none,retain matching candidate,none,,exact
+main:MAIN:80111f68,MAIN,instruction-mismatch,inspect first_difference and relocation report; adjust C or retry profile,historical-candidate,0,nonmatching

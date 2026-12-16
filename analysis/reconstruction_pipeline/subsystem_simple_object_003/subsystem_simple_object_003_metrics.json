@@ -1,0 +1,16 @@
+{
+  "compile_reused": 0,
+  "compile_work_seconds": 2.029287,
+  "elapsed_seconds": 3.111453,
+  "functions": 25,
+  "functions_per_second": 8.034832,
+  "manifest": "./analysis/reconstruction_pipeline/subsystem_simple_object_003_manifest.csv",
+  "object_work_seconds": 2.544865,
+  "profile_id": "modern-gcc-12.4.0",
+  "resolve_symbols": true,
+  "reuse_enabled": true,
+  "status": {
+    "nonmatching": 25
+  },
+  "workers": 4
+}

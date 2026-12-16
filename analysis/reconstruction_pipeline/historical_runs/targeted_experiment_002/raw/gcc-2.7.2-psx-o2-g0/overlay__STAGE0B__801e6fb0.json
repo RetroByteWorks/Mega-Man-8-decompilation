@@ -1,0 +1,73 @@
+{
+  "address": "0x801e6fb0",
+  "candidate_sha256": "0dfe086e39af6d262d836cd8873632b34d61994fdbca6d6082e98970828ab40a",
+  "instruction_count": 14,
+  "mismatch_count": 7,
+  "mismatches": [
+    {
+      "candidate": "0x90650000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x90650000",
+      "offset": 8,
+      "resolved": false,
+      "target": "0x90620000"
+    },
+    {
+      "candidate": "0x10a00007",
+      "mask": "0xffffffff",
+      "object_candidate": "0x10a00007",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x10400007"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x00001021"
+    },
+    {
+      "candidate": "0x94620012",
+      "mask": "0xffffffff",
+      "object_candidate": "0x94620012",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x94630012"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0xa4820012",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa4820012",
+      "offset": 44,
+      "resolved": false,
+      "target": "0xa4830012"
+    },
+    {
+      "candidate": "0x0005102b",
+      "mask": "0xffffffff",
+      "object_candidate": "0x0005102b",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE0B",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/targeted_experiment_002/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE0B__801e6fb0/overlay__STAGE0B__801e6fb0.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "b1d0bd7705a7567bec17719313f8811745ca3bff8b3d02b6028c5863666081d6",
+  "unresolved_relocation_count": 0
+}

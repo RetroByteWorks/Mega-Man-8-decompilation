@@ -1,0 +1,8 @@
+wave,scope,status,gate
+pilot10,10 existing pilot functions,verified-by-modern-lane,canonical and family regression
+matrix-additional,20 representative nontrivial functions plus compile-only stubs,compile-gate-covered,historical profiles and source-stub provenance
+top100,100 reconstruction candidates,accuracy-audit-hold,expansion suspended; historical verification required for definitive status
+campaign_wave_002,100 ranked reconstruction candidates,accuracy-audit-hold,expansion suspended pending measurable accuracy improvement
+campaign_wave_003,100 ranked reconstruction candidates,accuracy-audit-hold,expansion suspended pending measurable accuracy improvement
+campaign_wave_004,100 ranked reconstruction candidates,accuracy-audit-hold,expansion suspended pending measurable accuracy improvement
+top100_wave_001,100 ranked reconstruction candidates,accuracy-audit-hold,repair and representative mismatch audit in progress

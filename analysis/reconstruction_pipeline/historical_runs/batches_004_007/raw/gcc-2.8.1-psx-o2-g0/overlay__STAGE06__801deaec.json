@@ -1,0 +1,75 @@
+{
+  "address": "0x801deaec",
+  "candidate_sha256": "70e11d308ba1f6042bd0ef87b72857ed4e544a4e21ca82f7c0acb581c104a84a",
+  "instruction_count": 13,
+  "mismatch_count": 10,
+  "mismatches": [
+    {
+      "candidate": "0x84830056",
+      "mask": "0xffffffff",
+      "offset": 0,
+      "target": "0x84820056"
+    },
+    {
+      "candidate": "0x8482000e",
+      "mask": "0xffffffff",
+      "offset": 4,
+      "target": "0x8483000e"
+    },
+    {
+      "candidate": "0x00621823",
+      "mask": "0xffffffff",
+      "offset": 12,
+      "target": "0x00431023"
+    },
+    {
+      "candidate": "0x04610002",
+      "mask": "0xffffffff",
+      "offset": 16,
+      "target": "0x04410002"
+    },
+    {
+      "candidate": "0x00031823",
+      "mask": "0xffffffff",
+      "offset": 24,
+      "target": "0x00021023"
+    },
+    {
+      "candidate": "0x8c82003c",
+      "mask": "0xffffffff",
+      "offset": 28,
+      "target": "0x8c83003c"
+    },
+    {
+      "candidate": "0x00031842",
+      "mask": "0xffffffff",
+      "offset": 32,
+      "target": "0x00021042"
+    },
+    {
+      "candidate": "0xa0430000",
+      "mask": "0xffffffff",
+      "offset": 36,
+      "target": "0xa0620000"
+    },
+    {
+      "candidate": "0x8c82003c",
+      "mask": "0xffffffff",
+      "offset": 40,
+      "target": "0x8c83003c"
+    },
+    {
+      "candidate": "0xa0430002",
+      "mask": "0xffffffff",
+      "offset": 48,
+      "target": "0xa0620002"
+    }
+  ],
+  "module": "STAGE06",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.8.1-psx-o2-g0/overlay__STAGE06__801deaec/overlay__STAGE06__801deaec.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "status": "nonmatching",
+  "target_sha256": "8b29da44c10ac3708723061588e74bc2509717c155be11b4aa91132eee7c709e",
+  "unresolved_relocation_count": 0
+}

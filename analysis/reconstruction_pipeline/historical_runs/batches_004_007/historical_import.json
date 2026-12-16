@@ -1,0 +1,15 @@
+{
+  "compile_failures": 0,
+  "completed_queue": "./analysis/reconstruction_pipeline/historical_verification_queue_batches_004_007_reconciled.csv",
+  "elapsed_seconds": 81.409669,
+  "functions": 100,
+  "historically_verified": 7,
+  "object_failures": 0,
+  "preserves_profile_reports": true,
+  "profile_count": 4,
+  "profile_failures": 0,
+  "queue": "./analysis/reconstruction_pipeline/historical_verification_queue_batches_004_007_completed.csv",
+  "results_dir": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007",
+  "throughput_functions_per_second": 1.2283553198085109,
+  "unique_source_compile_failures": []
+}

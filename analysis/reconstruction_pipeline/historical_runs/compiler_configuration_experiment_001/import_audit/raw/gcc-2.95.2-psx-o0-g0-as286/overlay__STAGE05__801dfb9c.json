@@ -1,0 +1,101 @@
+{
+  "address": "0x801dfb9c",
+  "candidate_sha256": "e749c3bfb2b1a9742582b58b541cf088f7791311f56dc6a506180811acf5f537",
+  "instruction_count": 12,
+  "mismatch_count": 9,
+  "mismatches": [
+    {
+      "candidate": "0x27bdfff0",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bdfff0",
+      "offset": 0,
+      "resolved": false,
+      "target": "0x8c83004c"
+    },
+    {
+      "candidate": "0xafbe0008",
+      "mask": "0xffffffff",
+      "object_candidate": "0xafbe0008",
+      "offset": 4,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x03a0f021",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03a0f021",
+      "offset": 8,
+      "resolved": false,
+      "target": "0x10600007"
+    },
+    {
+      "candidate": "0xafc40010",
+      "mask": "0xffffffff",
+      "object_candidate": "0xafc40010",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x8fc30010",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8fc30010",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x8c62000c"
+    },
+    {
+      "candidate": "0x2462004c",
+      "mask": "0xffffffff",
+      "object_candidate": "0x2462004c",
+      "offset": 24,
+      "resolved": false,
+      "target": "0xac82000c"
+    },
+    {
+      "candidate": "0x8c430000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8c430000",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x8c620010"
+    },
+    {
+      "candidate": "0xafc30000",
+      "mask": "0xffffffff",
+      "object_candidate": "0xafc30000",
+      "offset": 36,
+      "resolved": false,
+      "target": "0xac820010"
+    },
+    {
+      "candidate": "0x8fc20000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8fc20000",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x03e00008"
+    }
+  ],
+  "module": "STAGE05",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/compiler_configuration_experiment_001/gcc-2.95.2-psx-o0-g0-as286/build/overlay__STAGE05__801dfb9c/overlay__STAGE05__801dfb9c.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 128,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    }
+  ],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "f57c7935d5cd477f5b263f03cfaa9cf0774ae754712e1a8dac7b3232fd958175",
+  "unresolved_relocation_count": 0
+}

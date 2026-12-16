@@ -1,0 +1,81 @@
+{
+  "address": "0x800fb67c",
+  "candidate_sha256": "cce079ab620993d2e44b3c7ef2f56b1da6414ee5cf1e477f68b1ff94af62a0e4",
+  "instruction_count": 18,
+  "mismatch_count": 8,
+  "mismatches": [
+    {
+      "candidate": "0x00a01821",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00a01821",
+      "offset": 0,
+      "resolved": false,
+      "target": "0x30a300ff"
+    },
+    {
+      "candidate": "0x14a00009",
+      "mask": "0xffffffff",
+      "object_candidate": "0x14a00009",
+      "offset": 8,
+      "resolved": false,
+      "target": "0x14a00008"
+    },
+    {
+      "candidate": "0x3062000f",
+      "mask": "0xffffffff",
+      "object_candidate": "0x3062000f",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x306300e0",
+      "mask": "0xffffffff",
+      "object_candidate": "0x306300e0",
+      "offset": 28,
+      "resolved": false,
+      "target": "0xa082000c"
+    },
+    {
+      "candidate": "0x00031882",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00031882",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x306200e0"
+    },
+    {
+      "candidate": "0xa082000c",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa082000c",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x0803edaf"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x00021082"
+    },
+    {
+      "candidate": "0xa083000d",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa083000d",
+      "offset": 44,
+      "resolved": false,
+      "target": "0x3062000f"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_001_correction_001_plus_subsystem_simple_object_002/build/gcc-2.8.0-psx-o2-g0/main__MAIN__800fb67c/main__MAIN__800fb67c.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "0ca84f5cf2f70cfdc4ea46818a10ecb68cd37c05a928becf6bced518b9834a63",
+  "unresolved_relocation_count": 0
+}

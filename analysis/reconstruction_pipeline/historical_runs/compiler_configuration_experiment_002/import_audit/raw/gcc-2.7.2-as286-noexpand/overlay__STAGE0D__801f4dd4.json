@@ -1,0 +1,39 @@
+{
+  "address": "0x801f4dd4",
+  "candidate_sha256": "64cf000cee48ab057af9ef8696adb3ffeaa0185eb28c1d5a2beeda5c1ad7ddff",
+  "instruction_count": 11,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "module": "STAGE0D",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/compiler_configuration_experiment_002/gcc-2.7.2-as286-noexpand/build/overlay__STAGE0D__801f4dd4/overlay__STAGE0D__801f4dd4.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 28,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801b29a1",
+      "section": ".rel.text",
+      "symbol": "DAT_801b29a1",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 32,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801b29a1",
+      "section": ".rel.text",
+      "symbol": "DAT_801b29a1",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    }
+  ],
+  "resolved_relocation_count": 2,
+  "status": "exact_with_resolved_relocations",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "4625e780f9f0cfa7db7d0b27c9fdd71d5cd26cdf31034a4ec73197fadf2546a7",
+  "unresolved_relocation_count": 0
+}

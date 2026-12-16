@@ -1,0 +1,13 @@
+configuration_id,base_profile,change,compile_ready,canonical_exact,raw_exact,raw_exact_any,raw_exact_with_unresolved_relocations,resident_functions,resident_canonical_exact,resident_raw_exact,overlay_functions,overlay_canonical_exact,overlay_raw_exact,raw_nonmatching,average_sequence_ratio,average_instruction_delta,branch_delay_slot_matches,register_allocation_matches,stack_frame_matches,relocation_rows,elapsed_seconds
+gcc-2.7.2-psx-o2-g0-as256-expanddiv,gcc-2.7.2-psx-o2-g0,compiler release GCC 2.7.2 and aspsx-2.56 expand-div,10,6,0,0,0,4,2,0,0,0,0,0,0.83959,0.2,10,7,0,0,1.729642
+gcc-2.8.1-psx-o2-g0-as286,gcc-2.8.1-psx-o2-g0,compiler release GCC 2.8.1,10,6,0,0,0,4,2,0,0,0,0,0,0.76721,0.4,10,6,0,0,1.727174
+gcc-2.8.0-psx-o2-g0-as277,gcc-2.8.0-psx-o2-g0,compiler release GCC 2.8.0 and profile aspsx-2.77,10,6,0,0,0,4,2,0,0,0,0,0,0.76721,0.4,10,6,0,0,1.894705
+gcc-2.95.2-psx-o1-g0-as286,gcc-2.95.2-psx-o2-g0,optimization O1,10,6,0,0,0,4,2,0,0,0,0,0,0.75746,0.6,10,6,0,0,2.028405
+gcc-2.95.2-psx-o2-g4-as286,gcc-2.95.2-psx-o2-g0,small-data threshold G4,10,5,0,0,0,4,2,0,0,0,0,0,0.76793,0.4,10,7,0,0,2.056505
+gcc-2.95.2-psx-o2-g8-as286,gcc-2.95.2-psx-o2-g0,small-data threshold G8,10,5,0,0,0,4,2,0,0,0,0,0,0.76793,0.4,10,7,0,0,2.113121
+gcc-2.95.2-psx-o2-g0-baseline,gcc-2.95.2-psx-o2-g0,baseline O2 G0 aspsx-2.86,10,5,0,0,0,4,2,0,0,0,0,0,0.75054,0.4,10,6,0,0,1.889762
+gcc-2.95.2-psx-o3-g0-as286,gcc-2.95.2-psx-o2-g0,optimization O3,10,5,0,0,0,4,2,0,0,0,0,0,0.75054,0.4,10,6,0,0,2.397951
+gcc-2.95.2-psx-o2-g0-as277,gcc-2.95.2-psx-o2-g0,assembler aspsx-2.77,10,5,0,0,0,4,2,0,0,0,0,0,0.75054,0.4,10,6,0,0,1.733858
+gcc-2.95.2-psx-o2-g0-expanddiv-as286,gcc-2.95.2-psx-o2-g0,maspsx expand-div,10,5,0,0,0,4,2,0,0,0,0,0,0.75054,0.4,10,6,0,0,1.864136
+gcc-2.95.2-psx-o0-g0-as286,gcc-2.95.2-psx-o2-g0,optimization O0,10,0,0,0,0,4,0,0,0,0,0,0,0.2452,14.9,10,0,0,0,1.797713
+gcc-2.95.2-psx-o2-g0-mabi32-as286,gcc-2.95.2-psx-o2-g0,explicit ABI mabi=32,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0,0,0,0,0.529319

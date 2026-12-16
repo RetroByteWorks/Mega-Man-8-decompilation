@@ -1,0 +1,46 @@
+{
+  "address": "0x8010373c",
+  "candidate_sha256": "0d47b59f89567b19afac9c7b1648530764cba997786c28a9ce766c647b807d70",
+  "instruction_count": 7,
+  "mismatch_count": 2,
+  "mismatches": [
+    {
+      "candidate": "0x3c020000",
+      "mask": "0x0000ffff",
+      "offset": 4,
+      "target": "0x3c02801b"
+    },
+    {
+      "candidate": "0x24420000",
+      "mask": "0x0000ffff",
+      "offset": 8,
+      "target": "0x244228fc"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/manual_batch_003/build/gcc-2.8.0-psx-o2-g0/main__MAIN__8010373c/main__MAIN__8010373c.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 4,
+      "section": ".rel.text",
+      "symbol": "DAT_801b28fc",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 8,
+      "section": ".rel.text",
+      "symbol": "DAT_801b28fc",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    }
+  ],
+  "status": "nonmatching",
+  "target_sha256": "719a7acf2a2989451f9ace5a274e213810dc095b3a2f2d53ccb3db0f972d21cf",
+  "unresolved_relocation_count": 0
+}

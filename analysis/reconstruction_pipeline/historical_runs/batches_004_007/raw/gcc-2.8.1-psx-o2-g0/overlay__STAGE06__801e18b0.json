@@ -1,0 +1,14 @@
+{
+  "address": "0x801e18b0",
+  "candidate_sha256": "939d75d4c4a037fe3a007048c89c14c680bd18308d9c23fca0bc8ecde3c4270f",
+  "instruction_count": 12,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "module": "STAGE06",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.8.1-psx-o2-g0/overlay__STAGE06__801e18b0/overlay__STAGE06__801e18b0.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "status": "exact",
+  "target_sha256": "939d75d4c4a037fe3a007048c89c14c680bd18308d9c23fca0bc8ecde3c4270f",
+  "unresolved_relocation_count": 0
+}

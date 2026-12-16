@@ -1,0 +1,97 @@
+# Local toolchains, old compilers, assemblers, SDKs, and virtual environments.
+# These inputs remain available locally but are never versioned.
+.toolchain/*
+!.toolchain/toolchain_manifest.json
+
+# Original game media and extracted copyrighted data.
+SLUS_004.53
+*.BIN
+*.bin
+*.iso
+*.cue
+*.img
+*.rom
+*.z64
+*.v64
+*.n64
+*.zip
+*.7z
+*.rar
+*.dsk
+overlays/
+assets/
+asset_extract/
+extracted_assets/
+textures/
+*.tim
+*.tga
+*.xa
+*.vag
+
+# Proprietary SDK and vendor drops.
+sdk/
+SDK/
+psyq/
+PsyQ/
+psyq_sdk/
+
+# Credentials, private connection material, and machine-local configuration.
+.aws/
+.codex/
+.agents/
+.env
+.env.*
+.ssh/
+*.pem
+*.p12
+*.key
+credentials*
+secrets*
+*_credentials.*
+*_secrets.*
+
+# Generated builds, objects, caches, logs, and local databases.
+**/build/
+**/__pycache__/
+*.py[cod]
+*.o
+*.a
+*.so
+*.dll
+*.dylib
+*.elf
+*.map
+*.log
+*.sqlite
+*.sqlite3
+*.tmp
+*.bak
+
+# Generated reverse-engineering project databases; keep exported research
+# reports and verification CSV/JSON/Markdown files under version control.
+ghidra-overlay-production/
+ghidra-stage00-smoke/
+*.rep/
+
+# Machine-local manifests can contain external absolute paths.
+*.local.json
+
+# Operating-system/editor noise.
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Tool/editor caches.
+.cache/
+.history/
+
+# Bulk generated Ghidra exports
+/exports/
+/overlay_exports-production/
+/overlay_exports-stage00-smoke/
+
+# Bulk candidate generation is suspended; generated candidates stay local and
+# remain available for reproducible local experiments.
+/reconstruction/campaign_candidates/

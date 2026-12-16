@@ -1,0 +1,9 @@
+observation_id,session_date,address,value,execution_context,classification,source,follow_up
+MO-001,2026-12-15,0x801019D0,"expected normalization code; reads 0x801B2954 and 0x801B28EC",controller routine inspection,verified_observation,manual DuckStation observation,record caller and normalized output registers on a future session
+MO-002,2026-12-15,0x801D8000,0x00000006,STAGE00 loaded in RAM,verified_observation,manual DuckStation observation,retain as overlay identity check
+MO-003,2026-12-15,0x801B2980,0x00000000,Mega Man idle in gameplay,verified_observation,manual DuckStation observation,break on writes and capture constructor-time value
+MO-004,2026-12-15,0x8015222C,0x005E005F,idle gameplay memory inspection,verified_observation,manual DuckStation observation,trace s2 before using this location as a table
+MO-005,2026-12-15,0x80152230,0x005F0060,idle gameplay memory inspection,verified_observation,manual DuckStation observation,trace s2 before using this location as a table
+MO-006,2026-12-15,0x80152234,0x00730073,idle gameplay memory inspection,verified_observation,manual DuckStation observation,not a direct executable pointer
+MO-007,2026-12-15,0x80152238,0x00620063,idle gameplay memory inspection,verified_observation,manual DuckStation observation,not a direct executable pointer
+MO-008,2026-12-15,0x801D81B4,valid function prologue,STAGE00 overlay code,verified_observation,manual DuckStation observation,confirm overlay identity before using overlay-relative addresses

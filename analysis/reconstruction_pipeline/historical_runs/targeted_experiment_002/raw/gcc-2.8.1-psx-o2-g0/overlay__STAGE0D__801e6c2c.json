@@ -1,0 +1,33 @@
+{
+  "address": "0x801e6c2c",
+  "candidate_sha256": "dc5579e9b132d75a0a5fcced61acb97bb1c3996149d70f47d55aee4d2576894f",
+  "instruction_count": 13,
+  "mismatch_count": 2,
+  "mismatches": [
+    {
+      "candidate": "0x24020003",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020003",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x34020003"
+    },
+    {
+      "candidate": "0x24020003",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020003",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x34020003"
+    }
+  ],
+  "module": "STAGE0D",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/targeted_experiment_002/build/gcc-2.8.1-psx-o2-g0/overlay__STAGE0D__801e6c2c/overlay__STAGE0D__801e6c2c.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "0cb28302a405770365ae608b3f631d214c5b09e7734823f7f71d16defaad35da",
+  "unresolved_relocation_count": 0
+}

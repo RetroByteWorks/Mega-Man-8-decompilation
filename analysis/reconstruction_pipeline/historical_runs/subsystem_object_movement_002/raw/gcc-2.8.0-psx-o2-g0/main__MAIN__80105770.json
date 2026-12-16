@@ -1,0 +1,88 @@
+{
+  "address": "0x80105770",
+  "candidate_sha256": "956197db8931c3d98c95974e19eb743000021c9eb27f3b7d2d2835e011e3e481",
+  "instruction_count": 16,
+  "mismatch_count": 6,
+  "mismatches": [
+    {
+      "candidate": "0x3c02801d",
+      "mask": "0xffffffff",
+      "object_candidate": "0x3c020000",
+      "offset": 0,
+      "resolved": true,
+      "target": "0x3c03801d"
+    },
+    {
+      "candidate": "0x2443f848",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24430000",
+      "offset": 4,
+      "resolved": true,
+      "target": "0x2463f848"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x00001021"
+    },
+    {
+      "candidate": "0x14400007",
+      "mask": "0xffffffff",
+      "object_candidate": "0x14400007",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x10400005"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x00001021"
+    },
+    {
+      "candidate": "0x00001021",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00001021",
+      "offset": 60,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/subsystem_object_movement_002/build/gcc-2.8.0-psx-o2-g0/main__MAIN__80105770/main__MAIN__80105770.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 0,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801cf848",
+      "section": ".rel.text",
+      "symbol": "DAT_801cf848",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 4,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801cf848",
+      "section": ".rel.text",
+      "symbol": "DAT_801cf848",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 2,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "417e4cad78f9edf83f2379f42d2a76604bdb74c9a657695a91030a80db227f0e",
+  "unresolved_relocation_count": 0
+}

@@ -1,0 +1,11 @@
+function_key,module,category,next_action,retry_profile,first_difference,raw_status
+main:MAIN:8010179c,MAIN,none,retain matching candidate,none,,exact
+overlay:STAGE08:801de210,STAGE08,none,retain matching candidate,none,,exact
+overlay:STAGE0D:801ece30,STAGE0D,none,retain matching candidate,none,,exact
+overlay:STAGE05:801e7a58,STAGE05,none,retain matching candidate,none,,exact
+overlay:STAGE0A:801df540,STAGE0A,none,retain matching candidate,none,,exact
+overlay:STAGE04:801dad00,STAGE04,none,retain matching candidate,none,,exact
+overlay:STAGE05:801d8d64,STAGE05,none,retain matching candidate,none,,exact
+overlay:STAGE05:801e7a4c,STAGE05,none,retain matching candidate,none,,exact
+overlay:STAGE0A:801dc05c,STAGE0A,none,retain matching candidate,none,,exact
+overlay:STAGE05:801dfd08,STAGE05,none,retain matching candidate,none,,exact

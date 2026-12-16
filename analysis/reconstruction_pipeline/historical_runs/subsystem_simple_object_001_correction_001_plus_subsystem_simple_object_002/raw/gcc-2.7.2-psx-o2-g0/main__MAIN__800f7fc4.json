@@ -1,0 +1,28 @@
+{
+  "address": "0x800f7fc4",
+  "candidate_sha256": "6f3ed7284a1d6564e60c7288c5e56d4eadab14c3cf0e4dc08ec2910e6001c35a",
+  "instruction_count": 15,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_001_correction_001_plus_subsystem_simple_object_002/build/gcc-2.7.2-psx-o2-g0/main__MAIN__800f7fc4/main__MAIN__800f7fc4.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 16,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x800f7f58",
+      "section": ".rel.text",
+      "symbol": "FUN_800f7f58",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 1,
+  "status": "exact_with_resolved_relocations",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "8ea8162d20f41b0b555d0964e2333126478fb5a85a381197416b1454908a88c8",
+  "unresolved_relocation_count": 0
+}

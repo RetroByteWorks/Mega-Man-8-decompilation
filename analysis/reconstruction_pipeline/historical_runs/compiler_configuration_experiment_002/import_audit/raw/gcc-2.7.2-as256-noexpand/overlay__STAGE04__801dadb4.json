@@ -1,0 +1,16 @@
+{
+  "address": "0x801dadb4",
+  "candidate_sha256": "2bd69c1f804e7d6be29e3bbfbf89e82306d1497c1be9e2e3b521320abda58934",
+  "instruction_count": 9,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "module": "STAGE04",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/compiler_configuration_experiment_002/gcc-2.7.2-as256-noexpand/build/overlay__STAGE04__801dadb4/overlay__STAGE04__801dadb4.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "exact",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "2bd69c1f804e7d6be29e3bbfbf89e82306d1497c1be9e2e3b521320abda58934",
+  "unresolved_relocation_count": 0
+}

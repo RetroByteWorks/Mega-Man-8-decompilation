@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "purpose": "ten-function one-variable historical compiler calibration; not a reconstruction campaign",
+  "baseline": "gcc-2.95.2-psx-o2-g0",
+  "configurations": [
+    {
+      "id": "gcc-2.95.2-psx-o2-g0-baseline",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "change": "baseline O2 G0 aspsx-2.86"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o0-g0-as286",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O0", "-G0"],
+      "assembler_flags": ["-mips1", "-G0"],
+      "change": "optimization O0"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o1-g0-as286",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O1", "-G0"],
+      "assembler_flags": ["-mips1", "-G0"],
+      "change": "optimization O1"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o3-g0-as286",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O3", "-G0"],
+      "assembler_flags": ["-mips1", "-G0"],
+      "change": "optimization O3"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o2-g4-as286",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O2", "-G4"],
+      "assembler_flags": ["-mips1", "-G4"],
+      "gp_mode": "G4",
+      "change": "small-data threshold G4"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o2-g8-as286",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O2", "-G8"],
+      "assembler_flags": ["-mips1", "-G8"],
+      "gp_mode": "G8",
+      "change": "small-data threshold G8"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o2-g0-as277",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O2", "-G0"],
+      "assembler_flags": ["-mips1", "-G0"],
+      "aspsx_version": "2.77",
+      "change": "assembler aspsx-2.77"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o2-g0-expanddiv-as286",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O2", "-G0"],
+      "assembler_flags": ["-mips1", "-G0"],
+      "expand_div": true,
+      "change": "maspsx expand-div"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o2-g0-mabi32-as286",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O2", "-G0", "-mabi=32"],
+      "assembler_flags": ["-mips1", "-G0"],
+      "abi_mode": "mabi=32-explicit",
+      "change": "explicit ABI mabi=32"
+    },
+    {
+      "id": "gcc-2.8.1-psx-o2-g0-as286",
+      "base_profile": "gcc-2.8.1-psx-o2-g0",
+      "change": "compiler release GCC 2.8.1"
+    },
+    {
+      "id": "gcc-2.8.0-psx-o2-g0-as277",
+      "base_profile": "gcc-2.8.0-psx-o2-g0",
+      "change": "compiler release GCC 2.8.0 and profile aspsx-2.77"
+    },
+    {
+      "id": "gcc-2.7.2-psx-o2-g0-as256-expanddiv",
+      "base_profile": "gcc-2.7.2-psx-o2-g0",
+      "change": "compiler release GCC 2.7.2 and aspsx-2.56 expand-div"
+    }
+  ]
+}

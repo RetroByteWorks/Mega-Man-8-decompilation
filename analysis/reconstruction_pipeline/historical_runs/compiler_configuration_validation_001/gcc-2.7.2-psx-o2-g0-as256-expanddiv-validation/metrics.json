@@ -1,0 +1,39 @@
+{
+  "abi_mode": "psx-o32-default",
+  "aspsx_version": "2.56",
+  "assembler_flags": [
+    "-mips1",
+    "-G0"
+  ],
+  "average_instruction_delta": 0.8,
+  "average_sequence_ratio": 0.654656,
+  "base_profile": "gcc-2.7.2-psx-o2-g0",
+  "branch_delay_slot_matches": 25,
+  "canonical_exact": 2,
+  "change": "observed best calibration configuration: GCC 2.7.2, aspsx 2.56, expand-div",
+  "compile_ready": 25,
+  "compiler": "./.toolchain/compilers/gcc-2.7.2-psx/gcc",
+  "compiler_flags": [
+    "-O2",
+    "-G0"
+  ],
+  "configuration_id": "gcc-2.7.2-psx-o2-g0-as256-expanddiv-validation",
+  "elapsed_seconds": 5.269336,
+  "expand_div": true,
+  "functions": 25,
+  "gp_mode": "G0",
+  "overlay_canonical_exact": 0,
+  "overlay_functions": 0,
+  "overlay_raw_exact": 0,
+  "raw_exact": 0,
+  "raw_exact_any": 0,
+  "raw_exact_with_unresolved_relocations": 0,
+  "raw_nonmatching": 0,
+  "register_allocation_matches": 10,
+  "relocation_rows": 0,
+  "resident_canonical_exact": 0,
+  "resident_functions": 2,
+  "resident_raw_exact": 0,
+  "stack_frame_matches": 0,
+  "status_path": "analysis/reconstruction_pipeline/historical_runs/compiler_configuration_validation_001/gcc-2.7.2-psx-o2-g0-as256-expanddiv-validation/status.csv"
+}

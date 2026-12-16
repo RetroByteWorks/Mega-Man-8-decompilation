@@ -1,0 +1,20 @@
+{
+  "compile_failures": 0,
+  "completed_queue": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_005_completed.csv",
+  "elapsed_seconds": 93.160245,
+  "functions": 100,
+  "historical_canonical_matches": 0,
+  "historical_raw_matches": 100,
+  "historical_status_counts": {
+    "profile-raw-matching": 100
+  },
+  "historically_verified": 100,
+  "object_failures": 0,
+  "preserves_profile_reports": true,
+  "profile_count": 4,
+  "profile_failures": 0,
+  "queue": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_005.csv",
+  "results_dir": "./analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_005",
+  "throughput_functions_per_second": 1.0734192465895727,
+  "unique_source_compile_failures": []
+}

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "status": "compile-blocked",
+  "comparisons": 1600,
+  "profiles": [
+    {
+      "profile_id": "gcc-2.7.2-psx-o2-g0",
+      "result_file": "analysis/reconstruction_pipeline/historical_historical_272_status.csv",
+      "comparisons": 400,
+      "compile_ready": 398,
+      "matching": 15,
+      "profile_failure": true,
+      "top_compile_causes": [
+        [
+          "unknown",
+          184
+        ],
+        [
+          "<temporary-input-dir>/main__MAIN__801041dc.c: In function `FUN_801041dc':",
+          1
+        ],
+        [
+          "<temporary-input-dir>/overlay__STAGE08__801def8c.c: In function `FUN_801def8c':",
+          1
+        ]
+      ]
+    },
+    {
+      "profile_id": "gcc-2.8.0-psx-o2-g0",
+      "result_file": "analysis/reconstruction_pipeline/historical_historical_280_status.csv",
+      "comparisons": 400,
+      "compile_ready": 398,
+      "matching": 15,
+      "profile_failure": true,
+      "top_compile_causes": [
+        [
+          "unknown",
+          184
+        ],
+        [
+          "<temporary-input-dir>/main__MAIN__801041dc.c: In function `FUN_801041dc':",
+          1
+        ],
+        [
+          "<temporary-input-dir>/overlay__STAGE08__801def8c.c: In function `FUN_801def8c':",
+          1
+        ]
+      ]
+    },
+    {
+      "profile_id": "gcc-2.8.1-psx-o2-g0",
+      "result_file": "analysis/reconstruction_pipeline/historical_historical_281_status.csv",
+      "comparisons": 400,
+      "compile_ready": 398,
+      "matching": 15,
+      "profile_failure": true,
+      "top_compile_causes": [
+        [
+          "unknown",
+          184
+        ],
+        [
+          "<temporary-input-dir>/main__MAIN__801041dc.c: In function `FUN_801041dc':",
+          1
+        ],
+        [
+          "<temporary-input-dir>/overlay__STAGE08__801def8c.c: In function `FUN_801def8c':",
+          1
+        ]
+      ]
+    },
+    {
+      "profile_id": "gcc-2.95.2-psx-o2-g0",
+      "result_file": "analysis/reconstruction_pipeline/historical_historical_2952_status.csv",
+      "comparisons": 400,
+      "compile_ready": 398,
+      "matching": 14,
+      "profile_failure": true,
+      "top_compile_causes": [
+        [
+          "unknown",
+          184
+        ],
+        [
+          "<temporary-input-dir>/main__MAIN__801041dc.c: In function `FUN_801041dc':",
+          1
+        ],
+        [
+          "<temporary-input-dir>/overlay__STAGE08__801def8c.c: In function `FUN_801def8c':",
+          1
+        ]
+      ]
+    }
+  ],
+  "action": "repair the two compile failures and recheck only that two-function batch; do not rerun the 400-function queue"
+}

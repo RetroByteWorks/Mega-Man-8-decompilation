@@ -1,0 +1,21 @@
+{
+  "address": "0x80110920",
+  "candidate_sha256": "bf0bab7bf9f7c7af6df6720ec3ca283b785f6e80e216eb3b120c4a0bafb739a6",
+  "instruction_count": 14,
+  "mismatch_count": 1,
+  "mismatches": [
+    {
+      "candidate": "0x24020007",
+      "mask": "0xffffffff",
+      "offset": 36,
+      "target": "0x34020007"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/correction_004_007/build/gcc-2.8.0-psx-o2-g0/main__MAIN__80110920/main__MAIN__80110920.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "status": "nonmatching",
+  "target_sha256": "c917f613381e27953b9e46ceeeb6bb169ee620b12a10b185bf039931692f78a9",
+  "unresolved_relocation_count": 0
+}

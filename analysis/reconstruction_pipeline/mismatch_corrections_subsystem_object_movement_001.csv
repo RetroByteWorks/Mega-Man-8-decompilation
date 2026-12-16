@@ -1,0 +1,8 @@
+function_key,category,next_action,retry_profile,first_difference,raw_status,assessment
+main:MAIN:80104c34,register-allocation,retain genuine C and test historical profiles,none,target loads x/y before velocity registers,nonmatching,source field offsets and operation order agree with assembly
+main:MAIN:80104c58,register-allocation,retain genuine C and test historical profiles,none,target uses v0/a1/v1/a2 load schedule,candidate uses modern temporary allocation,nonmatching,shared acceleration and gravity model agrees
+main:MAIN:8010488c,global-addressing,retain genuine C and test historical profiles,none,target materializes table base through 0x80150000 - 0x8c,nonmatching,relocation representation and table type remain to validate
+main:MAIN:801049c0,branch-scheduling,retain genuine C and test historical profiles,none,target decrements byte before branch and uses delay-slot move,nonmatching,animation cursor semantics agree but backend schedule differs
+main:MAIN:80104a68,call-frame,retain genuine C and defer exact correction,none,target has non-tail jal with 0x18-byte frame,candidate modern compiler tail-jumps,nonmatching,control-flow semantics agree; do not force artificial assembly
+main:MAIN:80104aec,signed-range,retain genuine C and test historical profiles,none,target derives signed 16-bit offset through sll/sra,candidate has equivalent but different lowering,nonmatching,range arithmetic and visibility call agree
+main:MAIN:80104b84,global-indexing,retain genuine C and test historical profiles,none,target keeps selector in a2 and count in a3,nonmatching,global tables and signed count semantics remain evidence-based

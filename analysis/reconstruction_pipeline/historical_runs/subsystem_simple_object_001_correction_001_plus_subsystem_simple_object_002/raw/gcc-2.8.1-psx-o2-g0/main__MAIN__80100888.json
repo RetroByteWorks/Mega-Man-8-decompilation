@@ -1,0 +1,33 @@
+{
+  "address": "0x80100888",
+  "candidate_sha256": "6ddf78e27c7c4747e91f5b3279a62c79f3c7f5a043512b7ddea9061d1fe8340f",
+  "instruction_count": 16,
+  "mismatch_count": 2,
+  "mismatches": [
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020001",
+      "offset": 0,
+      "resolved": false,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0x24020100",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020100",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x34020100"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_001_correction_001_plus_subsystem_simple_object_002/build/gcc-2.8.1-psx-o2-g0/main__MAIN__80100888/main__MAIN__80100888.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "a1d624abc2a7bfa253c6e1de64e3f4d8f20e23e3980bfa1d760689acba3526d6",
+  "unresolved_relocation_count": 0
+}

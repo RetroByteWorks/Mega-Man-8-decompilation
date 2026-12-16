@@ -1,0 +1,16 @@
+{
+  "mismatch_count_changes": 4,
+  "relocation_rows": 12,
+  "resolved_relocation_rows": 4,
+  "rows": 20,
+  "status_changes": 0,
+  "unresolved_relocation_rows": 0,
+  "with_statuses": {
+    "exact": 6,
+    "nonmatching": 14
+  },
+  "without_statuses": {
+    "exact": 6,
+    "nonmatching": 14
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "scope": "project-local historical PS1 toolchain; do not distribute game or SDK inputs",
+  "source_repositories": {
+    "old-gcc": {
+      "url": "https://github.com/decompals/old-gcc",
+      "commit": "b74211c9d959e9724802f3177c8229cd67202c87"
+    },
+    "maspsx": {
+      "url": "https://github.com/mkst/maspsx",
+      "commit": "423ffc6bca05e53f9b7ab06159d0cbe71111bc90"
+    }
+  },
+  "compiler_artifacts": {
+    "release": "old-gcc 0.17",
+    "gcc-2.95.2-psx.tar.gz": "sha256:932ed3669710a82b12570c29c46ff42989b6505b2af10db84d4551d55dfc0b1c",
+    "gcc-2.8.1-psx.tar.gz": "sha256:f6f6e883942d4d3289d048236c672e71ed410e546aaae8ff655952f1567e1be0",
+    "gcc-2.8.0-psx.tar.gz": "sha256:1a3c956fe8aea5ebdb251749d95de2c84f023530584d7bd663744b5ec24050b7",
+    "gcc-2.7.2-psx.tar.gz": "sha256:500a459b3485e885a8d302cac23c2a4632f3900e03a09153f6190699fd723571"
+  },
+  "python_environment": {
+    "python": "3.12.3",
+    "splat64": "0.50.0",
+    "PyYAML": "6.0.3",
+    "rabbitizer": "1.16.2",
+    "spimdisasm": "1.43.0",
+    "maspsx_requirements_note": "upstream legacy exact pins PyYAML 5.4.1/rabbitizer 1.12.0/spimdisasm 1.28.0; PyYAML 5.4.1 cannot build on Python 3.12, so splat64-compatible versions are installed"
+  },
+  "binutils": {
+    "assembler": "mipsel-linux-gnu-as 2.42",
+    "linker": "mipsel-linux-gnu-ld 2.42",
+    "objdump": "mipsel-linux-gnu-objdump 2.42",
+    "readelf": "mipsel-linux-gnu-readelf 2.42",
+    "installation": "pre-existing host tools reused without sudo; paths are recorded by the matrix"
+  },
+  "compiler_runtime": {
+    "filesystem_note": "old 32-bit compiler binaries cannot stat /mnt/c files; candidate C is staged temporarily under /tmp and all outputs remain project-local",
+    "sdk_policy": "no PsyQ SDK files installed or copied"
+  }
+}

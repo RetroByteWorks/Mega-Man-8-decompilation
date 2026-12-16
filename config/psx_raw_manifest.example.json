@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "note": "Example only. Keep original executable and overlays outside this repository.",
+  "modules": [
+    {
+      "module": "MAIN",
+      "kind": "psx_exe",
+      "path": "/path/to/SLUS_004.53",
+      "virtual_base": "0x80010000",
+      "file_offset": "0x800"
+    },
+    {
+      "module": "STAGE00",
+      "kind": "overlay",
+      "path": "/path/to/OVL/STAGE00.BIN",
+      "virtual_base": "0x801d8000",
+      "file_offset": "0x0"
+    }
+  ],
+  "symbols": {
+    "FUN_801d9290": "0x801d9290",
+    "DAT_801b29a1": "0x801b29a1"
+  },
+  "identity_policy": "module plus virtual address; overlays are separate non-simultaneous address spaces"
+}

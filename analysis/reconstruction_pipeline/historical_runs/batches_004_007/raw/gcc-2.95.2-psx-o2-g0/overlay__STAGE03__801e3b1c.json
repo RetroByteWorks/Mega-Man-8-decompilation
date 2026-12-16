@@ -1,0 +1,87 @@
+{
+  "address": "0x801e3b1c",
+  "candidate_sha256": "981103a8715ce2d38d122efe04743c1c69452738593d0a56f030ee8d07e5ce17",
+  "instruction_count": 13,
+  "mismatch_count": 12,
+  "mismatches": [
+    {
+      "candidate": "0x00802821",
+      "mask": "0xffffffff",
+      "offset": 0,
+      "target": "0x8c820018"
+    },
+    {
+      "candidate": "0x8ca20018",
+      "mask": "0xffffffff",
+      "offset": 4,
+      "target": "0x3c030004"
+    },
+    {
+      "candidate": "0x3c040004",
+      "mask": "0xffffffff",
+      "offset": 8,
+      "target": "0x00431021"
+    },
+    {
+      "candidate": "0x00441021",
+      "mask": "0xffffffff",
+      "offset": 16,
+      "target": "0x0062182b"
+    },
+    {
+      "candidate": "0x0062182b",
+      "mask": "0xffffffff",
+      "offset": 20,
+      "target": "0x10600005"
+    },
+    {
+      "candidate": "0x10600005",
+      "mask": "0xffffffff",
+      "offset": 24,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "offset": 28,
+      "target": "0x8c820020"
+    },
+    {
+      "candidate": "0x8ca20020",
+      "mask": "0xffffffff",
+      "offset": 32,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "offset": 36,
+      "target": "0x00021023"
+    },
+    {
+      "candidate": "0x00021023",
+      "mask": "0xffffffff",
+      "offset": 40,
+      "target": "0xac820020"
+    },
+    {
+      "candidate": "0xaca20020",
+      "mask": "0xffffffff",
+      "offset": 44,
+      "target": "0x03e00008"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "offset": 48,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE03",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.95.2-psx-o2-g0/overlay__STAGE03__801e3b1c/overlay__STAGE03__801e3b1c.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "status": "nonmatching",
+  "target_sha256": "73321e2f5f6c022fef5c11a999d8a5d2ca7b0b6e069634be78877c3b78464112",
+  "unresolved_relocation_count": 0
+}

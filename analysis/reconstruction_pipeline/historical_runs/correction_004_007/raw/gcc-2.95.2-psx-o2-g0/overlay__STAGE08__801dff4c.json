@@ -1,0 +1,51 @@
+{
+  "address": "0x801dff4c",
+  "candidate_sha256": "a4fcac755a4426b7a613cb2e9a45a97ba701213553cdde23386dc506c2716fff",
+  "instruction_count": 10,
+  "mismatch_count": 6,
+  "mismatches": [
+    {
+      "candidate": "0x14400003",
+      "mask": "0xffffffff",
+      "offset": 12,
+      "target": "0x10400003"
+    },
+    {
+      "candidate": "0x30a500ff",
+      "mask": "0xffffffff",
+      "offset": 16,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "offset": 20,
+      "target": "0x08077fdb"
+    },
+    {
+      "candidate": "0xa0650056",
+      "mask": "0xffffffff",
+      "offset": 24,
+      "target": "0xa0650057"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "offset": 28,
+      "target": "0xa0650056"
+    },
+    {
+      "candidate": "0xa0650057",
+      "mask": "0xffffffff",
+      "offset": 32,
+      "target": "0x03e00008"
+    }
+  ],
+  "module": "STAGE08",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/correction_004_007/build/gcc-2.95.2-psx-o2-g0/overlay__STAGE08__801dff4c/overlay__STAGE08__801dff4c.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "status": "nonmatching",
+  "target_sha256": "6783d7b25378b8cf9c7cbf5f25c4025470951972a1873fb29d9728fbf104244e",
+  "unresolved_relocation_count": 0
+}

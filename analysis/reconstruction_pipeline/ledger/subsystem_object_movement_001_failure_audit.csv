@@ -1,0 +1,2 @@
+queue,source_count,profile_count,attempts,compile_failures,object_files,comparison_attempts,classification,root_cause,next_action
+subsystem_object_movement_001,7,4,28,28,0,0,source-compile-failure,quoted shared header was not staged into historical /tmp input directory,rerun correction_001 after compatibility preflight

@@ -1,0 +1,89 @@
+{
+  "address": "0x801dfa44",
+  "candidate_sha256": "b971f2a19275491ed0c25ab191b246e5b2070455893ee43c495bae5d4847c143",
+  "instruction_count": 12,
+  "mismatch_count": 9,
+  "mismatches": [
+    {
+      "candidate": "0x8c83004c",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8c83004c",
+      "offset": 0,
+      "resolved": false,
+      "target": "0x8c82004c"
+    },
+    {
+      "candidate": "0x90620000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x90620000",
+      "offset": 8,
+      "resolved": false,
+      "target": "0x90430000"
+    },
+    {
+      "candidate": "0x10400006",
+      "mask": "0xffffffff",
+      "object_candidate": "0x10400006",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x10600005"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x24450054"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x340300ff"
+    },
+    {
+      "candidate": "0x00431021",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00431021",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x00a21021"
+    },
+    {
+      "candidate": "0x240300ff",
+      "mask": "0xffffffff",
+      "object_candidate": "0x240300ff",
+      "offset": 36,
+      "resolved": false,
+      "target": "0xa0430000"
+    },
+    {
+      "candidate": "0xa0430054",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa0430054",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x03e00008"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 44,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE0A",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/targeted_experiment_002/build/gcc-2.8.0-psx-o2-g0/overlay__STAGE0A__801dfa44/overlay__STAGE0A__801dfa44.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "99acc65b8b2abc3b6ef6d3ba87062829156c56e6c924a0dd224ef409a25e1aef",
+  "unresolved_relocation_count": 0
+}

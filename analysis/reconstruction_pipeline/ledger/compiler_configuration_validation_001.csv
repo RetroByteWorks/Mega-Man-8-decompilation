@@ -1,0 +1,4 @@
+configuration_id,functions,compile_ready,compilation_failures,raw_compared,strict_raw_exact,unique_exact_functions,newly_recovered_functions,mean_sequence_ratio,resident_raw_exact,overlay_raw_exact,register_allocation_matches,delay_slot_instruction_matches,decision,next_action
+gcc-2.7.2-psx-o2-g0-as256-expanddiv-validation,25,25,0,25,2,2,0,0.654656,0,2,10,33/61,provisional-similarity-improvement-only, isolate compiler/assembler/expand-div
+gcc-2.95.2-psx-o1-g0-as286-validation,25,25,0,25,2,2,0,0.601244,0,2,7,21/61,control-similarity-improvement-only, isolate compiler/assembler/expand-div
+gcc-2.95.2-psx-o2-g0-baseline-validation,25,25,0,25,0,0,0,0.613680,0,0,5,17/61,baseline-no-new-exact, isolate compiler/assembler/expand-div

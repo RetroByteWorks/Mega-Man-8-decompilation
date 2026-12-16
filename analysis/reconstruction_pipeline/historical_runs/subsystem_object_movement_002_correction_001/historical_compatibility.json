@@ -1,0 +1,8 @@
+{
+  "compatible": true,
+  "findings": [],
+  "queue": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_object_movement_002_correction_001.csv",
+  "schema": 1,
+  "source_root": "./reconstruction/manual_candidates",
+  "sources": 5
+}

@@ -1,0 +1,125 @@
+{
+  "compile_failures": 2,
+  "elapsed_seconds": 10.519867,
+  "functions": 10,
+  "object_failures": 0,
+  "profile_failures": 0,
+  "profile_reports": [
+    {
+      "compile_failures": 0,
+      "compile_ready": 10,
+      "elapsed_seconds": 2.843562,
+      "expected": 10,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 1.063763,
+        "elapsed_seconds": 2.503855,
+        "functions": 10,
+        "functions_per_second": 3.993842,
+        "manifest": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_001.csv",
+        "object_work_seconds": 0.432235,
+        "profile_id": "gcc-2.95.2-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "matching": 1,
+          "nonmatching": 9
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.95.2-psx-o2-g0",
+      "report_complete": true,
+      "rows": 10
+    },
+    {
+      "compile_failures": 2,
+      "compile_ready": 8,
+      "elapsed_seconds": 2.252474,
+      "expected": 10,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 0.814856,
+        "elapsed_seconds": 1.949991,
+        "functions": 10,
+        "functions_per_second": 5.128227,
+        "manifest": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_001.csv",
+        "object_work_seconds": 0.32489,
+        "profile_id": "gcc-2.8.1-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "matching": 1,
+          "nonmatching": 9
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.8.1-psx-o2-g0",
+      "report_complete": true,
+      "rows": 10
+    },
+    {
+      "compile_failures": 0,
+      "compile_ready": 10,
+      "elapsed_seconds": 2.60777,
+      "expected": 10,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 0.825702,
+        "elapsed_seconds": 2.281055,
+        "functions": 10,
+        "functions_per_second": 4.383937,
+        "manifest": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_001.csv",
+        "object_work_seconds": 0.429214,
+        "profile_id": "gcc-2.8.0-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "matching": 1,
+          "nonmatching": 9
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.8.0-psx-o2-g0",
+      "report_complete": true,
+      "rows": 10
+    },
+    {
+      "compile_failures": 0,
+      "compile_ready": 10,
+      "elapsed_seconds": 2.770601,
+      "expected": 10,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 0.839577,
+        "elapsed_seconds": 2.468885,
+        "functions": 10,
+        "functions_per_second": 4.050412,
+        "manifest": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_001.csv",
+        "object_work_seconds": 0.704827,
+        "profile_id": "gcc-2.7.2-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "matching": 1,
+          "nonmatching": 9
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.7.2-psx-o2-g0",
+      "report_complete": true,
+      "rows": 10
+    }
+  ],
+  "queue": "./analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_001.csv",
+  "results_dir": "./analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_001",
+  "reuse": true,
+  "workers": 4
+}

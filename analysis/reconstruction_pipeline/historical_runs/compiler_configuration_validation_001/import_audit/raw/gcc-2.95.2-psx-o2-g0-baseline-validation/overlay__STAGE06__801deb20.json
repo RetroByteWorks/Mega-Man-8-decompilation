@@ -1,0 +1,89 @@
+{
+  "address": "0x801deb20",
+  "candidate_sha256": "f7fce3011c3b2cf1bd3596bc934ff292e24151cb68b16469dcd5f945b9aeb7b6",
+  "instruction_count": 13,
+  "mismatch_count": 9,
+  "mismatches": [
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 8,
+      "resolved": false,
+      "target": "0x8c85003c"
+    },
+    {
+      "candidate": "0x00022c43",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00022c43",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x00021443"
+    },
+    {
+      "candidate": "0x04a10002",
+      "mask": "0xffffffff",
+      "object_candidate": "0x04a10002",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x04410002"
+    },
+    {
+      "candidate": "0x00a01821",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00a01821",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x00401821"
+    },
+    {
+      "candidate": "0x00051823",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00051823",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x00031823"
+    },
+    {
+      "candidate": "0x8c82003c",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8c82003c",
+      "offset": 36,
+      "resolved": false,
+      "target": "0xa0a30001"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x8c83003c"
+    },
+    {
+      "candidate": "0xa0430001",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa0430001",
+      "offset": 44,
+      "resolved": false,
+      "target": "0x03e00008"
+    },
+    {
+      "candidate": "0x8c83003c",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8c83003c",
+      "offset": 48,
+      "resolved": false,
+      "target": "0xa0620003"
+    }
+  ],
+  "module": "STAGE06",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/compiler_configuration_validation_001/gcc-2.95.2-psx-o2-g0-baseline-validation/build/overlay__STAGE06__801deb20/overlay__STAGE06__801deb20.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "3a3a9cc332e7893497ba3942f57dab2d3df99b1b0decd0e3d26d6afdbac59875",
+  "unresolved_relocation_count": 0
+}

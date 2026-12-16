@@ -1,0 +1,3 @@
+function_key,module,address,canonical_matching_profiles,raw_matching_profiles,raw_statuses,raw_relocation_count,raw_unresolved_relocation_count,aggregate_status,ledger_action
+main:MAIN:800f7fc4,MAIN,0x800f7fc4,,gcc-2.7.2-psx-o2-g0,exact_with_resolved_relocations,1,0,historically-verified-candidate,added once to 57-function ledger; preserve canonical nonmatch
+overlay:STAGE00:801de9e8,STAGE00,0x801de9e8,,gcc-2.7.2-psx-o2-g0,exact_with_resolved_relocations,1,0,historically-verified-candidate,added once to 57-function ledger; preserve canonical nonmatch

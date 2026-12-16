@@ -1,0 +1,11 @@
+result_id,session_date,address,breakpoint_type,observed_result,expected_result,status,classification,source,notes
+BR-001,2026-12-15,0x801019D0,execution,"normalization instructions observed; reads 0x801B2954 and 0x801B28EC",controller normalizer reached and reads verified,pass,verified_observation,manual DuckStation observation,"Caller and output transition were not captured."
+BR-002,2026-12-15,0x801D81B4,execution,"valid function prologue observed",loaded STAGE00 frame entry,pass,verified_observation,manual DuckStation observation,"Confirms code presence; does not resolve dispatch-table data."
+BR-003,2026-12-15,0x801D8230,instruction inspection,"lbu v0, 0x0(s0)",pool-B/object dispatch loop instruction,pass,verified_observation,manual DuckStation observation,"s0 initialization not established."
+BR-004,2026-12-15,0x801D8238,instruction inspection,"sll v0, v0, 2",scaled dispatch index,pass,verified_observation,manual DuckStation observation,"No handler target inferred."
+BR-005,2026-12-15,0x801D823C,instruction inspection,"addu v0, v0, s2",table-base addition,pass,verified_observation,manual DuckStation observation,"s2 initialization not established."
+BR-006,2026-12-15,0x801D8248,instruction inspection,"lw v0, 0x0(v0)",indirect handler load,pass,verified_observation,manual DuckStation observation,"Source address must be recovered from s2 and v0."
+BR-007,2026-12-15,0x801D8250,execution/instruction inspection,"jalr ra, v0",indirect handler call,pass,verified_observation,manual DuckStation observation,"Loaded v0 target was not captured."
+BR-008,2026-12-15,0x801D8254,instruction inspection,"addu a0, s1, zero",slot passed as a0 after jalr delay slot,pass,verified_observation,manual DuckStation observation,"s1 initialization and candidate identity remain unresolved."
+BR-009,2026-12-15,0x801B2980,memory inspection,"0x00000000 while Mega Man idle",nonzero live player pointer expected by prior hypothesis,discrepant,discrepancy,manual DuckStation observation,"Do not treat the global as continuously populated."
+BR-010,2026-12-15,0x8015222C,memory inspection,"0x005E005F; adjacent values are 0x005F0060, 0x00730073, 0x00620063",direct function-pointer table expected,rejected,rejected_hypothesis,manual DuckStation observation,"The prior direct-table interpretation is rejected."

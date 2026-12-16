@@ -1,0 +1,72 @@
+{
+  "address": "0x801f4dd4",
+  "candidate_sha256": "d0313157c20c3dc38c080f92c6b6ebc7808000a3b4e8b62dab813c9eecbfcc0c",
+  "instruction_count": 11,
+  "mismatch_count": 4,
+  "mismatches": [
+    {
+      "candidate": "0x00021600",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00021600",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x3c01801b"
+    },
+    {
+      "candidate": "0x00021603",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00021603",
+      "offset": 32,
+      "resolved": false,
+      "target": "0xa02229a1"
+    },
+    {
+      "candidate": "0x3c03801b",
+      "mask": "0xffffffff",
+      "object_candidate": "0x3c030000",
+      "offset": 36,
+      "resolved": true,
+      "target": "0x03e00008"
+    },
+    {
+      "candidate": "0xa06229a1",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa0620000",
+      "offset": 40,
+      "resolved": true,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE0D",
+  "object_path": "reconstruction/build/corrections/manual_batch_008/overlay__STAGE0D__801f4dd4/overlay__STAGE0D__801f4dd4.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 36,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801b29a1",
+      "section": ".rel.text",
+      "symbol": "DAT_801b29a1",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 40,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801b29a1",
+      "section": ".rel.text",
+      "symbol": "DAT_801b29a1",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    }
+  ],
+  "resolved_relocation_count": 2,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "4625e780f9f0cfa7db7d0b27c9fdd71d5cd26cdf31034a4ec73197fadf2546a7",
+  "unresolved_relocation_count": 0
+}

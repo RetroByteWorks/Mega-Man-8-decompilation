@@ -1,0 +1,57 @@
+{
+  "address": "0x80104c9c",
+  "candidate_sha256": "ddb0fb211f29a3b70bcd3fa3a24efcbde52894a2e0a34bb9687cf0adb627ad00",
+  "instruction_count": 12,
+  "mismatch_count": 7,
+  "mismatches": [
+    {
+      "candidate": "0x8c860018",
+      "mask": "0xffffffff",
+      "offset": 8,
+      "target": "0x8c830010"
+    },
+    {
+      "candidate": "0x8c83000c",
+      "mask": "0xffffffff",
+      "offset": 12,
+      "target": "0x8c860018"
+    },
+    {
+      "candidate": "0x8c820010",
+      "mask": "0xffffffff",
+      "offset": 20,
+      "target": "0x8c82000c"
+    },
+    {
+      "candidate": "0x00651821",
+      "mask": "0xffffffff",
+      "offset": 24,
+      "target": "0x00661823"
+    },
+    {
+      "candidate": "0xac83000c",
+      "mask": "0xffffffff",
+      "offset": 32,
+      "target": "0xac830010"
+    },
+    {
+      "candidate": "0x00461023",
+      "mask": "0xffffffff",
+      "offset": 36,
+      "target": "0x00451021"
+    },
+    {
+      "candidate": "0xac820010",
+      "mask": "0xffffffff",
+      "offset": 44,
+      "target": "0xac82000c"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.8.0-psx-o2-g0/main__MAIN__80104c9c/main__MAIN__80104c9c.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "status": "nonmatching",
+  "target_sha256": "3bd6ba781c09383dc2b79d3299482315305bf8adcc58e01e44c4c428b11aa963",
+  "unresolved_relocation_count": 0
+}

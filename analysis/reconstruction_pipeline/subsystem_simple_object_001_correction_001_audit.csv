@@ -1,0 +1,4 @@
+function_key,before_candidate_instructions,after_candidate_instructions,before_sequence_ratio,after_sequence_ratio,before_modern_raw_mismatches,after_modern_raw_mismatches,before_best_historical_mismatches,after_historical_status,delta_summary
+main:MAIN:80100888,15,15,0.7097,0.7742,15,16,4,not-run-host-runtime-blocked,store order improved sequence similarity by 0.0645 but modern byte-store coalescing added one raw mismatch
+main:MAIN:8010f508,15,15,0.5161,0.5161,13,13,1,not-run-host-runtime-blocked,nested unsigned flag model produced no modern instruction change; historical best remains one mismatch before rerun
+main:MAIN:80133228,9,9,0.2105,0.2105,10,10,1,not-run-host-runtime-blocked,zero-based source correction produced no modern instruction change; historical best remains one mismatch before rerun

@@ -1,0 +1,23 @@
+{
+  "all_historical_matches_raw_exact": true,
+  "baseline_elapsed_seconds": 17.48955,
+  "baseline_functions_per_second": 0.8576549996998207,
+  "comparison_classification_counts": {
+    "genuine-instruction-mismatch": 4,
+    "genuine-instruction-mismatch-with-relocations": 55,
+    "raw-exact-relocation-or-canonical-only": 1
+  },
+  "functions": 15,
+  "historical_verified_raw_status_counts": {
+    "exact_with_resolved_relocations": 1
+  },
+  "historically_verified_functions": 1,
+  "modern_raw_exact_historical_nonmatch_count": 0,
+  "modern_raw_exact_historical_nonmatches": [],
+  "profile_rows": 60,
+  "profiles": 4,
+  "raw_audit_csv": "analysis/reconstruction_pipeline/historical_runs/subsystem_object_movement_002/historical_raw_audit.csv",
+  "raw_policy": "metadata only; target bytes are read from the external manifest and never copied",
+  "results_dir": "./analysis/reconstruction_pipeline/historical_runs/subsystem_object_movement_002",
+  "schema": 1
+}

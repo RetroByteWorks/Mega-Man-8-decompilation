@@ -1,0 +1,257 @@
+{
+  "historical_runs": {
+    "batches_004_007": {
+      "gcc-2.7.2-psx-o2-g0": {
+        "compile_failures": 0,
+        "compile_ready": 100,
+        "matched_functions": [
+          "overlay:STAGE05:801dfb9c",
+          "main:MAIN:80104ccc"
+        ],
+        "matches": 2,
+        "rows": 100
+      },
+      "gcc-2.8.0-psx-o2-g0": {
+        "compile_failures": 0,
+        "compile_ready": 100,
+        "matched_functions": [
+          "overlay:STAGE05:801dfb9c",
+          "main:MAIN:80104ccc"
+        ],
+        "matches": 2,
+        "rows": 100
+      },
+      "gcc-2.8.1-psx-o2-g0": {
+        "compile_failures": 0,
+        "compile_ready": 100,
+        "matched_functions": [
+          "overlay:STAGE05:801dfb9c",
+          "main:MAIN:80104ccc"
+        ],
+        "matches": 2,
+        "rows": 100
+      },
+      "gcc-2.95.2-psx-o2-g0": {
+        "compile_failures": 0,
+        "compile_ready": 100,
+        "matched_functions": [],
+        "matches": 0,
+        "rows": 100
+      }
+    },
+    "manual_batch_002": {
+      "gcc-2.7.2-psx-o2-g0": {
+        "compile_failures": 0,
+        "compile_ready": 25,
+        "matched_functions": [
+          "overlay:STAGE04:801dd714",
+          "overlay:STAGE06:801da648",
+          "overlay:STAGE0C:801da174",
+          "overlay:STAGE04:801dadb4",
+          "overlay:STAGE05:801d8e18",
+          "overlay:STAGE0A:801dc110"
+        ],
+        "matches": 6,
+        "rows": 25
+      },
+      "gcc-2.8.0-psx-o2-g0": {
+        "compile_failures": 0,
+        "compile_ready": 25,
+        "matched_functions": [
+          "overlay:STAGE04:801dd714",
+          "overlay:STAGE06:801da648",
+          "overlay:STAGE0C:801da174",
+          "overlay:STAGE04:801dadb4",
+          "overlay:STAGE05:801d8e18",
+          "overlay:STAGE0A:801dc110"
+        ],
+        "matches": 6,
+        "rows": 25
+      },
+      "gcc-2.8.1-psx-o2-g0": {
+        "compile_failures": 0,
+        "compile_ready": 25,
+        "matched_functions": [
+          "overlay:STAGE04:801dd714",
+          "overlay:STAGE06:801da648",
+          "overlay:STAGE0C:801da174",
+          "overlay:STAGE04:801dadb4",
+          "overlay:STAGE05:801d8e18",
+          "overlay:STAGE0A:801dc110"
+        ],
+        "matches": 6,
+        "rows": 25
+      },
+      "gcc-2.95.2-psx-o2-g0": {
+        "compile_failures": 0,
+        "compile_ready": 25,
+        "matched_functions": [
+          "overlay:STAGE04:801dd714",
+          "overlay:STAGE06:801da648",
+          "overlay:STAGE0C:801da174",
+          "overlay:STAGE04:801dadb4",
+          "overlay:STAGE05:801d8e18",
+          "overlay:STAGE0A:801dc110"
+        ],
+        "matches": 6,
+        "rows": 25
+      }
+    },
+    "manual_batch_003": {
+      "gcc-2.7.2-psx-o2-g0": {
+        "compile_failures": 0,
+        "compile_ready": 25,
+        "matched_functions": [
+          "main:MAIN:8010179c",
+          "overlay:STAGE08:801de210",
+          "overlay:STAGE0D:801ece30",
+          "overlay:STAGE05:801e7a58",
+          "overlay:STAGE0A:801df540",
+          "overlay:STAGE07:801dcde4",
+          "overlay:STAGE0D:801f2d9c",
+          "overlay:STAGE0C:801e88e8",
+          "main:MAIN:80104d00",
+          "main:MAIN:80104d18",
+          "main:MAIN:80105864"
+        ],
+        "matches": 11,
+        "rows": 25
+      },
+      "gcc-2.8.0-psx-o2-g0": {
+        "compile_failures": 0,
+        "compile_ready": 25,
+        "matched_functions": [
+          "main:MAIN:8010179c",
+          "overlay:STAGE08:801de210",
+          "overlay:STAGE0D:801ece30",
+          "overlay:STAGE05:801e7a58",
+          "overlay:STAGE0A:801df540",
+          "overlay:STAGE07:801dcde4",
+          "overlay:STAGE0D:801f2d9c",
+          "overlay:STAGE0C:801e88e8",
+          "main:MAIN:80104d00",
+          "main:MAIN:80104d18",
+          "main:MAIN:80105864"
+        ],
+        "matches": 11,
+        "rows": 25
+      },
+      "gcc-2.8.1-psx-o2-g0": {
+        "compile_failures": 0,
+        "compile_ready": 25,
+        "matched_functions": [
+          "main:MAIN:8010179c",
+          "overlay:STAGE08:801de210",
+          "overlay:STAGE0D:801ece30",
+          "overlay:STAGE05:801e7a58",
+          "overlay:STAGE0A:801df540",
+          "overlay:STAGE07:801dcde4",
+          "overlay:STAGE0D:801f2d9c",
+          "overlay:STAGE0C:801e88e8",
+          "main:MAIN:80104d00",
+          "main:MAIN:80104d18",
+          "main:MAIN:80105864"
+        ],
+        "matches": 11,
+        "rows": 25
+      },
+      "gcc-2.95.2-psx-o2-g0": {
+        "compile_failures": 0,
+        "compile_ready": 25,
+        "matched_functions": [
+          "main:MAIN:8010179c",
+          "overlay:STAGE08:801de210",
+          "overlay:STAGE0D:801ece30",
+          "overlay:STAGE05:801e7a58",
+          "overlay:STAGE0A:801df540",
+          "overlay:STAGE07:801dcde4",
+          "overlay:STAGE0D:801f2d9c",
+          "overlay:STAGE0C:801e88e8",
+          "main:MAIN:80104d00",
+          "main:MAIN:80104d18",
+          "main:MAIN:80105864"
+        ],
+        "matches": 11,
+        "rows": 25
+      }
+    }
+  },
+  "modern_manual_batches": {
+    "canonical_exact_overlay": 27,
+    "canonical_exact_resident": 8,
+    "canonical_exact_rows": 35,
+    "raw_exact_rows": 35,
+    "status_rows": 167
+  },
+  "schema": 1,
+  "unique_historically_verified": {
+    "count": 19,
+    "overlays": [
+      "overlay:STAGE04:801dadb4",
+      "overlay:STAGE04:801dd714",
+      "overlay:STAGE05:801d8e18",
+      "overlay:STAGE05:801dfb9c",
+      "overlay:STAGE05:801e7a58",
+      "overlay:STAGE06:801da648",
+      "overlay:STAGE07:801dcde4",
+      "overlay:STAGE08:801de210",
+      "overlay:STAGE0A:801dc110",
+      "overlay:STAGE0A:801df540",
+      "overlay:STAGE0C:801da174",
+      "overlay:STAGE0C:801e88e8",
+      "overlay:STAGE0D:801ece30",
+      "overlay:STAGE0D:801f2d9c"
+    ],
+    "resident": [
+      "main:MAIN:8010179c",
+      "main:MAIN:80104ccc",
+      "main:MAIN:80104d00",
+      "main:MAIN:80104d18",
+      "main:MAIN:80105864"
+    ]
+  },
+  "variant_pilot": {
+    "gcc-2.95.2-psx-o1-g0-as286-native-o32": {
+      "canonical_matches": "5",
+      "compile_ok": "10",
+      "functions": "10",
+      "mismatch_category": "canonical-only-mismatch",
+      "raw_matches": "10"
+    },
+    "gcc-2.95.2-psx-o2-g0-as277-native-o32": {
+      "canonical_matches": "5",
+      "compile_ok": "10",
+      "functions": "10",
+      "mismatch_category": "canonical-only-mismatch",
+      "raw_matches": "10"
+    },
+    "gcc-2.95.2-psx-o2-g0-as286-abi32": {
+      "canonical_matches": "0",
+      "compile_ok": "0",
+      "functions": "10",
+      "mismatch_category": "compile-or-object-blocked",
+      "raw_matches": "0"
+    },
+    "gcc-2.95.2-psx-o2-g0-as286-expanddiv-o32": {
+      "canonical_matches": "5",
+      "compile_ok": "10",
+      "functions": "10",
+      "mismatch_category": "canonical-only-mismatch",
+      "raw_matches": "10"
+    },
+    "gcc-2.95.2-psx-o2-g8-as286-native-o32": {
+      "canonical_matches": "5",
+      "compile_ok": "10",
+      "functions": "10",
+      "mismatch_category": "canonical-only-mismatch",
+      "raw_matches": "10"
+    },
+    "gcc-2.95.2-psx-o3-g0-as286-native-o32": {
+      "canonical_matches": "5",
+      "compile_ok": "10",
+      "functions": "10",
+      "mismatch_category": "canonical-only-mismatch",
+      "raw_matches": "10"
+    }
+  }
+}

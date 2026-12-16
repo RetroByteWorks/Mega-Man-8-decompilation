@@ -1,0 +1,93 @@
+{
+  "address": "0x801061dc",
+  "candidate_sha256": "b62cf37bfc0edbdbcede00c4f252c5022eeb8160e6665ab48a6d4c1ff912134e",
+  "instruction_count": 14,
+  "mismatch_count": 13,
+  "mismatches": [
+    {
+      "candidate": "0x00063082",
+      "mask": "0xffffffff",
+      "offset": 0,
+      "target": "0x27bdfff8"
+    },
+    {
+      "candidate": "0x10c00008",
+      "mask": "0xffffffff",
+      "offset": 4,
+      "target": "0x00063082"
+    },
+    {
+      "candidate": "0x00001821",
+      "mask": "0xffffffff",
+      "offset": 8,
+      "target": "0x10c00008"
+    },
+    {
+      "candidate": "0x8ca20000",
+      "mask": "0xffffffff",
+      "offset": 12,
+      "target": "0x00001821"
+    },
+    {
+      "candidate": "0x24a50004",
+      "mask": "0xffffffff",
+      "offset": 16,
+      "target": "0x8ca20000"
+    },
+    {
+      "candidate": "0x24630001",
+      "mask": "0xffffffff",
+      "offset": 20,
+      "target": "0x24a50004"
+    },
+    {
+      "candidate": "0xac820000",
+      "mask": "0xffffffff",
+      "offset": 24,
+      "target": "0x24630001"
+    },
+    {
+      "candidate": "0x0066102b",
+      "mask": "0xffffffff",
+      "offset": 28,
+      "target": "0xac820000"
+    },
+    {
+      "candidate": "0x1440fffa",
+      "mask": "0xffffffff",
+      "offset": 32,
+      "target": "0x0066102b"
+    },
+    {
+      "candidate": "0x24840004",
+      "mask": "0xffffffff",
+      "offset": 36,
+      "target": "0x1440fffa"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "offset": 40,
+      "target": "0x24840004"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "offset": 44,
+      "target": "0x27bd0008"
+    },
+    {
+      "candidate": "0x8000007c",
+      "mask": "0xffffffff",
+      "offset": 48,
+      "target": "0x03e00008"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.95.2-psx-o2-g0/main__MAIN__801061dc/main__MAIN__801061dc.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "status": "nonmatching",
+  "target_sha256": "e61dd2d75faa47f48379f4cc773183c00cb503c3b86e524e0e733c1035667ea6",
+  "unresolved_relocation_count": 0
+}

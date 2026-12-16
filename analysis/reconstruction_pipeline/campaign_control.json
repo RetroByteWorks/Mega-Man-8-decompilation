@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "status": "suspended",
+  "reason": "Historical queue validation found a common generated-source header failure; accuracy audit and representative mismatch investigation are in progress.",
+  "processed_candidates": 400,
+  "modern_matching_baseline_wave001": 17,
+  "modern_matching_current_wave001": 18,
+  "resumption_criterion": "Demonstrate a repeatable improvement in modern canonical matching on the audited reconstruction set, then rerun historical verification with all profiles object-ready before promoting definitive status.",
+  "historical_status": "compile-blocked-invalidated-zero-match-run"
+}

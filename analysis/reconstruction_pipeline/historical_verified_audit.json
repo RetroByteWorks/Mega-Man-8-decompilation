@@ -1,0 +1,49 @@
+{
+  "all_verified_raw_exact": false,
+  "all_verified_sources_manual": true,
+  "profiles": [
+    {
+      "canonical_matches": 15,
+      "comparisons": 400,
+      "compile_ready": 400,
+      "failures": [],
+      "profile_id": "gcc-2.7.2-psx-o2-g0"
+    },
+    {
+      "canonical_matches": 15,
+      "comparisons": 400,
+      "compile_ready": 400,
+      "failures": [],
+      "profile_id": "gcc-2.8.0-psx-o2-g0"
+    },
+    {
+      "canonical_matches": 15,
+      "comparisons": 400,
+      "compile_ready": 400,
+      "failures": [],
+      "profile_id": "gcc-2.8.1-psx-o2-g0"
+    },
+    {
+      "canonical_matches": 14,
+      "comparisons": 400,
+      "compile_ready": 400,
+      "failures": [],
+      "profile_id": "gcc-2.95.2-psx-o2-g0"
+    }
+  ],
+  "raw_comparisons": 60,
+  "raw_evidence_scope": "completed-queue object artifacts; current manual sources require a fresh historical recheck",
+  "raw_policy": "metadata only; external target bytes are read in place and not copied",
+  "raw_status_counts": {
+    "exact": 59,
+    "nonmatching": 1
+  },
+  "schema": 1,
+  "source_class_counts": {
+    "manual-assembly-guided": 60
+  },
+  "source_object_freshness": {
+    "true": 60
+  },
+  "verified_function_count": 15
+}

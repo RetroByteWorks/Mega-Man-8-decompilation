@@ -1,0 +1,165 @@
+{
+  "address": "0x800fb67c",
+  "candidate_sha256": "6bcecc28b21b334f94633b4ac1a15b66e82354f741a1101d193e3f6939b66b24",
+  "instruction_count": 18,
+  "mismatch_count": 17,
+  "mismatches": [
+    {
+      "candidate": "0x30a5ffff",
+      "mask": "0xffffffff",
+      "object_candidate": "0x30a5ffff",
+      "offset": 0,
+      "resolved": false,
+      "target": "0x30a300ff"
+    },
+    {
+      "candidate": "0x30a200ff",
+      "mask": "0xffffffff",
+      "object_candidate": "0x30a200ff",
+      "offset": 4,
+      "resolved": false,
+      "target": "0x30a5ff00"
+    },
+    {
+      "candidate": "0x30a5ff00",
+      "mask": "0xffffffff",
+      "object_candidate": "0x30a5ff00",
+      "offset": 8,
+      "resolved": false,
+      "target": "0x14a00008"
+    },
+    {
+      "candidate": "0x14a00007",
+      "mask": "0xffffffff",
+      "object_candidate": "0x14a00007",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x00021900",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00021900",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x2463ffbf"
+    },
+    {
+      "candidate": "0x2442ffbf",
+      "mask": "0xffffffff",
+      "object_candidate": "0x2442ffbf",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x3062001f"
+    },
+    {
+      "candidate": "0x304200ff",
+      "mask": "0xffffffff",
+      "object_candidate": "0x304200ff",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x000210c0"
+    },
+    {
+      "candidate": "0x000218c0",
+      "mask": "0xffffffff",
+      "object_candidate": "0x000218c0",
+      "offset": 28,
+      "resolved": false,
+      "target": "0xa082000c"
+    },
+    {
+      "candidate": "0x304200e0",
+      "mask": "0xffffffff",
+      "object_candidate": "0x304200e0",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x306200e0"
+    },
+    {
+      "candidate": "0x0800000d",
+      "mask": "0x03ffffff",
+      "object_candidate": "0x0800000d",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x0803edaf"
+    },
+    {
+      "candidate": "0x304200f0",
+      "mask": "0xffffffff",
+      "object_candidate": "0x304200f0",
+      "offset": 44,
+      "resolved": false,
+      "target": "0x3062000f"
+    },
+    {
+      "candidate": "0x24420020",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24420020",
+      "offset": 48,
+      "resolved": false,
+      "target": "0x00021100"
+    },
+    {
+      "candidate": "0xa083000c",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa083000c",
+      "offset": 52,
+      "resolved": false,
+      "target": "0xa082000c"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 56,
+      "resolved": false,
+      "target": "0x306200f0"
+    },
+    {
+      "candidate": "0xa082000d",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa082000d",
+      "offset": 60,
+      "resolved": false,
+      "target": "0x24420020"
+    },
+    {
+      "candidate": "0x8000003c",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8000003c",
+      "offset": 64,
+      "resolved": false,
+      "target": "0x03e00008"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 68,
+      "resolved": false,
+      "target": "0xa082000d"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_001_correction_001_plus_subsystem_simple_object_002/build/gcc-2.95.2-psx-o2-g0/main__MAIN__800fb67c/main__MAIN__800fb67c.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 36,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    }
+  ],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "0ca84f5cf2f70cfdc4ea46818a10ecb68cd37c05a928becf6bced518b9834a63",
+  "unresolved_relocation_count": 0
+}

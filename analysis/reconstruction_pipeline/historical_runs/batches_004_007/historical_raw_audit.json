@@ -1,0 +1,29 @@
+{
+  "all_historical_matches_raw_exact": false,
+  "baseline_elapsed_seconds": 81.409669,
+  "baseline_functions_per_second": 1.2283553198085109,
+  "comparison_classification_counts": {
+    "exact-canonical-and-raw": 6,
+    "genuine-instruction-mismatch": 151,
+    "genuine-instruction-mismatch-with-relocations": 225,
+    "raw-exact-canonical-only": 18
+  },
+  "functions": 100,
+  "historical_verified_raw_status_counts": {
+    "exact": 6,
+    "nonmatching": 2
+  },
+  "historically_verified_functions": 2,
+  "modern_raw_exact_historical_nonmatch_count": 3,
+  "modern_raw_exact_historical_nonmatches": [
+    "overlay:STAGE05:801e77d0",
+    "overlay:STAGE06:801e18b0",
+    "overlay:STAGE0C:801e8520"
+  ],
+  "profile_rows": 400,
+  "profiles": 4,
+  "raw_audit_csv": "analysis/reconstruction_pipeline/historical_runs/batches_004_007/historical_raw_audit.csv",
+  "raw_policy": "metadata only; target bytes are read from the external manifest and never copied",
+  "results_dir": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007",
+  "schema": 1
+}

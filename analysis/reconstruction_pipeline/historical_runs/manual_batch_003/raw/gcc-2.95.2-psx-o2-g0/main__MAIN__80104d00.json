@@ -1,0 +1,14 @@
+{
+  "address": "0x80104d00",
+  "candidate_sha256": "552989905d9940ab5a2199f2ceab28b3e6a9f0533fc4d988df1df12a70dfda39",
+  "instruction_count": 6,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/manual_batch_003/build/gcc-2.95.2-psx-o2-g0/main__MAIN__80104d00/main__MAIN__80104d00.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "status": "exact",
+  "target_sha256": "552989905d9940ab5a2199f2ceab28b3e6a9f0533fc4d988df1df12a70dfda39",
+  "unresolved_relocation_count": 0
+}

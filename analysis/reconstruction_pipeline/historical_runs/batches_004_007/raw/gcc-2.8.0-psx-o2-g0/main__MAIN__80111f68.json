@@ -1,0 +1,172 @@
+{
+  "address": "0x80111f68",
+  "candidate_sha256": "ebdcfb18ef074f128971743d1cf9c7bb67b50c67039c8fe085c6e2f7a39007a0",
+  "instruction_count": 13,
+  "mismatch_count": 11,
+  "mismatches": [
+    {
+      "candidate": "0x3c030000",
+      "mask": "0x0000ffff",
+      "offset": 0,
+      "target": "0x34020019"
+    },
+    {
+      "candidate": "0x24020019",
+      "mask": "0xffffffff",
+      "offset": 4,
+      "target": "0x3c018016"
+    },
+    {
+      "candidate": "0xa0620000",
+      "mask": "0x0000ffff",
+      "offset": 8,
+      "target": "0xa022e23e"
+    },
+    {
+      "candidate": "0x3c020000",
+      "mask": "0x0000ffff",
+      "offset": 12,
+      "target": "0x3c018016"
+    },
+    {
+      "candidate": "0xa0400000",
+      "mask": "0x0000ffff",
+      "offset": 16,
+      "target": "0xa020e23f"
+    },
+    {
+      "candidate": "0x3c020000",
+      "mask": "0x0000ffff",
+      "offset": 20,
+      "target": "0x3c018016"
+    },
+    {
+      "candidate": "0xa0400000",
+      "mask": "0x0000ffff",
+      "offset": 24,
+      "target": "0xa020e240"
+    },
+    {
+      "candidate": "0x3c020000",
+      "mask": "0x0000ffff",
+      "offset": 28,
+      "target": "0x3c018016"
+    },
+    {
+      "candidate": "0xa0440000",
+      "mask": "0x0000ffff",
+      "offset": 32,
+      "target": "0xa024e2d8"
+    },
+    {
+      "candidate": "0x3c020000",
+      "mask": "0x0000ffff",
+      "offset": 36,
+      "target": "0x3c018016"
+    },
+    {
+      "candidate": "0xa0450000",
+      "mask": "0x0000ffff",
+      "offset": 40,
+      "target": "0xa025e2ce"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.8.0-psx-o2-g0/main__MAIN__80111f68/main__MAIN__80111f68.o",
+  "relocation_count": 10,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 0,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e23e",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 8,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e23e",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 12,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e23f",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 16,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e23f",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 20,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e240",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 24,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e240",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 28,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e2d8",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 32,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e2d8",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 36,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e2ce",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 40,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e2ce",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    }
+  ],
+  "status": "nonmatching",
+  "target_sha256": "898f37ebabcb70b8a211acfdf5b5cf9fc0e517df97f9ca56fe046929ee15dc16",
+  "unresolved_relocation_count": 0
+}

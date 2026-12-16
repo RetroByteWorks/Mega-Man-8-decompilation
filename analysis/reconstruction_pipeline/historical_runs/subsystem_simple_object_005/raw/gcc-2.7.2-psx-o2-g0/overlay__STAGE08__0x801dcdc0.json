@@ -1,0 +1,39 @@
+{
+  "address": "0x801dcdc0",
+  "candidate_sha256": "3374cbe9611ddddfc9e392401ba703dbd03c4f830a1bcbd4d3cff691228a9930",
+  "instruction_count": 15,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "module": "STAGE08",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_005/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE08__0x801dcdc0/overlay__STAGE08__0x801dcdc0.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 20,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801e11ac",
+      "section": ".rel.text",
+      "symbol": "DAT_801e11ac",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 28,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801e11ac",
+      "section": ".rel.text",
+      "symbol": "DAT_801e11ac",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 2,
+  "status": "exact_with_resolved_relocations",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "0491fab9421b178084403f3b167a0d8d0aced6695c8c68180fa9033d8dcfba2c",
+  "unresolved_relocation_count": 0
+}

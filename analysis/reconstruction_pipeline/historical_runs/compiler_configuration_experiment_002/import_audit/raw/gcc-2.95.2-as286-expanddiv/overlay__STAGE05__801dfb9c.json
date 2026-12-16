@@ -1,0 +1,33 @@
+{
+  "address": "0x801dfb9c",
+  "candidate_sha256": "498b750f7baecab207e6cebc2ab696cb660491baaec2b0c3fc042c11ba28f7af",
+  "instruction_count": 12,
+  "mismatch_count": 2,
+  "mismatches": [
+    {
+      "candidate": "0x8c630010",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8c630010",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x8c620010"
+    },
+    {
+      "candidate": "0xac830010",
+      "mask": "0xffffffff",
+      "object_candidate": "0xac830010",
+      "offset": 36,
+      "resolved": false,
+      "target": "0xac820010"
+    }
+  ],
+  "module": "STAGE05",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/compiler_configuration_experiment_002/gcc-2.95.2-as286-expanddiv/build/overlay__STAGE05__801dfb9c/overlay__STAGE05__801dfb9c.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "f57c7935d5cd477f5b263f03cfaa9cf0774ae754712e1a8dac7b3232fd958175",
+  "unresolved_relocation_count": 0
+}

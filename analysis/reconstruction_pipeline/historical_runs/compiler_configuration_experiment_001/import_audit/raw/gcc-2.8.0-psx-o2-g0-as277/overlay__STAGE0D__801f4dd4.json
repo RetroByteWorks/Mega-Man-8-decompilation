@@ -1,0 +1,80 @@
+{
+  "address": "0x801f4dd4",
+  "candidate_sha256": "ad14620e545015de98501382b03c44ef127c022055b644bda2ed2256abe0ff4f",
+  "instruction_count": 11,
+  "mismatch_count": 5,
+  "mismatches": [
+    {
+      "candidate": "0x04410002",
+      "mask": "0xffffffff",
+      "object_candidate": "0x04410002",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x04410003"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x00021103"
+    },
+    {
+      "candidate": "0x3c03801b",
+      "mask": "0xffffffff",
+      "object_candidate": "0x3c030000",
+      "offset": 24,
+      "resolved": true,
+      "target": "0x00021103"
+    },
+    {
+      "candidate": "0x00021103",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00021103",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x3c01801b"
+    },
+    {
+      "candidate": "0xa06229a1",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa0620000",
+      "offset": 32,
+      "resolved": true,
+      "target": "0xa02229a1"
+    }
+  ],
+  "module": "STAGE0D",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/compiler_configuration_experiment_001/gcc-2.8.0-psx-o2-g0-as277/build/overlay__STAGE0D__801f4dd4/overlay__STAGE0D__801f4dd4.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 24,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801b29a1",
+      "section": ".rel.text",
+      "symbol": "DAT_801b29a1",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 32,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801b29a1",
+      "section": ".rel.text",
+      "symbol": "DAT_801b29a1",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    }
+  ],
+  "resolved_relocation_count": 2,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "4625e780f9f0cfa7db7d0b27c9fdd71d5cd26cdf31034a4ec73197fadf2546a7",
+  "unresolved_relocation_count": 0
+}

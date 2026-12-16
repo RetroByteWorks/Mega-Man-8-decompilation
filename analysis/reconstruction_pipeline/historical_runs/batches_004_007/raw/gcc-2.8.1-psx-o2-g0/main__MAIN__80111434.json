@@ -1,0 +1,91 @@
+{
+  "address": "0x80111434",
+  "candidate_sha256": "517f906835b279b47e48690ee41dd3523105586c798133a32ebf8a3da41c278f",
+  "instruction_count": 10,
+  "mismatch_count": 8,
+  "mismatches": [
+    {
+      "candidate": "0x3c040000",
+      "mask": "0x0000ffff",
+      "offset": 4,
+      "target": "0xafbf0010"
+    },
+    {
+      "candidate": "0xafbf0010",
+      "mask": "0xffffffff",
+      "offset": 8,
+      "target": "0x3c048016"
+    },
+    {
+      "candidate": "0x0c000000",
+      "mask": "0x03ffffff",
+      "offset": 12,
+      "target": "0x2484e23c"
+    },
+    {
+      "candidate": "0x24840000",
+      "mask": "0x0000ffff",
+      "offset": 16,
+      "target": "0x0c044517"
+    },
+    {
+      "candidate": "0x8fbf0010",
+      "mask": "0xffffffff",
+      "offset": 20,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "offset": 24,
+      "target": "0x8fbf0010"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "offset": 28,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "offset": 32,
+      "target": "0x03e00008"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.8.1-psx-o2-g0/main__MAIN__80111434/main__MAIN__80111434.o",
+  "relocation_count": 3,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 12,
+      "section": ".rel.text",
+      "symbol": "FUN_8011145c",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 4,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e23c",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 16,
+      "section": ".rel.text",
+      "symbol": "DAT_8015e23c",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    }
+  ],
+  "status": "nonmatching",
+  "target_sha256": "6bae5bfa82b5fc65b5097221ed7e9ab48696b09546f9fc7212a5ad78f881f144",
+  "unresolved_relocation_count": 1
+}

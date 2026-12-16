@@ -1,0 +1,18 @@
+{
+  "compile_failures": 8,
+  "completed_queue": "./analysis/reconstruction_pipeline/historical_verification_queue_correction_004_007_reconciled.csv",
+  "elapsed_seconds": 18.82676,
+  "functions": 20,
+  "historically_verified": 0,
+  "object_failures": 0,
+  "preserves_profile_reports": true,
+  "profile_count": 4,
+  "profile_failures": 0,
+  "queue": "./analysis/reconstruction_pipeline/historical_verification_queue_correction_004_007_completed.csv",
+  "results_dir": "./analysis/reconstruction_pipeline/historical_runs/correction_004_007",
+  "throughput_functions_per_second": 1.0623176797282166,
+  "unique_source_compile_failures": [
+    "overlay:STAGE07:801dcdf4",
+    "overlay:STAGE0D:801f2dac"
+  ]
+}

@@ -1,0 +1,20 @@
+file,stage_id,runtime_address,file_offset,candidate_kind,confidence,evidence,notes
+DEMO.BIN,5,0x801d80a8,0xa8,overlay_entry,confirmed,selected by resident table 0x80137658[0] and standard MIPS prologue,DEMO callback installed in DAT_801c73d0
+STAGE00.BIN,6,0x801d81b4,0x1b4,overlay_entry,confirmed,selected by resident table 0x80137658[1] and standard MIPS prologue,shared stage bootstrap
+STAGE01.BIN,7,0x801d802c,0x2c,overlay_entry,confirmed,selected by resident table 0x80137658[2] and standard MIPS prologue,shared stage bootstrap
+STAGE02.BIN,8,0x801d8054,0x54,overlay_entry,confirmed,selected by resident table 0x80137658[3] and standard MIPS prologue,shared stage bootstrap
+STAGE03.BIN,9,0x801d80ac,0xac,overlay_entry,confirmed,selected by resident table 0x80137658[4] and standard MIPS prologue,shared stage bootstrap
+STAGE04.BIN,10,0x801d8004,0x04,overlay_entry,confirmed,selected by resident table 0x80137658[5] and standard MIPS prologue,shared stage bootstrap
+STAGE05.BIN,11,0x801d80a8,0xa8,overlay_entry,confirmed,selected by resident table 0x80137658[6] and standard MIPS prologue,shared stage bootstrap
+STAGE06.BIN,12,0x801d8128,0x128,overlay_entry,confirmed,selected by resident table 0x80137658[7] and standard MIPS prologue,shared stage bootstrap
+STAGE07.BIN,13,0x801d805c,0x5c,overlay_entry,confirmed,selected by resident table 0x80137658[8] and standard MIPS prologue,shared stage bootstrap
+STAGE08.BIN,14,0x801d8034,0x34,overlay_entry,confirmed,selected by resident table 0x80137658[9] and standard MIPS prologue,shared stage bootstrap
+STAGE09.BIN,15,0x801d8018,0x18,overlay_entry,confirmed,selected by resident table 0x80137658[10] and standard MIPS prologue,shared stage bootstrap
+STAGE0A.BIN,16,0x801d8078,0x78,overlay_entry,confirmed,selected by resident table 0x80137658[11] and standard MIPS prologue,shared stage bootstrap
+STAGE0B.BIN,17,0x801d80d8,0xd8,overlay_entry,confirmed,selected by resident table 0x80137658[12] and standard MIPS prologue,shared stage bootstrap
+STAGE0C.BIN,18,0x801d81ac,0x1ac,overlay_entry,confirmed,selected by resident table 0x80137658[13] and standard MIPS prologue,shared stage bootstrap
+STAGE0D.BIN,19,0x801d8048,0x48,overlay_entry,confirmed,selected by resident table 0x80137658[14] and standard MIPS prologue,shared stage bootstrap
+DEMO.BIN,5,0x801d8378,0x378,pool_e_handler_candidate,medium,pool-E table 0x8015029c contains target and DEMO has a prologue at the mapped offset,file ownership requires a runtime trace
+UNRESOLVED,,0x801dfe58,0x7e58,pool_e_handler_target,low,pool-E table 0x8015029c contains target,not assigned to a file
+UNRESOLVED,,0x801e0058,0x8058,pool_e_handler_target,low,pool-E table 0x8015029c contains target,STAGE04 contains the same word at file offset 0xf188 but this does not prove function ownership
+UNRESOLVED,,0x801d9724,0x1724,resident_direct_overlay_call,low,resident 0x801212c8 calls absolute target 0x801d9724,file ownership and registration unresolved

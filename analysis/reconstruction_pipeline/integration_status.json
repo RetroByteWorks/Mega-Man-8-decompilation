@@ -1,0 +1,223 @@
+{
+  "campaign_authorized": true,
+  "checks": [
+    {
+      "detail": "15 modules at shared load base are kept separate",
+      "name": "overlay_identity",
+      "passed": true
+    },
+    {
+      "detail": "10/10 exact",
+      "name": "pilot10_canonical",
+      "passed": true
+    },
+    {
+      "detail": "9/9 exact",
+      "name": "family9",
+      "passed": true
+    },
+    {
+      "detail": "exit 0",
+      "name": "modern_pipeline_exit",
+      "passed": true
+    },
+    {
+      "detail": "at least one old-GCC candidate plus maspsx is discoverable",
+      "name": "historical_lane",
+      "passed": true
+    },
+    {
+      "detail": "4 profiles ran; 30-function compile gate not passed",
+      "name": "historical_matrix30",
+      "passed": false
+    }
+  ],
+  "decision": "PASS: modern campaign authorized; historical verification remains pending",
+  "historical_matrix": {
+    "exit": 2,
+    "output": "{\n  \"status\": \"sandbox-runtime-blocked\",\n  \"report\": \"analysis/reconstruction_pipeline/historical_runtime.json\",\n  \"preserved_artifacts\": 17\n}\nhistorical matrix not run: all affected status/build outputs were preserved"
+  },
+  "historical_runtime": {
+    "host": {
+      "machine": "x86_64",
+      "python": "3.12.3",
+      "release": "6.18.58.1-microsoft-standard-WSL2",
+      "seccomp": {
+        "NoNewPrivs": "1",
+        "Seccomp": "2",
+        "Seccomp_filters": "2"
+      },
+      "system": "Linux"
+    },
+    "preserved_artifacts": [
+      {
+        "bytes": 127022,
+        "path": "analysis/reconstruction_pipeline/historical_2952_matrix30_status.csv",
+        "sha256": "acf60f0473292d2046b9123a6b409d2b4613822a6e2bbac68f0e92320485fcc3"
+      },
+      {
+        "bytes": 1011,
+        "path": "analysis/reconstruction_pipeline/historical_2952_matrix30_family_tests.csv",
+        "sha256": "fb316976461c706c0532dcf9d8dc7c8c25a364bb39f872c4f89880daca94e26f"
+      },
+      {
+        "bytes": 13172,
+        "path": "analysis/reconstruction_pipeline/historical_2952_pilot10_status.csv",
+        "sha256": "46c853f9d2b977bb020a1db76e8542e5d1cea31d3068f14ccefce87dccfe2749"
+      },
+      {
+        "bytes": 1011,
+        "path": "analysis/reconstruction_pipeline/historical_2952_pilot10_family_tests.csv",
+        "sha256": "fb316976461c706c0532dcf9d8dc7c8c25a364bb39f872c4f89880daca94e26f"
+      },
+      {
+        "bytes": 126782,
+        "path": "analysis/reconstruction_pipeline/historical_281_matrix30_status.csv",
+        "sha256": "77a1c7ec98556d6ed749813915c051ca69b84228753e776d82a2ae726d5b2182"
+      },
+      {
+        "bytes": 1011,
+        "path": "analysis/reconstruction_pipeline/historical_281_matrix30_family_tests.csv",
+        "sha256": "fb316976461c706c0532dcf9d8dc7c8c25a364bb39f872c4f89880daca94e26f"
+      },
+      {
+        "bytes": 13082,
+        "path": "analysis/reconstruction_pipeline/historical_281_pilot10_status.csv",
+        "sha256": "363c083e03c2c9c1ebe138de3efe309121b761d397ca152502afb29726e01836"
+      },
+      {
+        "bytes": 1011,
+        "path": "analysis/reconstruction_pipeline/historical_281_pilot10_family_tests.csv",
+        "sha256": "fb316976461c706c0532dcf9d8dc7c8c25a364bb39f872c4f89880daca94e26f"
+      },
+      {
+        "bytes": 126782,
+        "path": "analysis/reconstruction_pipeline/historical_280_matrix30_status.csv",
+        "sha256": "fcdc99601b66967e60cf07e130c68ee5e04d69a4c8ebe5025220156ee21d979c"
+      },
+      {
+        "bytes": 1011,
+        "path": "analysis/reconstruction_pipeline/historical_280_matrix30_family_tests.csv",
+        "sha256": "fb316976461c706c0532dcf9d8dc7c8c25a364bb39f872c4f89880daca94e26f"
+      },
+      {
+        "bytes": 13082,
+        "path": "analysis/reconstruction_pipeline/historical_280_pilot10_status.csv",
+        "sha256": "fbf958e55def65dbc31963d95d5c6d033ff4da57a3637db0b2ddbe55ef0e6ead"
+      },
+      {
+        "bytes": 1011,
+        "path": "analysis/reconstruction_pipeline/historical_280_pilot10_family_tests.csv",
+        "sha256": "fb316976461c706c0532dcf9d8dc7c8c25a364bb39f872c4f89880daca94e26f"
+      },
+      {
+        "bytes": 126782,
+        "path": "analysis/reconstruction_pipeline/historical_272_matrix30_status.csv",
+        "sha256": "f0c5dd0cb84436a4941c906a92a8d0a257a6ab3bf9eb68cb9b2171e3b70bf91e"
+      },
+      {
+        "bytes": 1011,
+        "path": "analysis/reconstruction_pipeline/historical_272_matrix30_family_tests.csv",
+        "sha256": "fb316976461c706c0532dcf9d8dc7c8c25a364bb39f872c4f89880daca94e26f"
+      },
+      {
+        "bytes": 13082,
+        "path": "analysis/reconstruction_pipeline/historical_272_pilot10_status.csv",
+        "sha256": "4ccab0402d48c53fb02421f39765dd55ca3a5d087c5dedb286ea0cdf07567103"
+      },
+      {
+        "bytes": 1011,
+        "path": "analysis/reconstruction_pipeline/historical_272_pilot10_family_tests.csv",
+        "sha256": "fb316976461c706c0532dcf9d8dc7c8c25a364bb39f872c4f89880daca94e26f"
+      },
+      {
+        "bytes": 2222,
+        "path": "analysis/reconstruction_pipeline/compiler_matrix_results.csv",
+        "sha256": "d3cc264fad842b2e49c0e94a38da50c897f2a258781d22849c067258a7373965"
+      }
+    ],
+    "probes": [
+      {
+        "compat_syscall": 384,
+        "compiler": "./.toolchain/compilers/gcc-2.95.2-psx/gcc",
+        "profile_id": "gcc-2.95.2-psx-o2-g0",
+        "reason": "historical 32-bit compiler was rejected by the host seccomp policy on compat syscall 384",
+        "returncode": -31,
+        "signal": "SIGSYS",
+        "status": "sandbox-runtime-blocked",
+        "stderr_first_line": "",
+        "stdout_first_line": ""
+      },
+      {
+        "compat_syscall": 384,
+        "compiler": "./.toolchain/compilers/gcc-2.8.1-psx/gcc",
+        "profile_id": "gcc-2.8.1-psx-o2-g0",
+        "reason": "historical 32-bit compiler was rejected by the host seccomp policy on compat syscall 384",
+        "returncode": -31,
+        "signal": "SIGSYS",
+        "status": "sandbox-runtime-blocked",
+        "stderr_first_line": "",
+        "stdout_first_line": ""
+      },
+      {
+        "compat_syscall": 384,
+        "compiler": "./.toolchain/compilers/gcc-2.8.0-psx/gcc",
+        "profile_id": "gcc-2.8.0-psx-o2-g0",
+        "reason": "historical 32-bit compiler was rejected by the host seccomp policy on compat syscall 384",
+        "returncode": -31,
+        "signal": "SIGSYS",
+        "status": "sandbox-runtime-blocked",
+        "stderr_first_line": "",
+        "stdout_first_line": ""
+      },
+      {
+        "compat_syscall": 384,
+        "compiler": "./.toolchain/compilers/gcc-2.7.2-psx/gcc",
+        "profile_id": "gcc-2.7.2-psx-o2-g0",
+        "reason": "historical 32-bit compiler was rejected by the host seccomp policy on compat syscall 384",
+        "returncode": -31,
+        "signal": "SIGSYS",
+        "status": "sandbox-runtime-blocked",
+        "stderr_first_line": "",
+        "stdout_first_line": ""
+      }
+    ],
+    "schema": 1,
+    "status": "sandbox-runtime-blocked",
+    "tool": "run_historical_matrix"
+  },
+  "historical_verification_authorized": false,
+  "ledger": {
+    "exit": 0,
+    "output": "initialized 10 function ledger rows under analysis/reconstruction_pipeline/ledger"
+  },
+  "matrix": {
+    "exit": 0,
+    "output": "{\n  \"manifest\": \"analysis/reconstruction_pipeline/compiler_matrix_manifest.csv\",\n  \"functions\": 30,\n  \"additional_nontrivial\": 20,\n  \"profiles\": 5\n}"
+  },
+  "matrix_report": {
+    "exit": 0,
+    "output": "wrote 14 compiler matrix summaries"
+  },
+  "mismatch_correction": {
+    "exit": 0,
+    "output": "wrote 10 mismatch correction rows"
+  },
+  "modern_campaign_authorized": true,
+  "probe": {
+    "gp0": "0x00000000",
+    "overlays": 15,
+    "pc0": "0x800c0b3c",
+    "psyq_stamps": 0,
+    "sdk_classified": 791
+  },
+  "raw": {
+    "matches": 10,
+    "statuses": [
+      "exact"
+    ],
+    "unresolved_relocations": 0
+  },
+  "schema": 2,
+  "tool": "integration_gate"
+}

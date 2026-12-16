@@ -1,0 +1,37 @@
+{
+  "address": "0x801dad9c",
+  "candidate_sha256": "b877b8d8f561768eef5bb2ad5301f68b8c941828e5b4404c34d5df8d2aa07f25",
+  "instruction_count": 11,
+  "mismatch_count": 2,
+  "mismatches": [
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "offset": 4,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0x0c000000",
+      "mask": "0x03ffffff",
+      "offset": 20,
+      "target": "0x0c076b45"
+    }
+  ],
+  "module": "STAGE0D",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE0D__801dad9c/overlay__STAGE0D__801dad9c.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 20,
+      "section": ".rel.text",
+      "symbol": "FUN_801dad14",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "status": "nonmatching",
+  "target_sha256": "abfa3d74287c43356bbc9095ec537442ecc671ea717ad5beda2e1129adeba4bc",
+  "unresolved_relocation_count": 1
+}

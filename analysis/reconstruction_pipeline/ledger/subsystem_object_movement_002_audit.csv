@@ -1,0 +1,16 @@
+function_key,modern_compile_ready,modern_status,modern_raw_status,sequence_ratio,source_provenance,next_action
+main:MAIN:801041dc,true,nonmatching,nonmatching,0.1905,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:801047c8,true,nonmatching,nonmatching,0.0909,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:801048dc,true,nonmatching,nonmatching,0.2462,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:80104a40,true,nonmatching,nonmatching,0.4762,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:80104c04,true,nonmatching,nonmatching,0.2857,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:8010559c,true,nonmatching,nonmatching,0.1176,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:80105628,true,nonmatching,nonmatching,0.1176,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:801056b4,true,nonmatching,nonmatching,0.1290,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:801056f4,true,nonmatching,nonmatching,0.1290,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:80105770,true,nonmatching,nonmatching,0.1290,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:801057b0,true,nonmatching,nonmatching,0.4706,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:801058bc,true,nonmatching,exact_with_resolved_relocations,0.6000,assembly-guided-new-pool-structure,preserve historically verified raw anchor; canonical status remains nonmatching
+main:MAIN:80105c60,true,nonmatching,nonmatching,0.2105,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:80105d48,true,nonmatching,nonmatching,0.2105,assembly-guided-new-pool-structure,queue historical profiles
+main:MAIN:80105dbc,true,nonmatching,nonmatching,0.2105,assembly-guided-new-pool-structure,queue historical profiles

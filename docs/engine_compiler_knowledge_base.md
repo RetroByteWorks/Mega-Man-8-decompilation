@@ -1,0 +1,865 @@
+# Engine and compiler reconstruction knowledge base
+
+Updated: 2026-12-15
+
+This is the reusable reference for assembly-guided C reconstruction. It keeps
+source-model knowledge separate from compiler and comparison-tool evidence.
+
+## Batch 004–007 audit
+
+The completed historical run contains 100 functions × 4 profiles = 400
+compile-ready profile/function rows. Its measured wall time was 81.409669 s,
+or 1.228355 functions/s across the four-profile queue. The raw audit covered
+all 400 object comparisons.
+
+| raw/canonical classification | rows | interpretation |
+| --- | ---: | --- |
+| exact canonical and raw | 6 | two functions, exact in three older profiles |
+| raw exact, canonical only | 18 | five functions; bytes agree, normalized-text representation does not |
+| genuine instruction mismatch | 151 | no relocation field explains the difference |
+| genuine instruction mismatch with relocations | 225 | instruction differences remain after reported relocation fields are masked |
+
+No row was classified as a trailing-NOP-only or function-boundary discrepancy.
+The five raw-exact/canonical-only functions are `STAGE05:801e77d0`,
+`STAGE06:801e18b0`, `STAGE0C:801e8520`, `STAGE03:801e3b1c`, and
+`STAGE0D:801df25c`. Only the first three are also modern raw-exact. Thus the
+400-row evidence reproduces three modern raw-exact historical canonical
+nonmatches, not four; the fourth count is not present in this submitted
+batch's modern status rows. This distinction is retained rather than forcing
+the count to agree with an earlier summary.
+
+The six exact rows are three-profile repetitions of:
+
+- `overlay:STAGE05:801dfb9c`
+- `main:MAIN:80104ccc`
+
+`gcc-2.7.2`, `gcc-2.8.0`, and `gcc-2.8.1` agree on both. `gcc-2.95.2`
+compiles both but changes register allocation and/or scheduling, so a
+profile-specific match is not evidence that every historical profile must
+match.
+
+## Reusable source-model findings
+
+- The F0365 family reads an unsigned byte at `+0x33`, masks bit `0x80`, and
+  writes byte fields at `+1` and `+2`. A C `bool` temporary lets modern GCC
+  select a signed-byte load and a `bgez` shape; the target uses `lbu`, `andi`,
+  and `bne`. The byte width is necessary but not sufficient: expression form
+  and branch polarity still control the generated schedule.
+- The F0537 family increments the byte at `+0x5f`, tests the old value's
+  `0x20` bit, and updates the signed/int field at `+0x10`. The target uses a
+  single branch with its arithmetic in the delay slot and one shared store.
+  A straightforward C `if/else` commonly creates two return paths and two
+  stores under modern GCC. Preserve the old-value test and seek a source form
+  that leaves one merge/store point before changing types again.
+- F0061 countdown functions use an unsigned byte at `+0x50` (one member uses
+  `+0x45`). The target reloads the byte on the decrement path, uses explicit
+  branch delay slots, and returns the zero/nonzero result through `v0`. An
+  equivalent C countdown can still produce a different load count or branch
+  polarity; do not classify the remaining difference as a signedness error
+  without checking the complete sequence.
+- F0647 writes `+0x56` or `+0x57` through the object pointer at `+0x4c`, based
+  on a flag at `+0x25`. The pointer and parameter byte widths describe the
+  structure correctly, but modern register allocation remains a separate
+  problem.
+- F0047 combines a byte state field with byte flags. The family layout is
+  stable across modules; the remaining differences are primarily condition
+  lowering and register reuse, not evidence for separate object layouts.
+- Global-byte and global-table helpers are sensitive to both declaration type
+  and address materialization. `volatile` preserves the access but can add
+  sign-extension or extra narrowing. `-G0` keeps globals out of the small-data
+  path; unresolved or relocated absolute addresses must remain visible in the
+  raw lane.
+- The indexed halfword helper at `STAGE0A:801df478` uses a byte selector and
+  two adjacent halfwords. The table layout is a two-element halfword pair,
+  but C array indexing must be checked against the target's byte/element scale
+  before changing the object model.
+- Calls and ABI shape matter independently of source semantics. The target for
+  `main:800fd100` allocates a 24-byte frame, saves `ra`, and puts the second
+  argument in the call delay slot. Modern GCC tail-call optimizes the direct
+  wrapper even with typed arguments. This is a compiler/backend limitation for
+  that source shape, not permission to add artificial observable work.
+- `STAGE05:801d939c` proves the same point: the target saves `ra` and places
+  the byte store in the `jal` delay slot, while modern GCC preserves `a0` in a
+  saved register and performs the store after the call. A prototype correction
+  alone does not reproduce the historical scheduler.
+- Absolute-value/shift helpers such as `STAGE05:801e8200` and linked indexed
+  writes such as `STAGE0A:801dfa44` are useful structure probes, but their
+  current source edits did not improve the modern match and are deferred.
+
+## Compiler and scheduling evidence
+
+All pinned historical profiles use `-O2 -G0`, PSX O32 defaults, and maspsx
+assembly compatibility. The modern compatibility lane uses GCC 12.4.0 with
+MIPS1, O32, no abicalls/PIC, `-G0`, `-O2`, and the preserved no-builtin/no-stack
+protector settings. The profile spread shows that backend generation differs
+even with the same optimization level: the three older profiles agree on two
+functions while 2.95.2 does not. Recurring differences include:
+
+1. sibling/tail-call elimination versus a historical saved-`ra` frame;
+2. branch polarity and whether a useful arithmetic/store operation occupies a
+   delay slot;
+3. early versus late byte reloads and sign-extension; and
+4. temporary register choice (`v0`/`v1` versus argument registers) around
+   calls, globals, and merged branches.
+
+These patterns are evidence for staged compiler-specific correction. They are
+not a reason to relax raw matching or to insert assembly-only C constructs.
+
+## PSXDecomp ecosystem assessment
+
+The repository already adopts PSXDecomp 0.7.2 metadata/procedure conventions.
+The local tool cache contains `splat`, `spimdisasm`, and the pinned `maspsx`
+checkout; substantial upstream runtime code is not vendored. `maspsx` is
+already used by every historical profile. `splat` and `spimdisasm` can help
+validate section/function boundaries, labels, and disassembly presentation,
+but they do not solve source-level register allocation or old-GCC scheduling.
+
+The existing strict lanes remain the right authority: the canonical matcher
+normalizes presentation-only syntax, while `tools/psx_raw.py` compares object
+words and masks only explicitly reported relocations. PSXDecomp-derived
+boundary/metadata checks should be added only when they produce independent
+evidence; its tools must not replace the raw-byte requirement or turn a
+canonical-only match into a verified function.
+
+## Correction-batch outcome
+
+Twenty representative functions were independently recompiled after targeted
+type, field, global, signedness, and call-shape edits. All 20 compiled, but
+0/20 became canonical or raw exact. The detailed before/after record is
+`analysis/reconstruction_pipeline/manual_correction_batch_008_audit.csv`.
+The two additional exploratory source edits not selected for this 20-function
+queue (`STAGE05:801e5770` and `STAGE0A:801dfa44`) remain held and are not
+claimed as verified corrections.
+
+The result narrows the next effort: resolve structure/prototype/layout facts
+first, then test one scheduling-sensitive source form at a time. Defer a
+source after a small number of evidence-backed attempts when the only change
+is compiler allocation or delay-slot behavior.
+
+## Correction import and failure classification
+
+The external `correction_004_007` run produced 20 rows per profile, 18
+compile-ready rows per profile, zero matches, and no object failures. The old
+import summary incorrectly reported four profile failures because it treated
+any source compile failure as a profile failure. The corrected classification
+is:
+
+- 0 profile failures;
+- 8 source-compile failures, two per profile;
+- 2 unique failing sources: `overlay:STAGE07:801dcdf4` and
+  `overlay:STAGE0D:801f2dac`; and
+- 18/20 source rows compile-ready under every profile.
+
+All eight compiler logs report the same C89 parse error: `position` was
+declared after executable statements. The source was corrected by moving that
+declaration to the function block. Modern compilation then succeeds for both
+sources. This was a queue/source classification issue, not evidence against
+any historical compiler profile.
+
+The corrected import is recorded in
+`historical_runs/correction_004_007/historical_import.json` and
+`historical_verification_queue_correction_004_007_completed.csv`.
+
+## Compiler fingerprint and subsystem strategy
+
+Across batches 002, 003, and 004–007 there are 19 unique historically
+verified functions: five resident (`MAIN`) and fourteen overlay functions.
+The 17 functions from batches 002–003 match under all four profiles. The two
+additional batch-004 functions (`STAGE05:801dfb9c` and `MAIN:80104ccc`) match
+under 2.7.2, 2.8.0, and 2.8.1 but not 2.95.2. Thus the evidence identifies a
+2.7.2–2.8.1-compatible compiler family more strongly than it identifies one
+exact release; 2.95.2 is a meaningful backend counterexample, not a failed
+profile.
+
+Existing pilot variation experiments are also informative. On the same
+10-function pilot, `-O1`, `-O3`, `-G8`, expanded division, and the alternate
+aspsx 2.77 lane each remained at 5/10 canonical matches. The historical
+profiles use `-O2 -G0`, PSX O32 conventions, and maspsx/aspsx compatibility.
+The unchanged `-G8` result and the target's absolute global materialization
+support retaining `-G0` as the working small-data assumption. The experiments
+do not establish the exact original optimizer release.
+The machine-readable evidence summary is
+`analysis/reconstruction_pipeline/compiler_fingerprint_summary.json`.
+
+The calibrated target patterns are:
+
+- Resident movement/physics code at `MAIN:80104ccc` uses a stable O32
+  argument in `a0`, temporaries in `v0`/`v1`, and a store in the return delay
+  slot. Older profiles agree exactly; 2.95.2 changes register assignment and
+  store scheduling.
+- Overlay object-copy code at `STAGE05:801dfb9c` uses a null check and two
+  linked-object field copies. Older profiles agree on the same delay-slot
+  schedule, while 2.95.2 changes only the temporary register on the second
+  copy. This is a useful overlay-side compiler sample.
+- The F0536/F0537 pairs at corresponding STAGE07/STAGE0D addresses share
+  object offsets and control-flow shapes. This is strong family/subsystem
+  evidence, but not proof that the overlays were built from one translation
+  unit. Translation-unit boundaries remain unresolved without compiler/debug
+  metadata; address proximity, call graphs, globals, and repeated layouts are
+  the available evidence.
+
+Repeated cross-reference fields support a shared object model:
+
+| field/evidence | current interpretation | confidence |
+| --- | --- | --- |
+| `+0x4c` pointer to linked object | object relationship/reference | high |
+| `+0x50`, `+0x45` byte countdowns | timers/counters, unsigned byte access | high |
+| `+0x5f` byte phase | animation/movement phase state | medium-high |
+| `+0x33`, `+0x25` byte flags | state/behavior flags | high |
+| `+0x10`, `+0x18`, `+0x20` words | movement/physics quantities | medium-high |
+| `+0xe`, `+0x12` halfwords | animation/table-selected coordinates | medium |
+| `DAT_801e1e54`, `DAT_8015c978` | module/global tables or state arrays | medium |
+
+The next reverse-engineering pass therefore starts with object management,
+movement/physics, and animation cross-references. It will infer declarations
+and prototypes from all readers/writers before attempting another large source
+batch. A plausible C type remains provisional until its load width, sign
+extension, register lifetime, and call/delay-slot behavior agree with several
+related functions.
+
+## Relocation-aware raw comparison
+
+`tools/psx_raw.py` retains the strict default: only explicit relocation fields
+are masked, unresolved relocations remain visible, and all non-relocation
+words must agree. It now also has an opt-in `--resolve-symbols` mode. That
+mode resolves symbols from an optional `symbols` map in the raw manifest or
+from address-suffixed symbols such as `DAT_801b29a1`, applies the known MIPS
+absolute relocation encoding, and compares the resulting word against the
+actual target word. Unsupported or unresolved relocation forms remain masked
+and are reported rather than guessed. `reconstruct_pipeline.py` and
+`run_historical_queue.py` expose the same opt-in switch.
+
+This separates address resolution from byte-exactness: resolution can turn a
+relocation into a fully checked word, but it cannot make an instruction,
+function boundary, or schedule mismatch pass.
+
+## Controlled historical experiment set
+
+The five-row queue
+`historical_verification_queue_compiler_experiments_001.csv` contains:
+
+1. `STAGE05:801dfb9c`, an overlay historical calibration sample;
+2. `MAIN:80104ccc`, a resident historical calibration sample;
+3. `STAGE07:801dcdf4`, the C89-fixed F0537 scheduling experiment;
+4. `STAGE0D:801f2dac`, its cross-module family companion; and
+5. `STAGE05:801d939c`, the call/ABI and delay-slot experiment.
+
+The first two are preserved verified matches in the older profiles. The last
+three are controlled experiments, not promoted reconstructions. No new bulk
+batch is authorized while this queue and the subsystem/type evidence are being
+reviewed.
+
+The paired modern run compiled all five in 0.809159 s at 6.179256 functions/s
+and matched 0/5. The target/candidate instruction counts were 12/12 for the
+overlay calibration sample, 13/12 for the resident calibration sample, 11/12
+for each F0537 member, and 9/11 for the call/ABI sample. This confirms that
+historical verification is measuring compiler-era code generation rather than
+merely repairing modern GCC source syntax.
+
+The relocation resolver was exercised on `STAGE0D:801f4dd4` and resolved both
+address-suffixed global relocations. Four instruction mismatches remained,
+which is the expected strict outcome; the test report is
+`analysis/reconstruction_pipeline/relocation_resolution_test.json`.
+
+## Compiler experiment findings
+
+The five-function external calibration run completed 20/20 profile
+compilations in 6.89379 seconds (0.725290 functions/s). It produced two
+historical matches under GCC 2.7.2/2.8.0/2.8.1 and zero under GCC 2.95.2.
+The detailed audit is
+`analysis/reconstruction_pipeline/compiler_experiments_001_codegen_audit.md`.
+
+Re-running the same 20 objects with relocation resolution disabled and enabled
+produced 6 exact and 14 nonmatching rows in both modes. Resolution changed no
+pass/fail status; it reduced four call-relocation mismatch counts by one each
+and left no unresolved relocation after address-suffix resolution. This
+confirms that the relocation workflow is strengthening comparison rather than
+creating matches.
+
+The two historical calibrators provide release-specific fingerprints:
+
+- `STAGE05:801dfb9c` matches the target's linked-object copy sequence under
+  2.7.2/2.8.0/2.8.1. GCC 2.95.2 changes the register used for the second
+  halfword/word copy, with the same offsets and operation order.
+- `MAIN:80104ccc` matches the target's movement/physics load, subtract, store,
+  and return-delay schedule under the older three profiles. GCC 2.95.2
+  reschedules the loads and stores and reallocates values among `a1`, `a2`,
+  `v0`, and `v1`.
+
+These are compiler-backend differences, not evidence for changing the object
+model. The confirmed source patterns are being applied only to short,
+repeated object-field families. A targeted 25-function set was selected from
+F0489, F0646, F0490, F0310, F0381, F0347, F0122, F0102, F0584, F0496, and
+three high-similarity leaves. All 25 compile in the modern lane, but none is
+currently exact; they remain an experiment queue, not promoted reconstruction.
+
+## Targeted experiment 002 result
+
+The completed incremental queue
+`historical_verification_queue_targeted_experiment_002.csv` was imported into
+its own result namespace. It contained 25 existing deferred sources and
+produced 100/100 successful profile compilations, zero source/object failures,
+zero profile failures, zero historical matches, and 23.880466 seconds total
+runtime. The measured four-profile verification throughput is therefore
+1.046881 functions/second; this is the current targeted-queue baseline. The
+profile reports and raw audit remain under
+`analysis/reconstruction_pipeline/historical_runs/targeted_experiment_002/`.
+
+The 100 raw comparisons classify as 6 raw-exact/canonical-only rows, 56
+genuine instruction mismatches, and 38 genuine instruction mismatches that
+also contain relocation fields. No function was modern-raw-exact but
+historically nonmatching in this queue, so the run does not expose a new
+historical/compiler contradiction. The six raw-exact rows are a comparison
+normalization distinction, not historical verification.
+
+## Historical configuration audit
+
+The pinned historical profiles currently invoke GCC with `-O2 -G0`; the
+profile metadata selects PSX O32 defaults, MIPS-I GNU `as`, and maspsx's
+aspsx-compatible preprocessing. The pipeline's actual sequence is:
+
+1. `gcc -O2 -G0 -S -o <assembly> <staged-source>`;
+2. `python maspsx.py --aspsx-version <release> [--expand-div] <assembly>`;
+3. `mipsel-linux-gnu-as -mips1 -G0 -o <object> <processed-assembly>`.
+
+The checked-in runner resolves the compiler from each profile's compiler
+environment variable, but resolves maspsx from the pinned profile path; the
+`maspsx_env` field is descriptive metadata and is not an implicit path
+override.
+
+The source tree's PSX GCC build recipes test `-msoft-float`, `-msplit-addresses`,
+and `-mgpopt` as target options. The local Psy-Q documentation describes
+`-O0` through `-O3` and `-mgpopt`/`-G0` control, while the pinned maspsx
+implementation normally forces GNU-as `-G0` unless explicitly overridden.
+These are supported-option and tool behavior facts; they do not establish
+which exact SDevTC/CCPSX configuration built the game. Explicit `-mabi=32`
+was already rejected by the historical PSX compiler in the prior matrix and
+is retained only as a negative compatibility control. The working historical
+ABI hypothesis remains PSX O32, MIPS-I, soft-float, no PIC/abicalls, with
+small-data controlled explicitly, but the ABI hypothesis is not promoted from
+configuration evidence alone.
+
+The prepared configuration experiment changes one controlled dimension around
+the GCC 2.95.2 `-O2 -G0`, aspsx 2.86 baseline: `-O0`, `-O1`, `-O3`, `-G4`,
+`-G8`, aspsx 2.77, maspsx division expansion, explicit `-mabi=32`, and the
+three older compiler/aspsx profile combinations. It records compiler and
+assembler arguments, source/tool fingerprints, canonical sequence results,
+raw bytes, register counts, delay-slot counts, stack frames, relocation
+counts, sequence ratios, instruction-count deltas, and elapsed time. It does
+not alter the strict raw matcher or promote a source based on similarity.
+Its ranking's `raw_exact` count includes only `exact` and
+`exact_with_resolved_relocations`; unresolved-relocation rows are retained as
+diagnostic fields and cannot rank a configuration as exact.
+Each configuration report also splits canonical/raw exact counts between
+resident `main` functions and overlay functions, allowing different compiler
+or linker behavior in the two address/load regimes to be tested separately.
+
+The ten calibration sources deliberately cover leaf/store-delay, resident and
+overlay global access, linked-object and movement structures, branch/clamp
+families, and call/ABI wrappers. Six are known exact or historically useful
+calibrators; four are deferred negative controls. The manifest and matrix are
+`analysis/reconstruction_pipeline/compiler_calibration_001_manifest.csv` and
+`config/compiler_configuration_experiment_001.json`. The automated runner is
+`tools/run_compiler_configuration_experiment.py`; its output is isolated from
+all historical verification queues under
+`analysis/reconstruction_pipeline/historical_runs/compiler_configuration_experiment_001/`.
+
+Until that external matrix demonstrates repeatable improvement, no new
+reconstruction or correction batch is authorized. Existing exact and
+historically verified sources remain unchanged.
+
+## Configuration experiment 001 results
+
+The external configuration run completed in 21.947127 seconds. Its imported
+namespace contains all 12 configurations × 10 calibration rows = 120 expected
+rows. The explicit `-mabi=32` control was rejected for all ten sources, leaving
+110 object-ready comparisons; the other 11 configurations produced complete
+10/10 object results. The original external reports are preserved. They did
+not contain raw fields or per-configuration raw reports, so the strict raw
+lane was recomputed from the returned objects into
+`historical_runs/compiler_configuration_experiment_001/import_audit/`.
+
+The recomputed audit found 110/110 raw comparisons, no raw-audit blocks, 54
+canonical exact rows, and 57 strict raw-exact rows across the configuration
+set. `raw_exact` counts only exact objects or objects whose relocations were
+explicitly resolved; unresolved relocation status cannot qualify a result.
+The authoritative ranking is
+`import_audit/configuration_recomputed_rankings.csv`, not the preserved
+external ranking's absent raw columns.
+
+| configuration | canonical exact | strict raw exact | mean sequence ratio | resident raw | overlay raw |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GCC 2.7.2 / aspsx 2.56 / expand-div | 6/10 | 7/10 | 0.839590 | 2/4 | 5/6 |
+| GCC 2.8.0 / aspsx 2.77 | 6/10 | 6/10 | 0.767210 | 2/4 | 4/6 |
+| GCC 2.8.1 / aspsx 2.86 | 6/10 | 6/10 | 0.767210 | 2/4 | 4/6 |
+| GCC 2.95.2 O1 / G0 | 6/10 | 6/10 | 0.757460 | 2/4 | 4/6 |
+| GCC 2.95.2 O2 / G4 | 5/10 | 6/10 | 0.767930 | 2/4 | 4/6 |
+| GCC 2.95.2 O2 / G8 | 5/10 | 6/10 | 0.767930 | 2/4 | 4/6 |
+| GCC 2.95.2 O2 / G0 baseline | 5/10 | 5/10 | 0.750540 | 2/4 | 3/6 |
+| GCC 2.95.2 O3 / G0 | 5/10 | 5/10 | 0.750540 | 2/4 | 3/6 |
+
+O1 improves the GCC 2.95.2 baseline by one canonical/raw match. O0 is
+strongly worse: zero exact matches, 0.245200 similarity, and stack-frame
+materialization in every sample. O3 and maspsx `expand-div` do not improve the
+baseline. G4/G8 improve one global-access raw result after relocation
+resolution, but do not improve canonical matching and do not justify changing
+the working `-G0` assumption. The older compiler profiles are better than
+GCC 2.95.2 O2 on this sample; GCC 2.7.2 is materially better in both exact
+raw results and sequence similarity, but its compiler/aspsx/expand-div bundle
+has not yet been isolated into independent causes.
+
+Resident and overlay behavior is asymmetric. Every ready configuration
+preserves the two simple resident exact functions; the improvement is almost
+entirely overlay-side. GCC 2.7.2 raises overlay strict raw exacts to 5/6 and
+also raises actual delay-slot instruction agreement to 13/17 control-transfer
+slots, versus 11/17 for the GCC 2.95.2 O2 baseline and 10/17 for O1. The
+existing `branch_delay_slot_match` field counts control instructions, so the
+slot-sequence comparison is the more useful scheduling measurement here.
+
+Recurring backend patterns are now clearer:
+
+- O0 creates prologues, saved `s8`, and stack traffic even for leaf samples;
+  this is a real optimization-level difference, not a source-type error.
+- The call/ABI samples retain stack-frame and call-order differences across
+  optimized configurations. Their delay slots commonly contain `move`/`li`
+  or epilogue work in the candidate where the target has argument setup or
+  `nop`.
+- The global-array and global-byte samples differ primarily in absolute/global
+  address materialization, temporary register lifetime, and load/store order.
+  G4/G8 and GCC 2.7.2 can improve the raw relocation-resolved bytes without
+  making canonical symbolic operands agree.
+- The linked-object sample changes temporary register allocation under the
+  GCC 2.95.2 O2 baseline, while O1 and older profiles preserve the target's
+  copy sequence. This is consistent with the earlier historical calibrators.
+
+### The six raw-exact/canonical-only rows
+
+The six rows are three-profile repetitions of only two functions:
+`overlay:STAGE03:801e3b1c` and `overlay:STAGE0D:801df25c`, both family F0310.
+They have equal instruction counts, no relocations, no boundary/padding issue,
+and zero raw mismatches. The sole canonical difference is target
+`subu v0,zero,v0` versus candidate assembler alias `negu v0,v0`; both encode
+the same R3000 instruction. The canonicalizer now normalizes `negu` to
+`subu rd,zero,rs`. Rechecking all six rows makes them canonical exact while
+leaving raw-byte verification unchanged. This is a comparison representation
+correction, not a source or compiler match.
+
+The best configuration is therefore a justified validation hypothesis, not a
+historical compiler identification. The next lane tests it on 25 previously
+deferred functions with GCC 2.95.2 O2/G0 and O1 controls. No bulk
+reconstruction batch is authorized by this result alone.
+
+## Configuration validation 001 results
+
+The 25-function validation completed in 16.131887 seconds. All 75 expected
+configuration/function rows compiled and produced objects; there were zero
+compilation failures and 75/75 recomputed strict raw comparisons.
+
+| configuration | unique strict exact functions | newly recovered | mean sequence ratio | register matches | exact delay-slot instructions |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GCC 2.7.2 / aspsx 2.56 / expand-div | 2 | 0 | 0.654656 | 10/25 | 33/61 |
+| GCC 2.95.2 O1 / G0 | 2 | 0 | 0.601244 | 7/25 | 21/61 |
+| GCC 2.95.2 O2 / G0 | 0 | 0 | 0.613680 | 5/25 | 17/61 |
+
+The two exact functions in both improved configurations are the already-known
+F0310 pair `STAGE03:801e3b1c` and `STAGE0D:801df25c`, whose canonical status
+was repaired by the `negu` alias normalization. No previously deferred
+function acquired a new exact raw match. All exact results are overlay-side;
+the two resident validation functions produced no exact results under any
+configuration. The preferred configuration improves register allocation and
+actual delay-slot agreement and raises mean similarity over both controls, but
+its exact-match gain does not generalize to new deferred sources.
+
+This is not sufficient evidence to adopt GCC 2.7.2/aspsx 2.56/expand-div as a
+historical configuration. The next experiment keeps the ten calibration
+functions and isolates compiler release, aspsx release, and maspsx
+`expand-div` one factor at a time, with explicit interaction controls. The
+matrix is `config/compiler_configuration_experiment_002.json`; its results
+must remain separate from reconstruction and historical verification queues.
+
+## Compiler configuration experiment 002 audit
+
+The imported `compiler_configuration_experiment_002` run completed in
+14.676551 seconds with eight configurations and ten calibration functions.
+All 80 expected rows are present, all 80 produced compile-ready objects, and
+all 80 were independently raw-compared with relocation resolution enabled.
+There are no blocked raw rows. The recomputed audit is preserved under
+`historical_runs/compiler_configuration_experiment_002/import_audit/`.
+
+| configuration family | canonical exact | strict raw exact | mean sequence ratio | resident raw | overlay raw |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GCC 2.7.2, all ASPSX/expand-div variants | 6/10 | 7/10 | 0.839590 | 2/4 | 5/6 |
+| GCC 2.95.2, all ASPSX/expand-div variants | 5/10 | 5/10 | 0.750540 | 2/4 | 3/6 |
+
+The matrix isolates GCC release as the only changing factor on these samples:
+ASPSX 2.56 versus 2.86, `expand-div` enabled versus disabled, and their
+interactions produced identical results within each GCC family. GCC 2.7.2 has
+the stronger overlay result and better similarity, while resident functions
+are tied. This is a provisional preference, not definitive compiler
+identification; translation-unit boundaries, source types, and backend history
+remain confounders. The pinned GCC 2.7.2 PSX O2/G0 profile is the preferred
+next control, with GCC 2.95.2 O2/G0 retained as a release control and GCC 2.8.0
+and 2.8.1 retained as historical controls.
+
+## Object and movement subsystem reconstruction 001
+
+The first subsystem-level batch uses
+`reconstruction/manual_candidates/subsystem_object_movement_001/mm8_object_types.h`.
+Its `MM8Object` model encodes only assembly-supported fields: active/type bytes
+at `+0x00/+0x06`, fixed-point positions at `+0x0c/+0x10` with integer halves at
+`+0x0e/+0x12`, velocity and acceleration words at
+`+0x14/+0x18/+0x1c/+0x20`, visibility at `+0x05`, selector/group bytes at
+`+0x26/+0x27`, and animation cursor/frame/timers at
+`+0x28/+0x2e/+0x31/+0x32`. Global declarations are address-provenanced; their
+semantic names remain provisional.
+
+The batch covers motion (`80104c34`, `80104c58`), animation
+(`8010488c`, `801049c0`), visibility (`80104a68`, `80104aec`), and
+registration (`80104b84`). Three existing exact sources
+(`80104d00`, `80104d18`, `80105864`) are preserved regression anchors, not
+new reconstructions. All ten sources compiled and produced objects in the
+modern harness in 1.127115 seconds (8.872211 functions/second): three were
+exact preserved anchors and seven were genuine C nonmatches.
+
+The seven nonmatches are useful calibration results rather than failed source
+reconstructions. The motion functions have correct field offsets and operation
+ordering but modern register allocation differs. Animation functions have the
+expected table/cursor dataflow but differ in global-address materialization and
+branch scheduling. Visibility functions reproduce the signed coordinate ranges;
+the modern compiler tail-jumps where the target has a saved return address and
+post-call epilogue. Registration reproduces selector/count and table writes but
+differs in temporary lifetimes and global indexing. These findings are in
+`mismatch_corrections_subsystem_object_movement_001.csv` and are deferred from
+forced source edits pending historical profiles.
+
+The incremental queue contains only the seven new sources at
+`historical_verification_queue_subsystem_object_movement_001.csv`:
+
+```text
+cd . && python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_subsystem_object_movement_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/subsystem_object_movement_001 --workers 4 --reuse --resolve-symbols
+```
+
+## Subsystem historical compatibility correction 001
+
+The first subsystem queue produced 28 source compilation failures across seven
+sources and four profiles. Every compiler log had the same root cause:
+`mm8_object_types.h: No such file or directory`. The historical compiler lane
+correctly generated no objects and performed no matching comparison; the old
+per-profile `status` rows were formerly displayed as `nonmatching`, but the
+queue summary classified them as `source-compile-failed`. The pipeline now
+uses explicit `compile-failed` and `object-failed` statuses, so a failed build
+cannot be mistaken for an instruction mismatch.
+The normalized seven-source classification is preserved in
+`ledger/subsystem_object_movement_001_failure_audit.csv` without rewriting the
+external profile reports.
+
+Historical compilation stages each source outside the WSL `/mnt/c` mount and
+now recursively stages all quoted local includes into an isolated per-profile,
+per-function directory. The compile fingerprint includes every local header's
+SHA-256, so `--reuse` invalidates when a shared header changes. The mandatory
+`tools/check_historical_compatibility.py` preflight checks queued sources for
+missing quoted includes and unsupported C89 syntax before any historical
+profile starts.
+
+The shared header was corrected to keep the verified PSX layout: the two bytes
+at `+0x2c/+0x2d` are padding, `animation_frame` is at `+0x2e`, the animation
+index is at `+0x30`, and timers are at `+0x31/+0x32`. It uses local C89 type
+aliases (`u8`, `s8`, `u16`, `s16`, `u32`, `s32`), no `<stdint.h>`, no C99/C11
+syntax, and portable negative-array checks for 32-bit pointers and the 0x34
+byte record size. Future shared headers must follow these rules and must not
+use packed pragmas or unpinned host headers to express PSX layout.
+
+The corrected queue contains the same seven functions only:
+`historical_verification_queue_subsystem_object_movement_001_correction_001.csv`.
+The three exact regression anchors were not requeued or modified.
+
+Exact external command:
+
+```text
+cd . && python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_subsystem_object_movement_001_correction_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/subsystem_object_movement_001_correction_001 --workers 4 --reuse --resolve-symbols
+```
+
+## Subsystem 001 correction audit
+
+The corrected queue completed 28/28 historical compilations in 8.649369
+seconds with zero failures. The two unique historical matches are
+`MAIN:80104c34` and `MAIN:80104c58`. Both are strict raw-byte exact with zero
+mismatches, zero relocations, and zero unresolved relocations. Independent
+`psx_raw` comparisons with relocation resolution disabled and enabled both
+returned `exact`. `80104c34` matches all four profiles; `80104c58` matches
+GCC 2.7.2, 2.8.0, and 2.8.1 but not GCC 2.95.2. Their Q16.16 field and
+caller evidence is recorded in
+`analysis/player_controller/subsystem_object_movement_001_audit.md`.
+
+## Subsystem object/movement 002
+
+Batch 002 reconstructs 15 additional functions covering initialization,
+visibility, animation state, pool allocation/scanning, owner cleanup, and type
+queries. It reuses the C89-safe `MM8Object` header and adds typed pool records
+with compile-time sizes for pool A (`0x60`) and pool D (`0x50`), while keeping
+compact `0x40` records for pools C/E and the verified pool-B `0x60` record.
+All 15 sources pass the historical compatibility preflight and compile in the
+modern harness. Modern elapsed time is 2.205709 seconds (6.800534 functions
+per second); the historical import below records one raw-exact resolved-
+relocation anchor and keeps the remaining sources as genuine C nonmatches.
+The batch audit is `ledger/subsystem_object_movement_002_audit.csv`.
+
+The incremental queue contains only these 15 new sources:
+`historical_verification_queue_subsystem_object_movement_002.csv`.
+
+```text
+cd . && python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_subsystem_object_movement_002.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/subsystem_object_movement_002 --workers 4 --reuse --resolve-symbols
+```
+
+## Subsystem 002 pool-family audit
+
+The imported subsystem-002 run is a 15-function, four-profile matrix: 60
+objects compiled, with no compile failures and no object-tool failures. An
+independent strict raw comparison with address-suffixed symbol resolution
+found one raw-exact row, `MAIN:801058bc` under GCC 2.7.2, with its explicitly
+evidenced `FUN_80105864` call relocation resolved. This is a raw historical
+anchor, not a canonical C match. The remaining rows divide into four
+non-relocation mismatches and 55 relocation-bearing mismatches; no unresolved
+relocation was silently accepted.
+
+Pool A-E assembly gives a shared implementation model:
+
+| pool | base/range | stride | active test | selected-record action |
+| --- | --- | --- | --- | --- |
+| A | `DAT_8015b174` / `0x1800` | `0x60` | `lbu +0`, inactive is selected | clear byte `+0x48` |
+| B | `DAT_801b12ac` / `0xc00` | `0x60` | `lbu +0`, inactive is selected | clear word `+0x38` |
+| C | `DAT_801d184c` / `0x1000` | `0x40` | `lbu +0`, inactive is selected | none |
+| D | `DAT_801b1eec` / `0xa00` | `0x50` | `lbu +0`, inactive is selected | none |
+| E | `DAT_801cf848` / `0x2000` | `0x40` | `lbu +0`, inactive is selected | none |
+
+The original C candidates for C-E had described these as active-record
+returns. The target branch polarity is unambiguous: `beq active,zero,exit`
+with the current record moved into `v0` in the delay slot, followed by a stride
+increment for active records. Pool D's target `addiu +0x50` independently
+establishes a distinct 0x50 record, so the shared-header model now uses
+`MM8PoolDRecord` rather than the compact 0x40 type.
+
+Caller and reader evidence supports these declarations without copying game
+bytes: pool A/B/D/C/E active flags are byte fields at offset zero; the query
+family reads type at offset `+0x06`; the query output table at
+`DAT_801b1040` is an array of four-byte object pointers; and pool B's known
+object prefix occupies 0x34 bytes before its pool-specific tail. The
+0x60/0x50/0x40 compile-time record checks remain the portable layout guard.
+Global semantic names and exact translation-unit ownership remain provisional.
+
+The five closest nonmatching functions were selected from this family. GCC
+2.7.2 is the provisional priority because A/B reduce to local relocation
+handling and C/D/E reduce to branch/layout corrections; GCC 2.8.0, 2.8.1,
+and 2.95.2 remain required controls. The correction queue is
+`historical_verification_queue_subsystem_object_movement_002_correction_001.csv`.
+Its source-level changes are preserved as genuine C; no assembly fallback was
+introduced and no existing verified anchor was requeued or rewritten.
+
+The correction queue completed 20/20 object comparisons. GCC 2.7.2 is the
+provisional priority profile: C, D, and E became strict raw exact with their
+two global relocations resolved. A and B remain one-word mismatches from their
+local `R_MIPS_26` loop jumps. On the retained controls, D improves from seven
+to six raw mismatches; A/B/C/E remain at six. Instruction counts did not
+change (A/B 18; C/D/E 16), so the improvement is attributable to branch
+polarity and D's 0x50 stride, not relaxed comparison. The exact delta table is
+`subsystem_object_movement_002_correction_001_audit.csv`.
+
+The queue importer previously used only canonical `matching_status` when
+aggregating historical results. It now keeps canonical and raw profile lists
+separate and promotes only raw exact statuses with zero unresolved relocation
+fields. This corrected the 801058bc classification without weakening raw
+matching. Global materialization and register allocation differences in the
+2.8/2.95 controls remain backend/scheduling evidence; they do not justify
+changing the shared structures or claiming a compiler identity. Separate
+translation units suffice for the 2.7.2 C-E raw results, while original TU
+ownership remains unproven.
+
+The five-function correction audit is documented in
+`subsystem_object_movement_002_correction_001_audit.md`. A/B are deferred as
+genuine C with the local-jump blocker; C/D/E are preserved raw-verified
+candidates but remain canonical-nonmatching.
+
+## Simple object follow-up queue
+
+Ten previously unattempted low-relocation functions were reconstructed as
+readable C in `reconstruction/manual_candidates/subsystem_simple_object_001/`.
+The independent modern report is
+`analysis/reconstruction_pipeline/subsystem_simple_object_001/`; all ten
+compile and remain nonmatching. Their C89 preflight is recorded in
+`subsystem_simple_object_001_compatibility.json`, and only these ten sources
+enter `historical_verification_queue_subsystem_simple_object_001.csv`.
+
+The exact external command is:
+
+```text
+cd . && python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_001 --workers 4 --reuse --resolve-symbols
+```
+
+## Full historical raw-match reconciliation
+
+The corrected aggregation audit scanned all retained historical status reports,
+including completed queues, the 400-function reports, subsystem corrections,
+and configuration experiments. It deduplicated by function key, profile, and
+compiled object path before recomputing raw words against the external target
+manifest. The earlier result was 2,891 unique artifact references, 2,845
+available objects, 2,777 non-blocked raw comparisons, 393 strict raw-exact
+artifacts, and 55 unique verified functions. The combined simple-object import
+now reconciles to 3,023 unique artifacts, 2,975 available objects, 2,907
+non-blocked raw comparisons, 399 strict raw-exact artifacts, and 57 unique
+verified functions. No unresolved relocation was accepted.
+
+The authoritative records are
+`historical_all_objects_raw_audit.csv`,
+`historical_all_objects_raw_audit.json`, and the deduplicated ledger
+`ledger/historical_verified_functions.csv`. Canonical matching remains a
+separate status and was not used to inflate the verified-function count.
+
+## Simple-object 001 audit and simple-object 002 queue
+
+The independent ten-function simple-object audit produced 40 profile rows:
+four exact rows for the one function `MAIN:801174d4`, 22 genuine
+non-relocation mismatches, 12 relocation-bearing mismatches, and two GCC
+2.8.1 source compile failures. The exact helper advances packed coordinate
+integer halves by eight after applying `0x1ff0`; its four new profile artifacts
+were merged into the existing ledger row, so the consolidated baseline remains
+55 unique functions, with no duplicate credit.
+
+The two GCC 2.8.1 failures were parser failures caused by the staged nested
+quoted include in `mm8_simple_object_types.h`, not genuine instruction
+mismatches. Historical classification records them as `compile-failed` and
+`raw-blocked`; they have zero profile failures. The historical staging helper
+now flattens quoted local includes into each isolated `/tmp` function directory
+and rewrites only the staged include spelling. Raw comparison remains strict,
+and unresolved relocations remain visible.
+
+Three assembly-guided corrections were retained as genuine C and remain
+deferred pending historical rerun. The modern instruction deltas are recorded
+in `subsystem_simple_object_001_correction_001_audit.csv`; only the 00888
+store-order edit improved modern sequence similarity, while the backend still
+does not produce a raw match for any of the three.
+
+The next bounded batch contains 20 previously unattempted low-complexity game
+functions in `subsystem_simple_object_002_manifest.csv`. It reuses resident
+mapping/state and stage timing/callback families, with explicit signedness,
+field offsets, global addresses, and relocation blockers in the ledger. All 20
+compile in the modern harness; all remain nonmatching and are queued as
+readable C, not assembly fallbacks. The combined historical queue contains
+only the three modified correction sources plus those 20 new sources.
+
+## Combined simple-object import and wrapper-family batch
+
+The returned correction-001/batch-002 run contains 23 functions across four
+profiles and 92 compiled objects. All 92 reached raw comparison with zero
+compile, object-tool, or profile failures. Independent classification is 28
+genuine non-relocation mismatches, 62 relocation-bearing mismatches, and two
+raw-exact resolved-relocation results. The two anchors are `MAIN:800f7fc4` and
+`STAGE00:801de9e8`, both GCC 2.7.2 matches with one resolved `R_MIPS_26`
+relocation and canonical status `nonmatching`.
+
+The profile `status`/`matching_status` columns are canonical instruction
+comparison fields. Aggregate `historical_raw_matches` is computed separately
+from `raw_match_status` and zero unresolved relocations, which explains the
+apparently conflicting individual and aggregate reports. Queue and audit
+terminal summaries now print canonical and raw counts explicitly.
+
+Recurring differences are relocation materialization, delay-slot/epilogue
+scheduling, register and loop-induction allocation, constant materialization,
+and signed byte/halfword handling. Existing stubborn candidates remain
+deferred as genuine C. The global reconciled ledger now contains 57 unique
+verified functions with no duplicate credit. Structural diagnostics flag
+register-allocation disagreement in 83/92 rows and calling-convention
+disagreement in 21/92; delay-slot counts agree but do not imply identical raw
+placement or scheduling.
+
+The next incremental batch is the 25-function wrapper-family queue
+`historical_verification_queue_subsystem_simple_object_003.csv`. Its sources
+are readable C under `reconstruction/manual_candidates/subsystem_simple_object_003/`,
+all compile in the modern harness, and none overlap the 57 verified ledger
+keys.
+
+## Simple-object 003 independent raw audit and 004 follow-up
+
+The subsystem-simple-object-003 return was independently audited from the
+external target bytes and returned object files. All 100 compiled objects
+(25 functions across four profiles) reached comparison. The audit found 25
+strict raw-exact objects representing 25 unique functions, zero canonical
+matches, zero identity/boundary failures, zero SHA-256 failures, zero
+relocation failures, zero unresolved relocations, and zero duplicate object
+references. Each target boundary is eight instructions and each candidate
+`.text` is 32 bytes. The complete evidence is in
+`historical_runs/subsystem_simple_object_003/independent_sha_boundary_audit.csv`
+and its JSON companion.
+
+The apparent 100% aggregate/raw versus 0% canonical discrepancy is expected:
+profile `status` and `matching_status` are canonical instruction comparisons,
+while `raw_match_status` is the strict byte comparison after explicit
+`R_MIPS_26` resolution. Target selection uses `(module, virtual address)`;
+target and candidate SHA-256 values agree independently, the candidate object
+paths match the profile reports, and no unresolved relocation was accepted.
+Thus stale artifacts, circular comparison, incorrect module selection, and
+relocation masking errors are ruled out. The successful pattern is the thin
+resident-call wrapper. In the exact GCC 2.7.2 rows, canonical tokens retain
+the call as `jal 0x0<symbol>` while the target token is `jal 0x80105864`;
+strict raw comparison resolves the address-suffixed `R_MIPS_26` before comparing
+the word. Canonical nonmatching is therefore a symbolic-relocation
+representation difference, not a byte mismatch. GCC 2.7.2 reproduces the
+historical frame/call/return layout after relocation resolution.
+
+The deduplicated global ledger now contains exactly 82 unique verified
+functions, up from 57 before this import. The refreshed global audit contains
+3,123 unique status artifacts, 3,075 available objects, 3,007 raw-compared
+artifacts, 424 strict raw-exact artifacts, and 0 accepted unresolved
+relocations. The 25 profile artifacts are not counted separately.
+
+The bounded follow-up applies the same evidence to 50 previously unattempted
+related overlay functions: ten cleanup wrappers and forty selector/table
+dispatchers. They are readable assembly-guided C with shared callback/table
+declarations and explicit selector fields. The modern report is in
+`analysis/reconstruction_pipeline/subsystem_simple_object_004/`; all 50
+compile successfully and remain modern nonmatches, so they remain pending for
+historical verification rather than being treated as verified.
+
+The queue is
+`historical_verification_queue_subsystem_simple_object_004.csv` and contains
+only these 50 new sources. Its per-source ledger is
+`ledger/subsystem_simple_object_004.csv`.
+
+## Simple-object 004 audit and 005 family expansion
+
+The subsystem-simple-object-004 return was independently audited as 200
+objects: 50 functions across four profiles. All 200 reached comparison. The
+independent result is 49 strict raw-exact unique functions, zero canonical
+matches, zero identity/boundary failures, zero SHA-256 failures, zero
+relocation failures, zero unresolved relocations, and zero duplicate object
+references. The full audit is in
+`historical_runs/subsystem_simple_object_004/independent_sha_boundary_audit.csv`
+and its JSON report.
+
+The checker required two corrections to make the audit boundary-faithful. The
+selector/table objects have a 60-byte ELF `FUNC` symbol followed by four bytes
+of `.text` alignment padding; the exact function boundary is the symbol size,
+not the whole section. Their two table-address relocations are resolved
+`R_MIPS_HI16`/`R_MIPS_LO16` pairs and are compared explicitly alongside
+`R_MIPS_26`. No masking or unresolved relocation was accepted.
+
+The successful patterns are now calibrated: cleanup wrappers preserve the
+historical stack frame, resident call, return sequence, and delay slots;
+selector/table dispatchers preserve the unsigned byte selector, four-byte
+index scaling, absolute callback table, indirect call, and shared object field
+layout. The single remaining nonmatch is
+`overlay:STAGE0D:801f64d4`: every structural property matches, but its source
+currently names `FUN_80105864` while the target calls `FUN_80104c34`, producing
+one resolved call-word difference. It is recorded as a narrow helper-target
+correction and does not block the next family batch.
+
+The deduplicated ledger now contains exactly 131 unique verified functions,
+up from 82; historical profile artifacts are not double-counted.
+
+The next bounded expansion contains 100 previously unattempted exact-shape
+selector/table dispatchers under
+`reconstruction/manual_candidates/subsystem_simple_object_005/`. They use
+shared C89-compatible engine types, established selector fields, explicit
+callback-table declarations, and minimal relocation dependencies. The modern
+report is under `analysis/reconstruction_pipeline/subsystem_simple_object_005/`
+and all 100 compile as readable C while remaining pending historical
+verification.

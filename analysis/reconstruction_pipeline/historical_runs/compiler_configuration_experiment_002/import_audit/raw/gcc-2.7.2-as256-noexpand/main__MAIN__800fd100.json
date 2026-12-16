@@ -1,0 +1,37 @@
+{
+  "address": "0x800fd100",
+  "candidate_sha256": "9c38923b211497ab51410696be683d843299392d2ed34a3cb653a060196ee9a5",
+  "instruction_count": 9,
+  "mismatch_count": 1,
+  "mismatches": [
+    {
+      "candidate": "0x24050010",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24050010",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x34050010"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/compiler_configuration_experiment_002/gcc-2.7.2-as256-noexpand/build/main__MAIN__800fd100/main__MAIN__800fd100.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 12,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x800fceb4",
+      "section": ".rel.text",
+      "symbol": "FUN_800fceb4",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 1,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "e59def8dd9da152aa4cc913df89e6f774921dc7797ede6a072bf834f73726000",
+  "unresolved_relocation_count": 0
+}

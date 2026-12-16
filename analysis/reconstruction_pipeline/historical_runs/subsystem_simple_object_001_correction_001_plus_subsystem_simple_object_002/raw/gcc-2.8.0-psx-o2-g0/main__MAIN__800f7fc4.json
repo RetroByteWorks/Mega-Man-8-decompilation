@@ -1,0 +1,45 @@
+{
+  "address": "0x800f7fc4",
+  "candidate_sha256": "b5d79fd606257d3e4b419d6f8d4aed5c4fb2ad0b9b32a990abf288ab6012ba9b",
+  "instruction_count": 15,
+  "mismatch_count": 2,
+  "mismatches": [
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 48,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bd0018",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x03e00008"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_001_correction_001_plus_subsystem_simple_object_002/build/gcc-2.8.0-psx-o2-g0/main__MAIN__800f7fc4/main__MAIN__800f7fc4.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 16,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x800f7f58",
+      "section": ".rel.text",
+      "symbol": "FUN_800f7f58",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 1,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "8ea8162d20f41b0b555d0964e2333126478fb5a85a381197416b1454908a88c8",
+  "unresolved_relocation_count": 0
+}

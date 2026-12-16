@@ -1,0 +1,21 @@
+{
+  "address": "0x800fb6c4",
+  "candidate_sha256": "c02cff8acd60a675e175795c24a180df0598ac49ba44ad47578cd4868d67859b",
+  "instruction_count": 11,
+  "mismatch_count": 1,
+  "mismatches": [
+    {
+      "candidate": "0x9082000e",
+      "mask": "0xffffffff",
+      "offset": 0,
+      "target": "0x8082000e"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/batches_004_007/build/gcc-2.8.1-psx-o2-g0/main__MAIN__800fb6c4/main__MAIN__800fb6c4.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "status": "nonmatching",
+  "target_sha256": "5a8b3215804b260dbc9dea9e7fdc47475287f61104862ed35e831a493747cfad",
+  "unresolved_relocation_count": 0
+}

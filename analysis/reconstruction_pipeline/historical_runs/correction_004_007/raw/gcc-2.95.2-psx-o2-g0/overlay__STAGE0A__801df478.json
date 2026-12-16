@@ -1,0 +1,100 @@
+{
+  "address": "0x801df478",
+  "candidate_sha256": "1988ee8f856007a5e61b9167ca4cbe0d0afc7f1248de9b63e578b5d95ec77219",
+  "instruction_count": 13,
+  "mismatch_count": 11,
+  "mismatches": [
+    {
+      "candidate": "0x3c060000",
+      "mask": "0x0000ffff",
+      "offset": 0,
+      "target": "0x90820051"
+    },
+    {
+      "candidate": "0x90830051",
+      "mask": "0xffffffff",
+      "offset": 4,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x24c60000",
+      "mask": "0x0000ffff",
+      "offset": 8,
+      "target": "0x00021080"
+    },
+    {
+      "candidate": "0x00031080",
+      "mask": "0xffffffff",
+      "offset": 12,
+      "target": "0x3c01801e"
+    },
+    {
+      "candidate": "0x00461021",
+      "mask": "0xffffffff",
+      "offset": 16,
+      "target": "0x00220821"
+    },
+    {
+      "candidate": "0x00031880",
+      "mask": "0xffffffff",
+      "offset": 20,
+      "target": "0x94231e54"
+    },
+    {
+      "candidate": "0x34630002",
+      "mask": "0xffffffff",
+      "offset": 24,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x94450000",
+      "mask": "0xffffffff",
+      "offset": 28,
+      "target": "0xa483000e"
+    },
+    {
+      "candidate": "0x00661821",
+      "mask": "0xffffffff",
+      "offset": 32,
+      "target": "0x3c01801e"
+    },
+    {
+      "candidate": "0xa485000e",
+      "mask": "0xffffffff",
+      "offset": 36,
+      "target": "0x00220821"
+    },
+    {
+      "candidate": "0x94620000",
+      "mask": "0xffffffff",
+      "offset": 40,
+      "target": "0x94221e56"
+    }
+  ],
+  "module": "STAGE0A",
+  "object_path": "./analysis/reconstruction_pipeline/historical_runs/correction_004_007/build/gcc-2.95.2-psx-o2-g0/overlay__STAGE0A__801df478/overlay__STAGE0A__801df478.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 0,
+      "section": ".rel.text",
+      "symbol": "DAT_801e1e54",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 8,
+      "section": ".rel.text",
+      "symbol": "DAT_801e1e54",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    }
+  ],
+  "status": "nonmatching",
+  "target_sha256": "bd5b6b56cfc0052f1892c703bf6a9af14f872acf48ca817d6001f559c372f971",
+  "unresolved_relocation_count": 0
+}

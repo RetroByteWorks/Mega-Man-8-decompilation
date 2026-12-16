@@ -1,0 +1,22 @@
+# Overlay split policy. Each module gets its own splat config/output root.
+# All modules are loaded at 0x801d8000 at different times; never merge them.
+platform: psx
+identity: module-plus-virtual-address
+load_base: 0x801d8000
+simultaneous_residency: false
+modules:
+  - DEMO
+  - STAGE00
+  - STAGE01
+  - STAGE02
+  - STAGE03
+  - STAGE04
+  - STAGE05
+  - STAGE06
+  - STAGE07
+  - STAGE08
+  - STAGE09
+  - STAGE0A
+  - STAGE0B
+  - STAGE0C
+  - STAGE0D

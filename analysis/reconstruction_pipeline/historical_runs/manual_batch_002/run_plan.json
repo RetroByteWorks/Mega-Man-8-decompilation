@@ -1,0 +1,30 @@
+{
+  "functions": 25,
+  "profiles": [
+    {
+      "build_root": "./analysis/reconstruction_pipeline/historical_runs/manual_batch_002/build/gcc-2.95.2-psx-o2-g0",
+      "profile_id": "gcc-2.95.2-psx-o2-g0",
+      "status": "./analysis/reconstruction_pipeline/historical_runs/manual_batch_002/profiles/gcc-2.95.2-psx-o2-g0/historical_status.csv"
+    },
+    {
+      "build_root": "./analysis/reconstruction_pipeline/historical_runs/manual_batch_002/build/gcc-2.8.1-psx-o2-g0",
+      "profile_id": "gcc-2.8.1-psx-o2-g0",
+      "status": "./analysis/reconstruction_pipeline/historical_runs/manual_batch_002/profiles/gcc-2.8.1-psx-o2-g0/historical_status.csv"
+    },
+    {
+      "build_root": "./analysis/reconstruction_pipeline/historical_runs/manual_batch_002/build/gcc-2.8.0-psx-o2-g0",
+      "profile_id": "gcc-2.8.0-psx-o2-g0",
+      "status": "./analysis/reconstruction_pipeline/historical_runs/manual_batch_002/profiles/gcc-2.8.0-psx-o2-g0/historical_status.csv"
+    },
+    {
+      "build_root": "./analysis/reconstruction_pipeline/historical_runs/manual_batch_002/build/gcc-2.7.2-psx-o2-g0",
+      "profile_id": "gcc-2.7.2-psx-o2-g0",
+      "status": "./analysis/reconstruction_pipeline/historical_runs/manual_batch_002/profiles/gcc-2.7.2-psx-o2-g0/historical_status.csv"
+    }
+  ],
+  "queue": "./analysis/reconstruction_pipeline/historical_verification_queue_batch_002.csv",
+  "results_dir": "./analysis/reconstruction_pipeline/historical_runs/manual_batch_002",
+  "reuse": true,
+  "source_root": "./reconstruction/manual_candidates/manual_batch_002",
+  "workers": 4
+}

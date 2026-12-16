@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "purpose": "bounded pilot-only dimension sweep; baseline profiles cover all 30 matrix functions",
+  "variants": [
+    {
+      "id": "gcc-2.95.2-psx-o1-g0-as286-native-o32",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O1", "-G0"],
+      "aspsx_version": "2.86",
+      "expand_div": false,
+      "gp_mode": "G0",
+      "abi_mode": "psx-o32-default"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o3-g0-as286-native-o32",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O3", "-G0"],
+      "aspsx_version": "2.86",
+      "expand_div": false,
+      "gp_mode": "G0",
+      "abi_mode": "psx-o32-default"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o2-g8-as286-native-o32",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O2", "-G8"],
+      "assembler_flags": ["-mips1", "-G8"],
+      "aspsx_version": "2.86",
+      "expand_div": false,
+      "gp_mode": "G8",
+      "abi_mode": "psx-o32-default"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o2-g0-as277-native-o32",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O2", "-G0"],
+      "aspsx_version": "2.77",
+      "expand_div": false,
+      "gp_mode": "G0",
+      "abi_mode": "psx-o32-default"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o2-g0-as286-expanddiv-o32",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O2", "-G0"],
+      "aspsx_version": "2.86",
+      "expand_div": true,
+      "gp_mode": "G0",
+      "abi_mode": "psx-o32-default"
+    },
+    {
+      "id": "gcc-2.95.2-psx-o2-g0-as286-abi32",
+      "base_profile": "gcc-2.95.2-psx-o2-g0",
+      "flags": ["-O2", "-G0", "-mabi=32"],
+      "aspsx_version": "2.86",
+      "expand_div": false,
+      "gp_mode": "G0",
+      "abi_mode": "mabi=32-explicit"
+    }
+  ]
+}
