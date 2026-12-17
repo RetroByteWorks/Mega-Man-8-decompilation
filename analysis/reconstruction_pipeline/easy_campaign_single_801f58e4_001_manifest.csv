@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE0D:801f58e4,STAGE0D,0x801f58e4,overlay,reconstruction/manual_candidates/easy_campaign_single_801f58e4_001/overlay__STAGE0D__801f58e4.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction,priority EASY; 25 instructions; direct state gate and fixed constants,pending,pending,pending

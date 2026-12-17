@@ -1,0 +1,126 @@
+{
+  "compile_failures": 0,
+  "elapsed_seconds": 4.766948,
+  "functions": 1,
+  "historical_canonical_matches": 0,
+  "historical_raw_matches": 0,
+  "historical_status_counts": {
+    "profile-nonmatching": 1
+  },
+  "object_failures": 0,
+  "profile_failures": 0,
+  "profile_reports": [
+    {
+      "compile_failures": 0,
+      "compile_ready": 1,
+      "elapsed_seconds": 1.231872,
+      "expected": 1,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 0.083054,
+        "elapsed_seconds": 0.852717,
+        "functions": 1,
+        "functions_per_second": 1.172722,
+        "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_batch_007_correction_001.csv",
+        "object_work_seconds": 0.04866,
+        "profile_id": "gcc-2.95.2-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "nonmatching": 1
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.95.2-psx-o2-g0",
+      "report_complete": true,
+      "rows": 1
+    },
+    {
+      "compile_failures": 0,
+      "compile_ready": 1,
+      "elapsed_seconds": 1.310701,
+      "expected": 1,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 0.091724,
+        "elapsed_seconds": 0.689905,
+        "functions": 1,
+        "functions_per_second": 1.449475,
+        "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_batch_007_correction_001.csv",
+        "object_work_seconds": 0.047218,
+        "profile_id": "gcc-2.8.1-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "nonmatching": 1
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.8.1-psx-o2-g0",
+      "report_complete": true,
+      "rows": 1
+    },
+    {
+      "compile_failures": 0,
+      "compile_ready": 1,
+      "elapsed_seconds": 1.090397,
+      "expected": 1,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 0.088382,
+        "elapsed_seconds": 0.668863,
+        "functions": 1,
+        "functions_per_second": 1.495075,
+        "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_batch_007_correction_001.csv",
+        "object_work_seconds": 0.056034,
+        "profile_id": "gcc-2.8.0-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "nonmatching": 1
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.8.0-psx-o2-g0",
+      "report_complete": true,
+      "rows": 1
+    },
+    {
+      "compile_failures": 0,
+      "compile_ready": 1,
+      "elapsed_seconds": 1.083392,
+      "expected": 1,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 0.077621,
+        "elapsed_seconds": 0.675026,
+        "functions": 1,
+        "functions_per_second": 1.481424,
+        "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_batch_007_correction_001.csv",
+        "object_work_seconds": 0.050282,
+        "profile_id": "gcc-2.7.2-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "nonmatching": 1
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.7.2-psx-o2-g0",
+      "report_complete": true,
+      "rows": 1
+    }
+  ],
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_batch_007_correction_001.csv",
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_007_correction_001",
+  "reuse": true,
+  "workers": 4
+}

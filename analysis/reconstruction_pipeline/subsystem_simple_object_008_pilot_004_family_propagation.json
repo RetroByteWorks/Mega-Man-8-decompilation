@@ -1,0 +1,32 @@
+{
+  "deferred_residuals": [
+    "overlay:STAGE03:801db864",
+    "overlay:STAGE06:801e130c",
+    "overlay:STAGE06:801e4354",
+    "overlay:STAGE02:801dd2e0",
+    "overlay:STAGE06:801e1150",
+    "overlay:STAGE0A:801e15b8"
+  ],
+  "families": {
+    "byte-global-and-local-state-widths": [
+      "overlay:STAGE09:801db2b0",
+      "overlay:STAGE0D:801f4370"
+    ],
+    "byte-global-width-and-unsigned-constant": [
+      "overlay:STAGE09:801d9684"
+    ],
+    "signed-byte-return-signature": [
+      "overlay:STAGE05:801e5c88"
+    ],
+    "signed-halfword-and-byte-global-widths": [
+      "overlay:STAGE06:801da774"
+    ],
+    "unsigned-constant-0x38": [
+      "overlay:STAGE00:801d86d8"
+    ],
+    "verified-global-address-and-unsigned-constant": [
+      "overlay:STAGE04:801db460"
+    ]
+  },
+  "independent_verification_required": true
+}

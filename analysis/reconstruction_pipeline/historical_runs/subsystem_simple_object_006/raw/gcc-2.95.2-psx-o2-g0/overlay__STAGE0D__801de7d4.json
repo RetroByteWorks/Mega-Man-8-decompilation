@@ -1,0 +1,168 @@
+{
+  "address": "0x801de7d4",
+  "candidate_sha256": "28edd752d2fdf7374ed8eaeaa248debde28dee83f2fda56c94a51d178e00a9a5",
+  "instruction_count": 17,
+  "mismatch_count": 16,
+  "mismatches": [
+    {
+      "candidate": "0x00802821",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00802821",
+      "offset": 4,
+      "resolved": false,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020001",
+      "offset": 8,
+      "resolved": false,
+      "target": "0xafbf0010"
+    },
+    {
+      "candidate": "0x2403c000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x2403c000",
+      "offset": 12,
+      "resolved": false,
+      "target": "0xa0820003"
+    },
+    {
+      "candidate": "0xafbf0010",
+      "mask": "0xffffffff",
+      "object_candidate": "0xafbf0010",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x2402c000"
+    },
+    {
+      "candidate": "0xa0a20003",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa0a20003",
+      "offset": 20,
+      "resolved": false,
+      "target": "0xac820018"
+    },
+    {
+      "candidate": "0x24024000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24024000",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x34024000"
+    },
+    {
+      "candidate": "0xaca30018",
+      "mask": "0xffffffff",
+      "object_candidate": "0xaca30018",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x34050011"
+    },
+    {
+      "candidate": "0xaca00014",
+      "mask": "0xffffffff",
+      "object_candidate": "0xaca00014",
+      "offset": 32,
+      "resolved": false,
+      "target": "0xac800014"
+    },
+    {
+      "candidate": "0xaca20020",
+      "mask": "0xffffffff",
+      "object_candidate": "0xaca20020",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x0c041223"
+    },
+    {
+      "candidate": "0x0c041223",
+      "mask": "0xffffffff",
+      "object_candidate": "0x0c000000",
+      "offset": 40,
+      "resolved": true,
+      "target": "0xac820020"
+    },
+    {
+      "candidate": "0x24050011",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24050011",
+      "offset": 44,
+      "resolved": false,
+      "target": "0x0c03f440"
+    },
+    {
+      "candidate": "0x0c03f440",
+      "mask": "0xffffffff",
+      "object_candidate": "0x0c000000",
+      "offset": 48,
+      "resolved": true,
+      "target": "0x340400a8"
+    },
+    {
+      "candidate": "0x240400a8",
+      "mask": "0xffffffff",
+      "object_candidate": "0x240400a8",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x8fbf0010"
+    },
+    {
+      "candidate": "0x8fbf0010",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8fbf0010",
+      "offset": 56,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 60,
+      "resolved": false,
+      "target": "0x03e00008"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 64,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE0D",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_006/build/gcc-2.95.2-psx-o2-g0/overlay__STAGE0D__801de7d4/overlay__STAGE0D__801de7d4.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 40,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x8010488c",
+      "section": ".rel.text",
+      "symbol": "FUN_8010488c",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 48,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x800fd100",
+      "section": ".rel.text",
+      "symbol": "FUN_800fd100",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 2,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "e255dd9c44eecf36725f099d4181922419576e1afe72917e24f8265f0a185a56",
+  "unresolved_relocation_count": 0
+}

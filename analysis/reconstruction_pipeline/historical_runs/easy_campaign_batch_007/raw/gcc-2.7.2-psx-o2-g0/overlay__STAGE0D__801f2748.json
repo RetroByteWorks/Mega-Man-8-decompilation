@@ -1,0 +1,75 @@
+{
+  "address": "0x801f2748",
+  "candidate_sha256": "57f5639090c84fa5fa7d42c4be25057f6903bf44fc7cab8338f39caa754dadc4",
+  "instruction_count": 22,
+  "mismatch_count": 3,
+  "mismatches": [
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020001",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0xac222936",
+      "mask": "0xffffffff",
+      "object_candidate": "0xac220000",
+      "offset": 32,
+      "resolved": true,
+      "target": "0xa4222936"
+    },
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020001",
+      "offset": 60,
+      "resolved": false,
+      "target": "0x34020001"
+    }
+  ],
+  "module": "STAGE0D",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_007/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE0D__801f2748/overlay__STAGE0D__801f2748.o",
+  "relocation_count": 3,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 28,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801d2936",
+      "section": ".rel.text",
+      "symbol": "DAT_801d2936",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 32,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801d2936",
+      "section": ".rel.text",
+      "symbol": "DAT_801d2936",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 64,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801f2d9c",
+      "section": ".rel.text",
+      "symbol": "FUN_801f2d9c",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 3,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "bec4dbf325d732ef17089c3e15b0ae52a50339cd7774f84f6279cc51f34398b8",
+  "unresolved_relocation_count": 0
+}

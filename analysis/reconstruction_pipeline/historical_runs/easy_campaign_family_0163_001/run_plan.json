@@ -1,0 +1,31 @@
+{
+  "functions": 2,
+  "profiles": [
+    {
+      "build_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0163_001/build/gcc-2.95.2-psx-o2-g0",
+      "profile_id": "gcc-2.95.2-psx-o2-g0",
+      "status": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0163_001/profiles/gcc-2.95.2-psx-o2-g0/historical_status.csv"
+    },
+    {
+      "build_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0163_001/build/gcc-2.8.1-psx-o2-g0",
+      "profile_id": "gcc-2.8.1-psx-o2-g0",
+      "status": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0163_001/profiles/gcc-2.8.1-psx-o2-g0/historical_status.csv"
+    },
+    {
+      "build_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0163_001/build/gcc-2.8.0-psx-o2-g0",
+      "profile_id": "gcc-2.8.0-psx-o2-g0",
+      "status": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0163_001/profiles/gcc-2.8.0-psx-o2-g0/historical_status.csv"
+    },
+    {
+      "build_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0163_001/build/gcc-2.7.2-psx-o2-g0",
+      "profile_id": "gcc-2.7.2-psx-o2-g0",
+      "status": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0163_001/profiles/gcc-2.7.2-psx-o2-g0/historical_status.csv"
+    }
+  ],
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_family_0163_001.csv",
+  "resolve_symbols": true,
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0163_001",
+  "reuse": true,
+  "source_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/reconstruction/manual_candidates",
+  "workers": 2
+}

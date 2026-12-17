@@ -1,0 +1,10 @@
+{
+  "address": "0x8012a5b4",
+  "instruction_count": 0,
+  "module": "MAIN",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_004/build/gcc-2.95.2-psx-o2-g0/main__MAIN__8012a5b4/main__MAIN__8012a5b4.o",
+  "reason": "[Errno 2] No such file or directory: '/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_004/build/gcc-2.95.2-psx-o2-g0/main__MAIN__8012a5b4/main__MAIN__8012a5b4.o'",
+  "relocation_count": 0,
+  "status": "blocked",
+  "unresolved_relocation_count": 0
+}

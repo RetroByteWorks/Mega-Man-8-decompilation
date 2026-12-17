@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE0D:801f7dbc,STAGE0D,0x801f7dbc,overlay,reconstruction/manual_candidates/easy_campaign_single_801f7dbc_001/overlay__STAGE0D__801f7dbc.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction,top EASY queue movement candidate; confirmed resident helper 80104c34 and direct field offsets,pending,pending,pending

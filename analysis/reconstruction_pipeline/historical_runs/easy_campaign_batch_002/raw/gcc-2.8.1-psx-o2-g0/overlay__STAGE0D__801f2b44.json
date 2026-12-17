@@ -1,0 +1,75 @@
+{
+  "address": "0x801f2b44",
+  "candidate_sha256": "2169f8a8e4ff76aa4436db669116a2fab5146597782c60e4f142554deb941209",
+  "instruction_count": 16,
+  "mismatch_count": 3,
+  "mismatches": [
+    {
+      "candidate": "0x0800000c",
+      "mask": "0x03ffffff",
+      "object_candidate": "0x0800000c",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x0807cadd"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bd0018",
+      "offset": 60,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE0D",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_002/build/gcc-2.8.1-psx-o2-g0/overlay__STAGE0D__801f2b44/overlay__STAGE0D__801f2b44.o",
+  "relocation_count": 3,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 24,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801f2b84",
+      "section": ".rel.text",
+      "symbol": "FUN_801f2b84",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 32,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 40,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801f2cf8",
+      "section": ".rel.text",
+      "symbol": "FUN_801f2cf8",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 2,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "51d6ff2be96bbdf0500f365d906667818f2baa44fcbcba02ca9ee5fde5306dcf",
+  "unresolved_relocation_count": 0
+}

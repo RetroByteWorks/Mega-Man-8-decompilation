@@ -27,15 +27,15 @@
       "passed": true
     },
     {
-      "detail": "4 profiles ran; 30-function compile gate not passed",
+      "detail": "4 profiles ran; 30-function compile gate passed",
       "name": "historical_matrix30",
-      "passed": false
+      "passed": true
     }
   ],
-  "decision": "PASS: modern campaign authorized; historical verification remains pending",
+  "decision": "PASS: modern campaign and historical verification gates passed",
   "historical_matrix": {
-    "exit": 2,
-    "output": "{\n  \"status\": \"sandbox-runtime-blocked\",\n  \"report\": \"analysis/reconstruction_pipeline/historical_runtime.json\",\n  \"preserved_artifacts\": 17\n}\nhistorical matrix not run: all affected status/build outputs were preserved"
+    "exit": 0,
+    "output": "=== gcc-2.95.2-psx-o2-g0 ===\n{\n  \"statuses\": {\n    \"matching\": 5,\n    \"nonmatching\": 25\n  },\n  \"output\": \"analysis/reconstruction_pipeline/historical_2952_matrix30_status.csv\",\n  \"metrics\": \"analysis/reconstruction_pipeline/historical_2952_matrix30_metrics.json\"\n}\n=== gcc-2.8.1-psx-o2-g0 ===\n{\n  \"statuses\": {\n    \"matching\": 5,\n    \"nonmatching\": 25\n  },\n  \"output\": \"analysis/reconstruction_pipeline/historical_281_matrix30_status.csv\",\n  \"metrics\": \"analysis/reconstruction_pipeline/historical_281_matrix30_metrics.json\"\n}\n=== gcc-2.8.0-psx-o2-g0 ===\n{\n  \"statuses\": {\n    \"matching\": 5,\n    \"nonmatching\": 25\n  },\n  \"output\": \"analysis/reconstruction_pipeline/historical_280_matrix30_status.csv\",\n  \"metrics\": \"analysis/reconstruction_pipeline/historical_280_matrix30_metrics.json\"\n}\n=== gcc-2.7.2-psx-o2-g0 ===\n{\n  \"statuses\": {\n    \"matching\": 5,\n    \"nonmatching\": 25\n  },\n  \"output\": \"analysis/reconstruction_pipeline/historical_272_matrix30_status.csv\",\n  \"metrics\": \"analysis/reconstruction_pipeline/historical_272_matrix30_metrics.json\"\n}\nwrote 22 compiler matrix summaries"
   },
   "historical_runtime": {
     "host": {
@@ -43,9 +43,9 @@
       "python": "3.12.3",
       "release": "6.18.58.1-microsoft-standard-WSL2",
       "seccomp": {
-        "NoNewPrivs": "1",
+        "NoNewPrivs": "0",
         "Seccomp": "2",
-        "Seccomp_filters": "2"
+        "Seccomp_filters": "1"
       },
       "system": "Linux"
     },
@@ -138,55 +138,43 @@
     ],
     "probes": [
       {
-        "compat_syscall": 384,
-        "compiler": "./.toolchain/compilers/gcc-2.95.2-psx/gcc",
+        "compiler": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/.toolchain/compilers/gcc-2.95.2-psx/gcc",
         "profile_id": "gcc-2.95.2-psx-o2-g0",
-        "reason": "historical 32-bit compiler was rejected by the host seccomp policy on compat syscall 384",
-        "returncode": -31,
-        "signal": "SIGSYS",
-        "status": "sandbox-runtime-blocked",
+        "returncode": 0,
+        "status": "runnable",
         "stderr_first_line": "",
-        "stdout_first_line": ""
+        "stdout_first_line": "2.95.2"
       },
       {
-        "compat_syscall": 384,
-        "compiler": "./.toolchain/compilers/gcc-2.8.1-psx/gcc",
+        "compiler": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/.toolchain/compilers/gcc-2.8.1-psx/gcc",
         "profile_id": "gcc-2.8.1-psx-o2-g0",
-        "reason": "historical 32-bit compiler was rejected by the host seccomp policy on compat syscall 384",
-        "returncode": -31,
-        "signal": "SIGSYS",
-        "status": "sandbox-runtime-blocked",
+        "returncode": 0,
+        "status": "runnable",
         "stderr_first_line": "",
-        "stdout_first_line": ""
+        "stdout_first_line": "2.8.1"
       },
       {
-        "compat_syscall": 384,
-        "compiler": "./.toolchain/compilers/gcc-2.8.0-psx/gcc",
+        "compiler": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/.toolchain/compilers/gcc-2.8.0-psx/gcc",
         "profile_id": "gcc-2.8.0-psx-o2-g0",
-        "reason": "historical 32-bit compiler was rejected by the host seccomp policy on compat syscall 384",
-        "returncode": -31,
-        "signal": "SIGSYS",
-        "status": "sandbox-runtime-blocked",
+        "returncode": 0,
+        "status": "runnable",
         "stderr_first_line": "",
-        "stdout_first_line": ""
+        "stdout_first_line": "2.8.0"
       },
       {
-        "compat_syscall": 384,
-        "compiler": "./.toolchain/compilers/gcc-2.7.2-psx/gcc",
+        "compiler": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/.toolchain/compilers/gcc-2.7.2-psx/gcc",
         "profile_id": "gcc-2.7.2-psx-o2-g0",
-        "reason": "historical 32-bit compiler was rejected by the host seccomp policy on compat syscall 384",
-        "returncode": -31,
-        "signal": "SIGSYS",
-        "status": "sandbox-runtime-blocked",
+        "returncode": 0,
+        "status": "runnable",
         "stderr_first_line": "",
-        "stdout_first_line": ""
+        "stdout_first_line": "2.7.2"
       }
     ],
     "schema": 1,
-    "status": "sandbox-runtime-blocked",
+    "status": "ready",
     "tool": "run_historical_matrix"
   },
-  "historical_verification_authorized": false,
+  "historical_verification_authorized": true,
   "ledger": {
     "exit": 0,
     "output": "initialized 10 function ledger rows under analysis/reconstruction_pipeline/ledger"
@@ -197,7 +185,7 @@
   },
   "matrix_report": {
     "exit": 0,
-    "output": "wrote 14 compiler matrix summaries"
+    "output": "wrote 22 compiler matrix summaries"
   },
   "mismatch_correction": {
     "exit": 0,

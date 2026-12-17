@@ -1,0 +1,67 @@
+{
+  "dispatch_pattern": "Replace typed Ghidra function-pointer indexing with direct PTR_FUN/PTR_LAB table indexing.",
+  "families": {
+    "signed-halfword-global": [
+      "overlay:STAGE03:801e7ae4"
+    ],
+    "table-index-scale": [
+      "overlay:DEMO:801d8fd8",
+      "overlay:STAGE00:801d86d8",
+      "overlay:STAGE00:801dae9c",
+      "overlay:STAGE00:801df09c",
+      "overlay:STAGE01:801d963c",
+      "overlay:STAGE01:801deb30",
+      "overlay:STAGE01:801df2f0",
+      "overlay:STAGE01:801df59c",
+      "overlay:STAGE01:801df764",
+      "overlay:STAGE01:801dff30",
+      "overlay:STAGE01:801e025c",
+      "overlay:STAGE01:801e07d4",
+      "overlay:STAGE01:801e3a70",
+      "overlay:STAGE02:801dd2e0",
+      "overlay:STAGE02:801e01f4",
+      "overlay:STAGE02:801e3394",
+      "overlay:STAGE03:801d8bac",
+      "overlay:STAGE03:801e3ee8",
+      "overlay:STAGE03:801e5698",
+      "overlay:STAGE03:801e58a4",
+      "overlay:STAGE04:801d9fdc",
+      "overlay:STAGE04:801db000",
+      "overlay:STAGE04:801db460",
+      "overlay:STAGE04:801deb8c",
+      "overlay:STAGE05:801e5c88",
+      "overlay:STAGE06:801da774",
+      "overlay:STAGE06:801e1150",
+      "overlay:STAGE06:801e3790",
+      "overlay:STAGE07:801ddcfc",
+      "overlay:STAGE08:801dff74",
+      "overlay:STAGE09:801d9684",
+      "overlay:STAGE09:801db2b0",
+      "overlay:STAGE0A:801d8b78",
+      "overlay:STAGE0A:801dfc70",
+      "overlay:STAGE0A:801e0b9c",
+      "overlay:STAGE0A:801e15b8",
+      "overlay:STAGE0B:801e5128",
+      "overlay:STAGE0B:801e5334",
+      "overlay:STAGE0C:801d8cac",
+      "overlay:STAGE0D:801d8c70",
+      "overlay:STAGE0D:801df628",
+      "overlay:STAGE0D:801e96a8",
+      "overlay:STAGE0D:801eeb94",
+      "overlay:STAGE0D:801f3cb4",
+      "overlay:STAGE0D:801f4370",
+      "overlay:STAGE0D:801f4844"
+    ],
+    "unsigned-byte-wrap-constant": [
+      "overlay:STAGE00:801da65c",
+      "overlay:STAGE00:801da9b0"
+    ],
+    "unsigned-constant-ori": [
+      "overlay:STAGE03:801db864",
+      "overlay:STAGE06:801e130c",
+      "overlay:STAGE06:801e4354"
+    ]
+  },
+  "independent_verification_required": true,
+  "residual_patterns_are_hypotheses": true
+}

@@ -1,0 +1,23 @@
+{
+  "audit_csv": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_009/independent_sha_boundary_audit.csv",
+  "canonical_matching_objects": 0,
+  "compiled_objects_audited": 80,
+  "duplicate_object_references": 0,
+  "expected_compiled_objects": 80,
+  "identity_boundary_failures": 61,
+  "independent_raw_exact_functions": 0,
+  "independent_raw_exact_objects": 0,
+  "missing_queue_keys": [],
+  "profile_reports": 4,
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_batch_009.csv",
+  "queue_functions": 20,
+  "raw_policy": "strict external target bytes; exact raw words only after explicit supported MIPS relocation resolution (R_MIPS_26/HI16/LO16); unresolved relocations never count",
+  "raw_status_reported_counts": {
+    "nonmatching": 80
+  },
+  "relocation_failures": 64,
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_009",
+  "schema": 1,
+  "sha256_failures": 0,
+  "unresolved_relocations": 64
+}

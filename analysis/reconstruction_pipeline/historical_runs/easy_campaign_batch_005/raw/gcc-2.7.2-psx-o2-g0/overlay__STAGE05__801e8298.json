@@ -1,0 +1,161 @@
+{
+  "address": "0x801e8298",
+  "candidate_sha256": "088424cf014014c55fdcc6a4b0329c3dae11f42892c3e985200a86bb30735144",
+  "instruction_count": 19,
+  "mismatch_count": 18,
+  "mismatches": [
+    {
+      "candidate": "0x10a0000f",
+      "mask": "0xffffffff",
+      "object_candidate": "0x10a0000f",
+      "offset": 0,
+      "resolved": false,
+      "target": "0x00803021"
+    },
+    {
+      "candidate": "0x00003021",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00003021",
+      "offset": 4,
+      "resolved": false,
+      "target": "0x10a0000f"
+    },
+    {
+      "candidate": "0x90a20000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x90a20000",
+      "offset": 8,
+      "resolved": false,
+      "target": "0x00001021"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x90a30000"
+    },
+    {
+      "candidate": "0x1040000b",
+      "mask": "0xffffffff",
+      "object_candidate": "0x1040000b",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x1060000b"
+    },
+    {
+      "candidate": "0x90830039",
+      "mask": "0xffffffff",
+      "object_candidate": "0x90830039",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x90a20027",
+      "mask": "0xffffffff",
+      "object_candidate": "0x90a20027",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x90c40039"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x90a30027"
+    },
+    {
+      "candidate": "0x14620006",
+      "mask": "0xffffffff",
+      "object_candidate": "0x14620006",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x14830006"
+    },
+    {
+      "candidate": "0x9082003a",
+      "mask": "0xffffffff",
+      "object_candidate": "0x9082003a",
+      "offset": 44,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x90a30007",
+      "mask": "0xffffffff",
+      "object_candidate": "0x90a30007",
+      "offset": 48,
+      "resolved": false,
+      "target": "0x90c2003a"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x90a30007"
+    },
+    {
+      "candidate": "0x00431026",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00431026",
+      "offset": 56,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x2c460001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x2c460001",
+      "offset": 60,
+      "resolved": false,
+      "target": "0x00431026"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 64,
+      "resolved": false,
+      "target": "0x2c420001"
+    },
+    {
+      "candidate": "0x00c01021",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00c01021",
+      "offset": 68,
+      "resolved": false,
+      "target": "0x03e00008"
+    }
+  ],
+  "module": "STAGE05",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_005/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE05__801e8298/overlay__STAGE05__801e8298.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "edeeb1028671d815a94f791aa85d1b9b1a4666cd68476801c45337f6edf733cd",
+  "unresolved_relocation_count": 0
+}

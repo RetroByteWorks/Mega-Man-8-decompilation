@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE04:801db2c8,STAGE04,0x801db2c8,overlay,reconstruction/manual_candidates/easy_campaign_single_801db2c8_001_correction_001/overlay__STAGE04__801db2c8.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction correction,typed pointer-return allocator and helper signatures target a0 result usage,pending,pending,pending

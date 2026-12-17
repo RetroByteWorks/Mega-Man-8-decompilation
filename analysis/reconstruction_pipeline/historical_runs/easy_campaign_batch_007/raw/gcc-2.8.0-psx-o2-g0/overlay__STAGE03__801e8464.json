@@ -1,0 +1,10 @@
+{
+  "address": "0x801e8464",
+  "instruction_count": 0,
+  "module": "STAGE03",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_007/build/gcc-2.8.0-psx-o2-g0/overlay__STAGE03__801e8464/overlay__STAGE03__801e8464.o",
+  "reason": "[Errno 2] No such file or directory: '/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_007/build/gcc-2.8.0-psx-o2-g0/overlay__STAGE03__801e8464/overlay__STAGE03__801e8464.o'",
+  "relocation_count": 0,
+  "status": "blocked",
+  "unresolved_relocation_count": 0
+}

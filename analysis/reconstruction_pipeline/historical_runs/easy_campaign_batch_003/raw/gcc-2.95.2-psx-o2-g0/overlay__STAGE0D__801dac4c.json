@@ -1,0 +1,81 @@
+{
+  "address": "0x801dac4c",
+  "candidate_sha256": "8c79a76558ca5b9f4eed997b9918d53fdd2462d1fe1ef8daaa77ba0949225270",
+  "instruction_count": 17,
+  "mismatch_count": 8,
+  "mismatches": [
+    {
+      "candidate": "0x10a00009",
+      "mask": "0xffffffff",
+      "object_candidate": "0x10a00009",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x10a0000a"
+    },
+    {
+      "candidate": "0x10a20005",
+      "mask": "0xffffffff",
+      "object_candidate": "0x10a20005",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x10a20006"
+    },
+    {
+      "candidate": "0x00a01021",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00a01021",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x244200ff",
+      "mask": "0xffffffff",
+      "object_candidate": "0x244200ff",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x90620051"
+    },
+    {
+      "candidate": "0xa0820002",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa0820002",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x244200ff"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 56,
+      "resolved": false,
+      "target": "0xa0820002"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 60,
+      "resolved": false,
+      "target": "0x03e00008"
+    },
+    {
+      "candidate": "0x8000003c",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8000003c",
+      "offset": 64,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE0D",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_003/build/gcc-2.95.2-psx-o2-g0/overlay__STAGE0D__801dac4c/overlay__STAGE0D__801dac4c.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "2875052e770f33c09bbda11b6be28f9b8dacd34c3751465e0a78022c35afb45b",
+  "unresolved_relocation_count": 0
+}

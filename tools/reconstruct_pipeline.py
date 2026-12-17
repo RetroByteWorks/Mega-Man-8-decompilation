@@ -19,6 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -127,6 +128,11 @@ def compile_fingerprint(
         fingerprint["assembler"] = executable_fingerprint(str(profile.get("assembler_path", "mipsel-linux-gnu-as")))
         fingerprint["assembler_flags"] = [str(flag) for flag in profile.get("assembler_flags", ["-mips1", "-G0"])]
         fingerprint["aspsx_version"] = str(profile.get("aspsx_version", "2.86"))
+        if profile_id != "modern-gcc-12.4.0":
+            fingerprint["historical_input_staging"] = {
+                "schema": 2,
+                "root": str(historical_stage_root()),
+            }
     return fingerprint
 
 
@@ -251,9 +257,25 @@ def run(command: list[str], log_path: Path, env: dict[str, str] | None = None) -
     return result.returncode, result.stdout
 
 
+def historical_stage_root() -> Path:
+    configured_root = os.environ.get("MM8_HISTORICAL_STAGE_ROOT", "")
+    if configured_root:
+        stage_root = Path(configured_root).expanduser()
+        if not stage_root.is_absolute():
+            stage_root = ROOT / stage_root
+    else:
+        # Old cc1/cpp binaries cannot stat source files through the /mnt/c 9P
+        # mount. Keep input-only staging in the real WSL temporary filesystem.
+        stage_root = Path(tempfile.gettempdir()) / "mm8-historical-stage"
+    stage_root = stage_root.resolve()
+    if any(part in {"<", ">"} for part in stage_root.parts):
+        raise ValueError(f"historical staging root contains placeholder path syntax: {stage_root}")
+    return stage_root
+
+
 def stage_historical_source(source: Path, key: str, profile_id: str) -> Path:
     """Stage a source and its quoted local includes outside the WSL 9P mount."""
-    staged_root = Path("<temporary-input-dir>") / profile_id / key
+    staged_root = historical_stage_root() / profile_id / key
     staged_root.mkdir(parents=True, exist_ok=True)
     staged_source = staged_root / f"{key}.c"
     pending = [(source, staged_source)]

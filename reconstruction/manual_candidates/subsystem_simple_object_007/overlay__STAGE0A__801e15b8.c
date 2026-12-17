@@ -1,0 +1,24 @@
+/* Assembly-guided manual reconstruction; subsystem-simple-object-007.
+ * Identity: overlay:STAGE0A:0x801e15b8.
+ * Evidence: object_management; resident target 80105864 FUN_80105864.
+ * The target assembly and structure offsets were independently reviewed. */
+#include "mm8_simple_object_007_types.h"
+
+extern int FUN_80105864();
+extern int FUN_801e1818();
+
+void FUN_801e15b8(int param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = FUN_801e1818();
+  if (iVar1 == 0) {
+    FUN_80105864(param_1);
+  }
+  else {
+    (*(code *)(&PTR_LAB_801e21b8)[*(byte *)(param_1 + 1)])(param_1);
+  }
+  return;
+}
+

@@ -1,0 +1,91 @@
+{
+  "address": "0x801d92a8",
+  "candidate_sha256": "c8d2eff4646b6fdc26d19b31c664b76c8c8cb51ba301378e52a5710e2f6b18df",
+  "instruction_count": 13,
+  "mismatch_count": 5,
+  "mismatches": [
+    {
+      "candidate": "0x24060009",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24060009",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x34060009"
+    },
+    {
+      "candidate": "0x24060008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24060008",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x34060008"
+    },
+    {
+      "candidate": "0x0c000000",
+      "mask": "0x03ffffff",
+      "object_candidate": "0x0c000000",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x0c041237"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bd0018",
+      "offset": 48,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "DEMO",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_pilot_001/build/gcc-2.8.1-psx-o2-g0/overlay__DEMO__801d92a8/overlay__DEMO__801d92a8.o",
+  "relocation_count": 3,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 4,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x8015b064",
+      "section": ".rel.text",
+      "symbol": "DAT_8015b064",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 8,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x8015b064",
+      "section": ".rel.text",
+      "symbol": "DAT_8015b064",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 28,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "func_0x801048dc",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 2,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "96fef52b60e6d355cf705ec746fbe3f7b7c9d73f092286c605f07ba0e76c5c3f",
+  "unresolved_relocation_count": 1
+}

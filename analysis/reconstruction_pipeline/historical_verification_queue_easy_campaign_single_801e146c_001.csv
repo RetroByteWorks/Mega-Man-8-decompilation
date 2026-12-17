@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE06:801e146c,STAGE06,0x801e146c,overlay,reconstruction/manual_candidates/easy_campaign_single_801e146c_001/overlay__STAGE06__801e146c.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction,allocator sibling; verified FUN_80105770 anchor and direct record/object offsets,pending,pending,pending

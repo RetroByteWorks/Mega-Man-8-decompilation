@@ -1,0 +1,193 @@
+{
+  "address": "0x801e81a0",
+  "candidate_sha256": "936c835ca798e0e7ad121759d095064d18fc86cc716789e344bb6cea42f28f2c",
+  "instruction_count": 24,
+  "mismatch_count": 22,
+  "mismatches": [
+    {
+      "candidate": "0x00802821",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00802821",
+      "offset": 0,
+      "resolved": false,
+      "target": "0x90820007"
+    },
+    {
+      "candidate": "0x90a20007",
+      "mask": "0xffffffff",
+      "object_candidate": "0x90a20007",
+      "offset": 4,
+      "resolved": false,
+      "target": "0x34030005"
+    },
+    {
+      "candidate": "0x8ca30014",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8ca30014",
+      "offset": 8,
+      "resolved": false,
+      "target": "0x3046000f"
+    },
+    {
+      "candidate": "0x3046000f",
+      "mask": "0xffffffff",
+      "object_candidate": "0x3046000f",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x8c820014"
+    },
+    {
+      "candidate": "0x24020005",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020005",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x8c850018"
+    },
+    {
+      "candidate": "0x90670000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x90670000",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x90470000"
+    },
+    {
+      "candidate": "0x10c20010",
+      "mask": "0xffffffff",
+      "object_candidate": "0x10c20010",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x10c3000f"
+    },
+    {
+      "candidate": "0x8ca40018",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8ca40018",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x94a2000e"
+    },
+    {
+      "candidate": "0x94a3001c",
+      "mask": "0xffffffff",
+      "object_candidate": "0x94a3001c",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x9483001c"
+    },
+    {
+      "candidate": "0x9482000e",
+      "mask": "0xffffffff",
+      "object_candidate": "0x9482000e",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 44,
+      "resolved": false,
+      "target": "0x00431021"
+    },
+    {
+      "candidate": "0x00431021",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00431021",
+      "offset": 48,
+      "resolved": false,
+      "target": "0xa482000e"
+    },
+    {
+      "candidate": "0xa4a2000e",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa4a2000e",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x94a20012"
+    },
+    {
+      "candidate": "0x94830012",
+      "mask": "0xffffffff",
+      "object_candidate": "0x94830012",
+      "offset": 56,
+      "resolved": false,
+      "target": "0x94830020"
+    },
+    {
+      "candidate": "0x94a20020",
+      "mask": "0xffffffff",
+      "object_candidate": "0x94a20020",
+      "offset": 60,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 64,
+      "resolved": false,
+      "target": "0x00431021"
+    },
+    {
+      "candidate": "0x00621821",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00621821",
+      "offset": 68,
+      "resolved": false,
+      "target": "0xa4820012"
+    },
+    {
+      "candidate": "0x14400003",
+      "mask": "0xffffffff",
+      "object_candidate": "0x14400003",
+      "offset": 76,
+      "resolved": false,
+      "target": "0x14400002"
+    },
+    {
+      "candidate": "0xa4a30012",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa4a30012",
+      "offset": 80,
+      "resolved": false,
+      "target": "0x30e200c0"
+    },
+    {
+      "candidate": "0x30e200c0",
+      "mask": "0xffffffff",
+      "object_candidate": "0x30e200c0",
+      "offset": 84,
+      "resolved": false,
+      "target": "0xa0820025"
+    },
+    {
+      "candidate": "0xa0a20025",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa0a20025",
+      "offset": 88,
+      "resolved": false,
+      "target": "0x03e00008"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 92,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE05",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_009/build/gcc-2.95.2-psx-o2-g0/overlay__STAGE05__801e81a0/overlay__STAGE05__801e81a0.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "4915c2970acb56dc8766646046f49d46935ee0d8a459245ac52f977a40e4193b",
+  "unresolved_relocation_count": 0
+}

@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE02:801ddbec,STAGE02,0x801ddbec,overlay,reconstruction/manual_candidates/easy_campaign_single_801ddbec_001/overlay__STAGE02__801ddbec.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction,priority EASY; 25 instructions; fixed initializer and direct masked dispatch,pending,pending,pending

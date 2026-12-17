@@ -1,0 +1,16 @@
+{
+  "compile_reused": 0,
+  "compile_work_seconds": 0.306323,
+  "elapsed_seconds": 0.768635,
+  "functions": 4,
+  "functions_per_second": 5.204033,
+  "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_calibration_002.csv",
+  "object_work_seconds": 0.157242,
+  "profile_id": "gcc-2.8.1-psx-o2-g0",
+  "resolve_symbols": true,
+  "reuse_enabled": true,
+  "status": {
+    "nonmatching": 4
+  },
+  "workers": 4
+}

@@ -1,0 +1,20 @@
+/* Assembly-guided manual reconstruction; EASY campaign batch 002.
+ * Identity: overlay:STAGE0D:801f2150.
+ * Dynamic queue rank: 4; target instructions: 24.
+ * Readable C normalized from target-guided source evidence; strict raw verification required. */
+#include "mm8_easy_campaign_batch_010_types.h"
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_801f2150(int param_1)
+
+{
+  func_0x80104ccc();
+  func_0x801049c0(param_1);
+  if ((int)*(short *)(param_1 + 0x12) < DAT_801d292a + 0x40) {
+    *(short *)(param_1 + 0x12) = DAT_801d292a + 0x40;
+    *(u8 *)(param_1 + 0x5f) = 0;
+    *(u8 *)(param_1 + 3) = 2;
+  }
+  return;
+}

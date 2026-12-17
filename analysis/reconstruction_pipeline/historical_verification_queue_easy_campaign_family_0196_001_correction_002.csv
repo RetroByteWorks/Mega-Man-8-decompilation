@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE02:801e2bf0,STAGE02,0x801e2bf0,overlay,reconstruction/manual_candidates/easy_campaign_family_0196_001_correction_002/overlay__STAGE02__801e2bf0.c,assembly-guided-manual-c,F0196,Assembly-guided unsigned-flag correction; single-member pilot after early-return frame correction,one modified F0196 member; target lbu/andi branch and 24-byte frame,pending,pending,pending

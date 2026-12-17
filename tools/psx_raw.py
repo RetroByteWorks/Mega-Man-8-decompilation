@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import struct
 from pathlib import Path
@@ -39,11 +40,28 @@ def number(value: object) -> int:
     return int(str(value), 0)
 
 
+def resolve_manifest_path(value: object, manifest_path: str | None = None) -> Path:
+    """Resolve an external input path without depending on the install root.
+
+    Local manifests may use ``$MM8_GAME_ROOT`` (or another environment
+    variable) for read-only game inputs. Relative paths are resolved beside
+    the manifest, while repository/tool paths continue to be handled by the
+    caller.
+    """
+    expanded = Path(os.path.expandvars(str(value))).expanduser()
+    candidate = expanded
+    if candidate.is_absolute():
+        return candidate
+    base = Path(manifest_path).resolve().parent if manifest_path else Path.cwd()
+    return (base / candidate).resolve()
+
+
 def read_manifest(path: Path) -> dict[str, object]:
     data = json.loads(path.read_text(encoding="utf-8"))
     modules = data.get("modules", [])
     if not isinstance(modules, list):
         raise ValueError("manifest modules must be a list")
+    data["_manifest_path"] = str(path.resolve())
     return data
 
 
@@ -60,7 +78,7 @@ def target_bytes(manifest: dict[str, object], module: str, address: int, size: i
     row = module_map(manifest).get(module.upper())
     if row is None:
         raise ValueError(f"module not in raw manifest: {module}")
-    path = Path(str(row["path"])).expanduser()
+    path = resolve_manifest_path(row["path"], str(manifest.get("_manifest_path", "")))
     if not path.is_file():
         raise FileNotFoundError(path)
     base = number(row.get("virtual_base", 0))
@@ -286,7 +304,7 @@ def main() -> int:
     if args.command == "extract":
         report = {"tool": "psx_raw", "schema": 1, "input_policy": "read-only external input; metadata only", "modules": []}
         for row in manifest.get("modules", []):
-            path = Path(str(row["path"])).expanduser()
+            path = resolve_manifest_path(row["path"], str(manifest.get("_manifest_path", "")))
             report["modules"].append({"module": row["module"], "path": str(path), "exists": path.is_file(), "size_bytes": path.stat().st_size if path.is_file() else None, "sha256": sha256_bytes(path.read_bytes()) if path.is_file() else None})
     else:
         if not args.module or args.address is None or not args.instructions or not args.object:

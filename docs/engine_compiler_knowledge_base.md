@@ -863,3 +863,26 @@ callback-table declarations, and minimal relocation dependencies. The modern
 report is under `analysis/reconstruction_pipeline/subsystem_simple_object_005/`
 and all 100 compile as readable C while remaining pending historical
 verification.
+
+## Verified dispatch-table source pattern from iterative pilots
+
+Independent historical audits of iterative pilots 001 through 003 verified 52
+additional direct-table-indexing functions under GCC 2.7.2. The reusable C
+correction is to replace the Ghidra-shaped expression
+`(*(code *)(&PTR_FUN_...)[index])()` (and the equivalent `PTR_LAB_` form) with
+`PTR_FUN_...[index]()`. When the call has arguments, only the callee prefix is
+changed and the argument list remains intact. This avoids pointer-sized index
+scaling and emits the target four-byte table index calculation.
+
+The correction is reusable only after module/address identity, byte selector,
+callback-table symbol, ELF boundary, and relocation evidence are independently
+established. The 16 promoted functions all have independent SHA-256 equality,
+exact ELF `FUNC` boundaries, and fully resolved relocations. The source-level
+pattern and its evidence are maintained in
+`analysis/reconstruction_pipeline/reusable_correction_patterns.md`.
+
+Pilot 003 additionally verified two narrow source patterns. Explicit unsigned
+byte-wrap arithmetic (`+0xf8u`) reproduced the target form where `-8` did not,
+and a known signed halfword global declaration (`short`) reproduced `lh` where
+`u32` produced `lw`. The unsigned-small-constant `ori` hypothesis remained
+nonmatching in all three residual tests and is not reusable.

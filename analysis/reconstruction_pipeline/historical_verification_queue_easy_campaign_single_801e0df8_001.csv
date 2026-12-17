@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE04:801e0df8,STAGE04,0x801e0df8,overlay,reconstruction/manual_candidates/easy_campaign_single_801e0df8_001/overlay__STAGE04__801e0df8.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction,priority EASY rank 1; high-confidence object allocator with verified helper and stable record offsets,pending,pending,pending

@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE06:801e38c0,STAGE06,0x801e38c0,overlay,reconstruction/manual_candidates/easy_campaign_single_801e38c0_001/overlay__STAGE06__801e38c0.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction,top EASY queue rank 1; direct helper call, global halfword comparison, and object field updates,pending,pending,pending

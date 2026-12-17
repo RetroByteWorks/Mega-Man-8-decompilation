@@ -1,0 +1,34 @@
+{
+  "candidate_source_changes": false,
+  "classification": "systemic-input-staging-failure",
+  "path_audit": {
+    "compiler_profile_config": "config/compiler_profiles.json",
+    "compiler_paths": "all four historical compiler_path values are project-relative and resolve under the relocated project",
+    "maspsx_path": ".toolchain/src/maspsx resolves under the relocated project",
+    "assembler_path": "mipsel-linux-gnu-as resolves to /usr/bin/mipsel-linux-gnu-as in the current WSL environment",
+    "active_manifests": "queue and subsystem manifests use repository-relative source paths; no old Desktop root was found",
+    "old_desktop_root_in_active_config_or_tools": false
+  },
+  "compiler_runtime": "all four current historical compiler paths returned version 0 in the preserved historical_runtime.json",
+  "historical_rows": 400,
+  "matching_status": "not-run",
+  "object_attempts": 0,
+  "observed_failure": "cpp: <temporary-input-dir>/...: Value too large for defined data type",
+  "post_repair_local_smoke": {
+    "failure_class": "SIGSYS during actual compiler invocation",
+    "report": "historical_toolchain_preflight_local.json",
+    "returncode": -31,
+    "status": "sandbox-runtime-blocked"
+  },
+  "preserved_evidence": [
+    "historical_runs/subsystem_simple_object_006/profiles",
+    "historical_runs/subsystem_simple_object_006/historical_runtime.json",
+    "historical_runs/subsystem_simple_object_006/historical_compatibility.json",
+    "reconstruction/manual_candidates/subsystem_simple_object_006"
+  ],
+  "profiles": 4,
+  "queue": "analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_006.csv",
+  "repair": "stage_historical_source now uses MM8_HISTORICAL_STAGE_ROOT or /tmp/mm8-historical-stage and the queue runner performs a profile-wide smoke preflight before processing",
+  "root_cause": "tools/reconstruct_pipeline.py constructed the literal Path('<temporary-input-dir>') instead of a real WSL temporary directory",
+  "schema": 1
+}

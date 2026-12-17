@@ -1,0 +1,70 @@
+{
+  "address": "0x801d9704",
+  "candidate_sha256": "a315e58757b1f69c24c0a6324c8127777607e0be4b636cccc08b511c924a2429",
+  "instruction_count": 24,
+  "mismatch_count": 1,
+  "mismatches": [
+    {
+      "candidate": "0x24050001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24050001",
+      "offset": 72,
+      "resolved": false,
+      "target": "0x34050001"
+    }
+  ],
+  "module": "STAGE0A",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_010/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE0A__801d9704/overlay__STAGE0A__801d9704.o",
+  "relocation_count": 4,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 28,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801e1c58",
+      "section": ".rel.text",
+      "symbol": "PTR_FUN_801e1c58",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 36,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801e1c58",
+      "section": ".rel.text",
+      "symbol": "PTR_FUN_801e1c58",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 56,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801da834",
+      "section": ".rel.text",
+      "symbol": "FUN_801da834",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 68,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801da8d0",
+      "section": ".rel.text",
+      "symbol": "FUN_801da8d0",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 4,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "a27f81cfb47d7393c8574101ccca85f340aa6a0a5ea59f10101d80e114650d97",
+  "unresolved_relocation_count": 0
+}

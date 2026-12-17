@@ -1,6 +1,6 @@
 # Reconstruction project state
 
-Date: 2026-12-15
+Date: 2026-12-16
 
 Bulk candidate generation is suspended. Active development uses hand-authored
 assembly-guided C under `reconstruction/manual_candidates/` and independent
@@ -615,3 +615,1357 @@ git commit -m "Checkpoint Mega Man 8 matching decompilation research"
 Review the staged names and diff before running the commit command. Add a
 private remote and synchronize the laptop only after that review and explicit
 approval.
+
+## Development checkpoint after subsystem-simple-object-006
+
+The repository remains at
+\`/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation\`; no stale absolute
+project path was used. The consolidated historical ledger now contains
+exactly 253 unique verified \`(module,address)\` identities: the previous 231
+plus 22 independently audited subsystem-simple-object-006 matches. The ledger
+has no duplicate module/address identities. Subsystem-simple-object-006 added
+100 new, previously unattempted high-confidence overlay routines from the
+animation, object-management, and movement families; none overlapped the
+verified ledger or existing candidate source identities.
+
+All 100 sources are readable assembly-guided C translations with a shared
+C89-compatible local type header. The independent modern report compiled
+100/100 sources and 100/100 objects. Strict modern raw comparison reports
+100 nonmatches, 1,234 mismatch words, 209 resolved relocation fields, and
+0 unresolved relocations. No source is promoted or counted as verified.
+The modern run took 10.630529 seconds at 9.406870 functions/second. The
+correction report is
+\`analysis/reconstruction_pipeline/subsystem_simple_object_006_mismatch_corrections.csv\`.
+
+The historical compatibility preflight passed all 100 queued sources. Its
+queue is
+\`analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_006.csv\`;
+the dry-run plan is isolated under
+\`analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_006/\`.
+The exact external WSL command is:
+
+\`\`\`text
+cd . && python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_006.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_006 --workers 4 --reuse --resolve-symbols
+\`\`\`
+
+The completed external queue was independently audited from all 400 objects.
+All 22 promoted rows are exact under module/address identity, ELF `FUNC`
+boundaries, independent target/candidate SHA-256 equality to the reports, and
+fully resolved supported relocations. The other 378 objects remain
+nonmatching; no unresolved relocation was accepted. The audit evidence is in
+\`historical_runs/subsystem_simple_object_006/subsystem_simple_object_006_audit.md\`,
+\`independent_sha_boundary_audit.csv\`, and the adjacent JSON. The global raw
+audit and deduplicated ledger were reconciled afterward, yielding 253 unique
+verified functions.
+
+The 78 unique nonmatching candidates are classified in
+\`historical_runs/subsystem_simple_object_006/classification/\`. The report
+separates register allocation/scheduling, control flow, constant
+materialization/call targets, structure/global layout, source type/ABI
+signals, relocation-resolution limitations, and compiler-profile variation.
+Its labels are evidence triage only; they do not promote a nonmatching
+candidate. The eight-member F0187 threshold family is the high-confidence
+correction, while the five-member F0018 family remains deferred as a strict
+relocation-resolution case.
+
+The first subsystem-simple-object-006 historical attempt produced 400
+source-compile failures (100 candidates across four profiles) and zero object
+attempts. The preserved compiler logs all report
+`cpp: <temporary-input-dir>/...: Value too large for defined data type`. This
+was a runner infrastructure failure, not a C or machine-code mismatch:
+`tools/reconstruct_pipeline.py` passed the literal angle-bracket placeholder
+as the staged input path. The active compiler profile configuration resolves
+from project-relative `.toolchain/` paths under the relocated repository; the
+assembler resolves to the configured `mipsel-linux-gnu-as`, and active queues
+contain no reference to the old Desktop root. The audit is preserved in
+`historical_runs/subsystem_simple_object_006/infrastructure_failure_audit.json`.
+
+Historical input staging now uses the real WSL
+`${MM8_HISTORICAL_STAGE_ROOT:-/tmp/mm8-historical-stage}` and quoted local
+headers are recursively staged there. Historical compile fingerprints include
+the staging schema/root so `--reuse` cannot recycle the invalid 400 failures.
+`tools/historical_toolchain_preflight.py` runs one previously verified source
+through every compiler, maspsx profile, and assembler before a queue processes
+any candidate. The local managed environment's post-repair smoke reached the
+compiler but was blocked by `SIGSYS` during real compilation; this is an
+environment blocker distinct from the placeholder failure and is recorded in
+`historical_toolchain_preflight_local.json`. The infrastructure repair changed
+none of the original 100 subsystem-006 sources; the separate nine-source
+follow-up correction queue is documented below.
+
+Minimal external WSL smoke test, using verified `MAIN:800f7fc4`:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && python3 tools/historical_toolchain_preflight.py --profiles gcc-2.7.2-psx-o2-g0 --smoke-source reconstruction/manual_candidates/subsystem_simple_object_002/main__MAIN__800f7fc4.c --output analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_006/historical_toolchain_preflight_external.json
+```
+
+Only after that returns `"status": "ready"` should the four-profile queue
+command above be rerun.
+
+The next incremental queue is
+\`historical_verification_queue_subsystem_simple_object_006_followup_001.csv\`.
+It contains 8 modified F0187 corrections and 1 previously unattempted F0626
+sibling. Historical compatibility passed 9/9; the independent modern report
+compiled 9/9 and matched 0/9. The exact external WSL verification command is:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_006_followup_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_006_followup_001 --workers 4 --reuse --resolve-symbols
+```
+
+Do not substitute the completed 400-function queue, and do not promote any
+follow-up source until its historical object reaches strict raw comparison
+with all supported relocations resolved.
+
+## Development checkpoint after subsystem-simple-object-006 follow-up 001
+
+The relocated project remains at
+`/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation`. The 36 historical
+objects from subsystem-simple-object-006-followup-001 were independently
+audited. The sole raw match is `overlay:STAGE0B:801e4cc8` under
+`gcc-2.7.2-psx-o2-g0`; its target and candidate boundaries are both 12
+instructions (48 bytes), the independent SHA-256 values agree with the
+reports, and both supported relocations resolve with zero unresolved fields.
+
+The other eight F0187 identities remain deferred. They all compile and reach
+raw comparison, but retain the shared threshold/register/control-flow issue;
+their audit also reports 3 relocations with 2 resolved and no unresolved
+fields. The three shorter candidate boundaries produced by other profiles for
+the STAGE0B sibling are diagnostic nonmatches, not verification failures.
+The complete scoped evidence is
+`historical_runs/subsystem_simple_object_006_followup_001/subsystem_simple_object_006_followup_001_audit.md`.
+
+The consolidated ledger now contains exactly 254 unique verified
+`(module,address)` identities with no duplicates. The eight F0187 sources were
+not promoted.
+
+Subsystem-simple-object-007 is prepared as 100 previously unattempted,
+high-confidence readable C candidates: 50 object-management handlers, 30
+animation/state routines, and 20 movement helpers. The isolated modern run
+compiled 100/100 sources and produced 100/100 objects with zero compile or
+object-tool failures; all remain nonmatching and historically unverified.
+The historical C89 compatibility preflight also passed 100/100 sources with
+no findings. The manifest, modern report, compatibility report, and queue are
+isolated under the `subsystem_simple_object_007` names. No new candidate was
+added to the verified ledger.
+
+Exact external WSL verification command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_007.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_007 --workers 4 --reuse --resolve-symbols
+```
+
+Run that command only after the external historical toolchain preflight is
+ready. Do not substitute a completed queue or promote modern-only matches.
+
+## Development checkpoint after subsystem-simple-object-007
+
+Subsystem-simple-object-007 was independently audited across all 400
+historical objects. Five raw matches were confirmed under GCC 2.7.2 with exact
+module/address identity, ELF `FUNC` boundaries, independent SHA-256 equality,
+and fully resolved supported relocations. The matches are
+`overlay:STAGE04:801e420c`, `overlay:STAGE0D:801e2e68`,
+`overlay:STAGE06:801dd5e0`, `overlay:STAGE0D:801e5288`, and
+`overlay:STAGE05:801d94a4`. There were zero SHA failures, zero unresolved
+relocations, zero duplicate references, and no missing queue keys. The
+independent audit is
+`historical_runs/subsystem_simple_object_007/subsystem_simple_object_007_audit.md`.
+
+The consolidated ledger now contains exactly 259 unique verified
+`(module,address)` identities with no duplicates. Only the five independently
+audited raw matches were promoted; the remaining 95 subsystem-007 candidates
+remain unverified.
+
+The 003--007 comparison confirms a sharp decline from 100%, 98%, and 100% in
+batches 003--005 to 22% in 006 and 5% in 007. The successful early batches are
+dominated by compact wrapper/table families with low instruction counts,
+simple control flow, few calls, and one or two relocations. The later batches
+include more structure/global-table dependencies and relocation-bearing code;
+their recurring differences are register allocation/scheduling, control-flow
+shape, structure layout, and relocation materialization. These are retained as
+deferred research evidence, not reclassified as matches.
+
+Subsystem-simple-object-008 is deliberately bounded at 42 candidates rather
+than padded to 100. They are the remaining high-confidence, low-complexity
+functions most similar to the successful family shapes, excluding all existing
+candidate and verified identities plus the deferred F0018/F0187 families.
+The modern report compiled 42/42 sources and produced 42/42 objects with zero
+compile or object-tool failures; all 42 remain modern nonmatches and
+historically unverified. Historical C89 compatibility passed 42/42 sources
+with no findings.
+
+The selection report and ranking are
+`analysis/reconstruction_pipeline/subsystem_simple_object_008_selection_report.md`
+and
+`analysis/reconstruction_pipeline/subsystem_simple_object_008_candidate_ranking.csv`.
+
+Exact external WSL verification command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_008.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_008 --workers 4 --reuse --resolve-symbols
+```
+
+Run the external historical toolchain preflight first. Do not substitute a
+completed queue or promote any modern-only result.
+
+## Subsystem-simple-object-008 historical compile infrastructure audit
+
+The completed subsystem-008 historical attempt produced compile failures in
+all four profiles. Comparing its logs with the successful subsystem-007 logs
+showed a source/header staging error, not a stale project-root path: the 008
+header included subsystem-007's header and redeclared its C89 aliases. The
+failure occurred before object generation and is classified as `compile-failed`
+and `blocked`, never as a machine-code mismatch.
+
+The repair makes 008 include the shared 006 engine header directly. Historical
+compatibility remains clean for 42/42 sources, and modern compilation remains
+clean for 42/42 sources and objects. Verified C implementations were not
+modified, and the completed 008 failure report was preserved.
+
+The path audit also removed the preflight's metadata-only hard-coded Desktop
+path and changed the local raw-input manifest to use `$MM8_GAME_ROOT` for the
+external executable and overlays. `tools/psx_raw.py` expands that variable and
+resolves relative paths from the manifest location. Project, compiler,
+assembler, maspsx, queue, staging, and header paths now derive from the active
+installation root or explicit environment/input arguments. The full audit is
+`analysis/reconstruction_pipeline/subsystem_simple_object_008_path_audit.md`.
+
+The post-repair local historical smoke was correctly staged but was blocked by
+the managed host's SIGSYS restriction on the old GCC runtime; this is separate
+from the fixed header error. Re-run the isolated subsystem-008 queue externally
+after the WSL preflight is ready; do not overwrite the preserved failed report.
+
+## Subsystem-simple-object-008 historical audit and iterative matching pilot
+
+The repaired subsystem-simple-object-008 queue completed with 168/168
+historical objects compiled and assembled across four profiles. Independent
+auditing confirmed exactly two strict raw matches:
+`overlay:STAGE0D:801de654` and `overlay:STAGE03:801e2f14`, both under GCC
+2.7.2. Both have exact 24-instruction ELF boundaries, independent SHA-256
+agreement with the reports, three resolved relocations, zero unresolved
+relocations, and zero raw mismatches. The audit found zero SHA failures,
+duplicate references, or missing queue keys. Its evidence is
+`historical_runs/subsystem_simple_object_008/subsystem_simple_object_008_audit.md`.
+
+The consolidated ledger now contains exactly 261 unique verified
+`(module,address)` identities with no duplicates. Only those two rows were
+promoted; the other 40 identities remain unverified.
+
+Large-scale candidate generation is suspended. The new iterative workflow is
+documented in
+`analysis/reconstruction_pipeline/subsystem_simple_object_008_iterative_matching_workflow.md`.
+`tools/analyze_historical_mismatches.py` performs instruction-level token and
+raw-word analysis, register/scheduling and signature checks, signedness/width,
+constant/expression-order, offsets, and relocation categorization. Existing
+nonmatches are ranked by GCC 2.7.2 raw distance before other profiles are used
+as controls.
+
+The controlled pilot contains 20 readable C variants in
+`reconstruction/manual_candidates/subsystem_simple_object_008_pilot_001/`.
+Variants are preserved beside their originals, contain no assembly
+instructions, and apply evidence-backed table-index, unsigned-state,
+constant-materialization, and early-return hypotheses. Family propagation is
+recorded separately and every member remains independently verifiable. Modern
+compilation produced 20/20 objects with zero failures; historical C89
+compatibility, including duplicate-typedef detection, passed 20/20.
+
+Exact external WSL verification command for the bounded pilot:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/path/to/external/Mega-Man-8-game-data' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_008_pilot_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_008_pilot_001 --workers 4 --reuse --resolve-symbols
+```
+
+Run the external historical toolchain preflight first. Do not rerun the
+completed 168-object report into its results directory, and do not promote
+pilot variants until independently audited strict raw comparison succeeds.
+
+## Subsystem-simple-object-008 iterative pilot-001 audit and pilot-002 queue
+
+Independent auditing of pilot 001 covered all 80 historical objects. It found
+four strict raw matches, all under GCC 2.7.2:
+`overlay:STAGE03:801e1e18`, `overlay:STAGE04:801df950`,
+`overlay:STAGE04:801dfbf0`, and `overlay:STAGE0D:801dd558`. Each has an exact
+22-instruction ELF boundary, 96-byte text section, four fully resolved
+relocations, zero unresolved relocations, zero raw mismatches, and independent
+SHA-256 validation. The audit evidence is in
+`analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_008_pilot_001/subsystem_simple_object_008_pilot_001_audit.md`.
+
+All 80 reused compilation artifacts were independently revalidated against the
+current source, recursively included headers, compiler, assembler, maspsx,
+flags, profile, logs, assembly, and object fingerprints. The result is 80/80
+valid with no stale dependencies or missing artifacts; the machine-readable
+report is `historical_runs/subsystem_simple_object_008_pilot_001/reused_artifact_audit.json`.
+The four matches were reconciled into the ledger, which now contains 265
+unique module/address identities.
+
+The reusable correction is limited to direct indexing of `PTR_FUN_...` and
+`PTR_LAB_...` dispatch tables. It replaces the typed Ghidra-shaped expression
+`(*(code *)(&PTR_...)[index])()` with `PTR_...[index]()`, correcting the
+compiler's index scale. Pilot-001 unsigned-state, constant-materialization,
+and early-return variants did not match and remain deferred. Details are in
+`analysis/reconstruction_pipeline/subsystem_simple_object_008_pilot_002_correction_patterns.md`.
+
+Pilot 002 contains 18 new subsystem-007 siblings with one indirect table
+dispatch and 1–3 GCC 2.7.2 differing words. Modern compilation and object
+generation completed 18/18; historical C89 compatibility, including duplicate
+typedef detection, passed 18/18. Its sources, manifest, and queue are isolated
+under `subsystem_simple_object_008_pilot_002`; no pilot-002 result is promoted
+until external historical verification and independent raw auditing succeed.
+
+Exact external WSL verification command for pilot 002:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_008_pilot_002.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_008_pilot_002 --workers 4 --reuse --resolve-symbols
+```
+
+Retain all four historical profiles for comparison and do not rerun or
+overwrite completed queue result directories.
+
+## Subsystem-simple-object-008 iterative pilot-002 audit and pilot-003
+
+Pilot 002 was independently audited as 72 historical objects across four
+profiles. It produced 12 strict raw matches under GCC 2.7.2 and six genuine
+nonmatches. All 72 had exact queue coverage; there were zero duplicate object
+references, missing queue keys, SHA-256 failures, relocation failures, or
+unresolved relocations. The detailed audit is
+`analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_008_pilot_002/subsystem_simple_object_008_pilot_002_audit.md`.
+
+The twelve exact identities were reconciled into the ledger. The ledger now
+contains 277 unique module/address identities. The verified reusable pattern is
+direct `PTR_FUN_...`/`PTR_LAB_...` indexing in readable C, replacing the typed
+Ghidra function-pointer indexing that causes incorrect pointer-sized scaling.
+It is recorded in
+`analysis/reconstruction_pipeline/reusable_correction_patterns.md` and the
+engine compiler knowledge base. The six residuals expose unsigned-constant,
+unsigned-byte-wrap, and signed-halfword hypotheses; none is promoted without
+strict independent verification.
+
+The complete inventory search found 70 dispatch-table identities: 34
+previously attempted and 36 previously unattempted, with 16 already verified
+after pilot-002 reconciliation. Pilot 003 contains 52 new readable C variants:
+46 proven direct-table-index candidates (36 unattempted and 10 prior near
+matches) plus six isolated residual hypotheses. Modern compilation/object
+generation passed 52/52, and historical C89 compatibility including duplicate
+typedef detection passed 52/52. No pilot-003 result is historically verified
+or promoted.
+
+Exact external WSL verification command for pilot 003:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_008_pilot_003.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_008_pilot_003 --workers 4 --reuse --resolve-symbols
+```
+
+Keep pilot-003 results isolated and retain all four historical profiles for
+comparison. Do not overwrite the completed pilot-002 result directory.
+
+## Subsystem-simple-object-008 iterative pilot-003 audit and pilot-004
+
+Pilot 003 was independently audited as 208 historical objects across four
+profiles. It produced 39 strict raw matches and 13 fully compared nonmatches
+under GCC 2.7.2. Matching rates were 34/36 (94.4%) for previously unattempted
+dispatch siblings, 2/10 (20.0%) for previously attempted near matches, and
+3/6 (50.0%) for residual hypotheses. There were zero duplicate references,
+missing queue keys, SHA-256 failures, or unresolved relocations. The complete
+audit is
+`analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_008_pilot_003/subsystem_simple_object_008_pilot_003_audit.md`.
+
+The 39 exact identities were reconciled into the ledger, which now contains
+316 unique module/address identities. Pilot 003 independently extended the
+verified direct table-indexing pattern by 36 members and verified two narrow
+additional patterns: explicit unsigned byte-wrap `+0xf8u` arithmetic and
+signed `short` global declaration for an `lh` load. The unsigned-small-constant
+`ori` hypothesis remained unverified and was not promoted.
+
+The remaining 13 nonmatches were classified by constant materialization,
+global width/signedness, function-return signature, global address, local
+state/register allocation, and control-flow/boundary differences. Seven
+high-confidence readable C variants were prepared for pilot 004; the other
+residuals remain deferred. Modern compilation/object generation passed 7/7,
+and historical C89 compatibility including duplicate typedef detection passed
+7/7.
+
+Exact external WSL verification command for pilot 004:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_008_pilot_004.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_008_pilot_004 --workers 4 --reuse --resolve-symbols
+```
+
+Keep pilot-004 results isolated and retain all four historical profiles for
+comparison. Do not overwrite the completed pilot-003 result directory.
+
+## Complete resident/overlay function inventory classification
+
+The full resident plus 15-overlay inventory was classified dynamically on
+2026-12-16. The eligible reconstruction inventory contains 4,360 functions:
+455 resident game functions, including the explicitly identified game `main`
+at `0x800f7c6c`, and 3,905 overlay functions. The separate excluded-artifact
+report contains 1,004 SDK, BIOS, synthetic-GTE, startup, runtime, RAM, and
+malformed non-code entries.
+
+The current categories are 1,144 EASY, 3,190 NEEDS_RESEARCH, and 26
+UNVERIFIABLE. The existing 316 strict historical ledger identities reconcile
+exactly by `(module,address)`, with zero duplicate identities; all remain EASY
+verified anchors. The seven pilot-004 sources remain marked pending and are
+excluded from new reconstruction selection.
+
+Generated reports:
+
+- `analysis/reconstruction_pipeline/function_inventory/function_inventory_master_classification.csv`
+- `analysis/reconstruction_pipeline/function_inventory/function_inventory_excluded_artifacts.csv`
+- `analysis/reconstruction_pipeline/function_inventory/function_inventory_category_summary.csv`
+- `analysis/reconstruction_pipeline/function_inventory/function_inventory_module_statistics.csv`
+- `analysis/reconstruction_pipeline/function_inventory/prioritized_easy_reconstruction_queue.csv`
+- `analysis/reconstruction_pipeline/function_inventory/function_inventory_classification_summary.json`
+- `docs/function_inventory_classification.md`
+
+The classifier is `tools/classify_function_inventory.py`. It derives its
+inputs from the current inventory, fingerprints, family evidence, ledger,
+historical manifests/queues, unresolved-call evidence, and modern status
+reports, so category movement follows new evidence without rewriting verified
+implementations. EASY is a prioritization category; strict matching remains
+limited to identities in the verified ledger.
+
+The prioritized queue contains 100 previously unattempted, non-pending EASY
+functions. Under the current accuracy hold, the recommended next work is a
+bounded 20-function assembly-guided pilot selected from its first 20 rows,
+with independent modern, C89, historical, boundary, relocation, and SHA-256
+verification reports. Do not create a bulk 100-function source batch or
+duplicate pilot-004.
+
+## EASY reconstruction campaign pilot 001
+
+The first 20 rows of the dynamic EASY queue were hand-authored into the
+isolated source namespace
+`reconstruction/manual_candidates/easy_campaign_pilot_001/`. The pilot covers
+eight simple wrappers, four state-transition helpers, one resident initializer,
+and five dispatch-table siblings. Its source, manifest, report, and queue are:
+
+- `analysis/reconstruction_pipeline/easy_campaign_pilot_001_selection_report.md`
+- `analysis/reconstruction_pipeline/easy_campaign_pilot_001_manifest.csv`
+- `analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_pilot_001.csv`
+- `analysis/reconstruction_pipeline/easy_campaign_pilot_001_compatibility.json`
+
+The C89 compatibility preflight passed 20/20. Modern GCC 12.4.0 compiled and
+assembled 20/20, but all 20 were canonical nonmatches, consistent with the
+old-GCC prologue, tail-call, and dispatch scheduling differences already seen
+in this inventory. No modern result was promoted, and no candidate was
+classified as a strict match. The dynamic classifier was refreshed; the
+inventory remains 1,144 EASY, 3,190 NEEDS_RESEARCH, and 26 UNVERIFIABLE, with
+the 20 attempts excluded from future duplicate selection.
+
+The external historical verification command is:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_pilot_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_pilot_001 --workers 4 --reuse --resolve-symbols
+```
+
+After the returned four-profile report is independently audited for exact
+module/address identity, ELF boundaries, SHA-256 equality, and resolved
+relocations, reconcile only strict raw matches into the ledger and refresh the
+dynamic queue. Do not rerun pilot-004 or overwrite any completed queue.
+
+## EASY reconstruction campaign batches 002–003
+
+The 50-function EASY expansion was run as
+`easy_campaign_batch_002`. Its four historical profiles produced 9 strict raw
+matches under GCC 2.7.2 (9/50, 18%) and zero under the three comparison
+profiles. Independent object auditing confirmed exact module/address identity,
+ELF boundaries, independent SHA-256 equality, and fully resolved relocations
+for all nine. The ledger now contains 340 unique verified identities. One
+parent source had a generated-header normalization error
+(`PTR_DAT_80137850` became `PTRDAT_80137850`); the one-source correction queue
+compiled cleanly in all profiles but remained nonmatching, so it was not
+promoted.
+
+The next bounded 20-function queue,
+`historical_verification_queue_easy_campaign_batch_003.csv`, exposed five
+legacy-alias source compile failures in every profile (`bool`/`false`,
+`ushort`, and `uint`). They were repaired only in the isolated correction
+queue `historical_verification_queue_easy_campaign_batch_003_correction_001.csv`.
+The correction passed C89 compatibility and modern compile/object checks for
+5/5 sources, and all 20 historical profile objects compiled and assembled.
+Independent strict auditing found zero raw matches, zero SHA-256 failures, and
+eight unresolved relocations; no candidate was promoted. The batch-003
+attempts and five corrections are therefore deferred rather than counted as
+machine-code mismatches.
+
+The refreshed dynamic inventory contains 4,360 eligible functions: 817 EASY,
+3,499 NEEDS_RESEARCH, and 44 UNVERIFIABLE. The verified ledger has 340 unique
+identities with no duplicates. The seven pending pilot-004 sources remain
+preserved, and no completed queue was overwritten.
+
+The exact external WSL command for the isolated corrected five-source queue is:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_batch_003_correction_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_003_correction_001 --workers 4 --reuse --resolve-symbols
+```
+
+Because batch 003 produced no strict matches and batch 002’s rate was only
+18%, the next action is another bounded assembly-guided EASY sample or a
+targeted correction of a proven family, not a 50–100-function expansion.
+
+Batch 004 used the next 20 identities from the dynamic EASY queue. Its parent
+queue had six source-compile failures caused by missing legacy header aliases,
+not C or machine-code mismatches. Independent auditing nevertheless confirmed
+two strict raw matches in the GCC 2.7.2 profile:
+`main:MAIN:80102518` and `main:MAIN:801029b0`. Both have exact module/address
+identity, matching ELF boundaries, independent SHA-256 equality, zero
+unresolved relocations, and fully resolved raw-byte equality. No other parent
+identity was promoted.
+
+The six failed sources were isolated in
+`historical_verification_queue_easy_campaign_batch_004_correction_001.csv`.
+Adding `uint`, `ushort`, and `bool`/`false` aliases made five compile; the
+remaining `FUN_801e0fd8` old-style prototype conflict was corrected to the
+assembly-supported `(int, char)` signature. The corrected queue then compiled
+and assembled all 24 profile objects with zero compile/object failures, but
+independently matched zero functions. Its six candidates remain deferred.
+
+The consolidated ledger is now 342 unique verified identities with no
+duplicates. The refreshed dynamic inventory is 4,360 eligible game functions:
+799 EASY, 3,514 NEEDS_RESEARCH, and 47 UNVERIFIABLE. The prioritized EASY
+queue has 100 unattempted rows; pilot-004 remains preserved. Since the best
+new profile rate is only 10% and batch 003 recovered none, the next campaign
+step remains bounded and evidence-led rather than a 50–100-function expansion.
+
+Exact external WSL command for the most recent isolated correction queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_batch_004_correction_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_004_correction_001 --workers 4 --reuse --resolve-symbols
+```
+
+## EASY reconstruction campaign batches 005–007
+
+Batch 005 was a clean 20-function expansion: C89 and modern compilation
+passed 20/20, and independent historical auditing confirmed 5/20 strict raw
+matches under GCC 2.7.2, with zero matches in the comparison profiles. The
+verified ledger increased from 342 to 347 unique identities. Four of the five
+matches are the F0508/F0510 19-instruction sibling families, reinforcing that
+family selection is evidence-backed.
+
+Because the clean rate was 25%, batch 006 expanded to 50 sources after the
+modern integration gate reported `PASS: modern campaign authorized`. C89,
+modern compilation, and all 200 historical profile objects passed. Independent
+auditing confirmed 11/50 strict raw matches under GCC 2.7.2 and zero in the
+three comparison profiles, raising the ledger to 358 unique identities.
+
+Batch 007 remained at 50 sources. All modern checks passed and 8/50 strict
+historical matches were independently confirmed under GCC 2.7.2. One source
+had an incompatible empty prototype for a `char *` function; it was isolated
+in `historical_verification_queue_easy_campaign_batch_007_correction_001.csv`.
+That correction compiled in all four profiles but matched zero, so the ledger
+now contains 366 unique identities. No duplicate ledger identities exist.
+
+The current refreshed inventory has 4,360 eligible game functions: 703 EASY,
+3,541 NEEDS_RESEARCH, and 116 UNVERIFIABLE. The 100-row prioritized EASY
+queue is replenished dynamically, and the seven pending pilot-004 sources are
+preserved. The generator now automatically supplies C89 legacy aliases and
+filters pointer-return self-prototypes, preventing the source-compile issues
+seen in earlier batches.
+
+Exact external WSL command for the latest isolated correction queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_batch_007_correction_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_007_correction_001 --workers 4 --reuse --resolve-symbols
+```
+
+The next batch should continue from the refreshed 100-row EASY queue at the
+current 50-source scale only while the strict best-profile rate remains near
+the observed 16–25% range; any decline should return the campaign to bounded
+20-function family pilots. All nonmatches and unresolved-relocation cases
+remain deferred, not discarded or promoted.
+
+Batch 008 then produced 2/50 strict raw matches (4%) under GCC 2.7.2 and zero
+under comparison profiles. Both passed independent identity, ELF boundary,
+SHA-256, and fully resolved relocation checks, bringing the ledger to 368.
+The subsequent bounded batch 009 produced 0/20 matches; all 80 profile
+objects compiled, but 64 rows remained relocation-limited. The ledger stayed
+at 368 and the refreshed categories remain 655 EASY, 3,549 NEEDS_RESEARCH,
+and 156 UNVERIFIABLE. These results are evidence for a research pause on the
+current broad normalization pattern, not permission to weaken verification.
+
+The next step is a small, assembly-guided family pass using the successful
+F0508/F0510 and adjacent verified sibling evidence, with independent modern
+and historical reports before any further 50-source expansion. Pilot-004
+remains untouched and all prior verified sources remain preserved.
+
+Exact external WSL command for the completed batch-009 queue, if a clean
+reproduction is needed, is:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_batch_009.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_009 --workers 4 --reuse --resolve-symbols
+```
+
+The next 20-function family pass was recorded as batch 010. It targeted
+paired EASY families F0522, F0385, F0392, F0010, and F0110. Modern and C89
+checks passed 20/20; all 80 historical profile objects compiled and assembled,
+but independent strict auditing found 0/20 raw matches. SHA-256 failures were
+zero, with 56 relocation-limited objects deferred. The ledger remains 368
+unique identities with no duplicates.
+
+The dynamic classification after batch 010 is 615 EASY, 3,561
+NEEDS_RESEARCH, and 184 UNVERIFIABLE out of 4,360 eligible game functions.
+The 100-row prioritized EASY queue is still replenished automatically, but the
+current zero-match result is a genuine research blocker for the present
+normalization pattern: further progress should use assembly-guided signature,
+type, and relocation analysis before another large queue. No verified source
+or pilot-004 candidate was modified.
+
+Exact external WSL command for the completed batch-010 queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_batch_010.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_010 --workers 4 --reuse --resolve-symbols
+```
+
+Assembly-guided F0522 follow-up research is recorded in
+`analysis/reconstruction_pipeline/easy_campaign_batch_010_f0522_correction_analysis.md`.
+The target evidence corrected the overlapping `_DAT_801d292a` declaration from
+`u32` to signed `short`, recovering `lh` and signed `slt`; local-threshold and
+typed-pointer readable-C variants were then tested independently. Corrections
+002 and 003 compiled in all four historical profiles but produced zero strict
+matches; correction 004 was modern-instruction-equivalent to the earlier
+variant and was not rerun as a duplicate. No verified identity changed.
+
+This closes the reasonable source-level attempts for F0522. Its residual
+frame-size, register-allocation, and delay-slot differences are now
+NEEDS_RESEARCH evidence, not candidates for another equivalent EASY batch.
+
+## EASY campaign checkpoint: post-F0522 correction audit
+
+The dynamic classifier was rerun after recording the F0522 correction
+manifests. The eligible inventory remains 4,360 game functions: 615 EASY,
+3,561 NEEDS_RESEARCH, and 184 UNVERIFIABLE. The prioritized EASY queue has
+100 rows, and the seven pilot-004 sources remain preserved. The verified ledger
+contains 368 unique identities with zero duplicate keys.
+
+Corrections 002 and 003 each audited eight historical objects across the four
+profiles. Both queues compiled and assembled every object, had zero SHA-256
+failures and zero strict raw matches, and retained unresolved relocation
+evidence; neither changed the ledger. Correction 004 is modern-instruction
+equivalent to correction 001 and remains deferred as a duplicate experiment.
+Correction 001 has a valid two-source queue and C89/modern report, but no
+historical result directory existed. Its attempted local run stopped at the
+historical host-runtime preflight, so it is not classified as a mismatch and
+must be run in the external WSL toolchain before it can be audited.
+
+The current F0522 evidence therefore supports moving the family to
+NEEDS_RESEARCH and replenishing EASY from the dynamic queue only after a new
+assembly-level hypothesis. No verified C source or pilot-004 candidate was
+modified, and no new large-scale batch was generated during this checkpoint.
+
+Exact external WSL command for the pending correction-001 queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_batch_010_correction_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_010_correction_001 --workers 4 --reuse --resolve-symbols
+```
+
+## EASY campaign calibration 001
+
+Because no unattempted EASY function currently carries an independently
+verified correction pattern, the next tranche is deliberately limited to
+three assembly-guided no-call functions: the byte-scan siblings
+`overlay:STAGE02:801d8e40` and `overlay:STAGE04:801d8df0`, plus the bounded
+search `overlay:STAGE05:801da380`. Their readable C sources are isolated under
+`reconstruction/manual_candidates/easy_campaign_calibration_001/` and their
+identities are absent from every prior queue and the verified ledger.
+
+The C89 preflight passed 3/3. Modern GCC compiled and assembled 3/3, with
+target instruction counts preserved (28, 28, and 27), but canonical matching
+was 0/3. The local historical runner again stopped at its host-runtime
+preflight, so these rows remain pending rather than being classified as
+nonmatching. The dynamic inventory was refreshed afterward: 368 verified
+identities, 615 EASY, 3,561 NEEDS_RESEARCH, 184 UNVERIFIABLE, and seven
+pilot-004 sources preserved.
+
+Manifest:
+`analysis/reconstruction_pipeline/easy_campaign_calibration_001_manifest.csv`
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_calibration_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_calibration_001 --workers 3 --reuse --resolve-symbols
+```
+
+The external attempt reached the historical runner but recorded
+`sandbox-runtime-blocked` for all four profiles: each 32-bit compiler was
+terminated by the WSL seccomp policy on compat syscall 384 (`SIGSYS`). No
+historical source, assembler, object, or raw-match result exists for this
+queue, so no row is a mismatch or a verification failure.
+
+## EASY calibration 001 correction experiments
+
+Modern instruction inspection showed that the scan siblings' first
+calibration sources initialize the record pointer from an independent absolute
+symbol, while the target derives it from the scan base. Correction 001 makes
+that relationship explicit for both siblings. It passes the C89 preflight and
+modern compile/object checks (2/2), but modern canonical matching remains 0/2
+with 26 generated instructions versus the 28-instruction targets. The parent
+sources remain unchanged.
+
+Correction 002 applies a separate, one-source hypothesis to
+`overlay:STAGE05:801da380`: preserve an explicit 32-entry counter and
+bottom-of-loop bound. It passes C89 and modern compile/object checks (1/1),
+but modern canonical matching remains 0/1 with 26 generated instructions
+versus the 27-instruction target. It is not a promoted match and has not been
+merged into the parent queue.
+
+The remaining historical work is isolated in the correction queues; the
+latest queue should be run externally after the old-GCC runtime is available:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_calibration_001_correction_002.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_calibration_001_correction_002 --workers 1 --reuse --resolve-symbols
+```
+
+## EASY campaign calibration 002
+
+While the historical runtime remains externally blocked, the next bounded
+tranche uses four previously unattempted, no-call EASY functions: the paired
+STAGE05 spatial predicates at `801e62f0` and `801e72fc`, the STAGE02 byte flag
+query at `801e76f8`, and the STAGE0B byte-scan sibling at `801d8ec4`. Their
+module/address identities are absent from all prior queues and the verified
+ledger.
+
+C89 compatibility passed 4/4 and modern compilation/object generation passed
+4/4. Modern canonical matching was 0/4; generated instruction counts were
+22/26, 22/26, 20/26, and 26/28 respectively. These are compile-time/backend
+differences only and are not historical mismatch classifications. The
+four-source queue is isolated at
+`historical_verification_queue_easy_campaign_calibration_002.csv`.
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_calibration_002.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_calibration_002 --workers 4 --reuse --resolve-symbols
+```
+
+## EASY campaign calibration 003
+
+The last two previously unattempted no-call EASY functions with direct
+arithmetic evidence were isolated as calibration 003:
+`overlay:STAGE00:801dc7e4` (movement-table helper) and
+`overlay:STAGE01:801e6294` (signed-coordinate table lookup). C89 compatibility
+and modern compile/object generation passed 2/2. Modern canonical matching was
+0/2; the first candidate preserved the target's 26-instruction size and the
+second generated 31 instructions versus the 28-instruction target. These
+results do not establish historical mismatches.
+
+The queue is separate from all earlier queues and contains no verified ledger
+identity. No verified implementation or pilot-004 source was changed.
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_calibration_003.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_calibration_003 --workers 2 --reuse --resolve-symbols
+```
+
+## EASY family F0148 calibration 001
+
+The next family-based tranche targets three previously unattempted F0148
+siblings: `overlay:STAGE02:801d8aac`, `overlay:STAGE04:801d8a5c`, and
+`overlay:STAGE0B:801d8b30`. Independent target inspection found identical
+25-instruction guard flow, frame layout, field offsets, and scheduling; only
+the overlay-local helper call target changes. Each source preserves that
+helper identity and remains readable C.
+
+C89 compatibility passed 3/3 and modern compile/object generation passed 3/3.
+Modern canonical matching was 0/3 with 19 generated instructions versus the
+25-instruction targets; modern GCC tail-call optimization is the observed
+difference. This is not historical evidence, and no source was promoted or
+discarded.
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_family_0148_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0148_001 --workers 3 --reuse --resolve-symbols
+```
+
+## EASY family F0196 calibration 001
+
+Six previously unattempted F0196 siblings were reconstructed from identical
+target assembly: `STAGE02:801e2bf0`, `STAGE04:801e5ad4`, `STAGE06:801e2e98`,
+`STAGE09:801d8fa8`, `STAGE0B:801df920`, and `STAGE0C:801df1ec`. All six have
+the same 25-instruction boundary, 24-byte frame, helper calls, object-field
+writes, constants, and delay-slot schedule.
+
+C89 compatibility passed 6/6 and modern compilation/object generation passed
+6/6. The initial readable-C form produced 26 instructions in every member
+because modern GCC preserved a boolean local in an extra saved register. A
+single early-return correction pilot fixed the frame to 24 bytes but produced
+27 instructions; a second unsigned-flag variant produced the same result.
+Neither correction was propagated, and no historical match is claimed.
+
+The parent and two correction queues remain isolated. The next historical
+command for the latest correction experiment is:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_family_0196_001_correction_002.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0196_001_correction_002 --workers 1 --reuse --resolve-symbols
+```
+
+The parent six-member queue has now been independently audited. All four
+historical profiles completed 6/6 compile-ready rows with zero compile,
+object, or profile failures. The 24 audited objects produced zero strict raw
+matches, zero SHA-256 failures, and zero duplicate references. Every object
+still carried unresolved relocation evidence, so none is promoted; the six
+readable C sources remain deferred pending stronger type or backend evidence.
+The verified ledger remains at 368 unique functions.
+
+The two bounded F0196 correction queues were also completed and audited.
+Each queue contained one source and four complete profile rows, with zero
+compile failures, zero object failures, zero SHA-256 failures, and zero strict
+raw matches. Both corrections retain unresolved relocation evidence and are
+deferred; neither correction is promoted into the reusable pattern library.
+
+## EASY calibration 002 audit
+
+The four-function calibration queue completed all four historical profiles
+with 4/4 compile-ready rows, zero compile failures, zero object failures, and
+zero profile failures. Independent auditing found one strict match:
+`overlay:STAGE02:801e76f8` under `gcc-2.7.2-psx-o2-g0`. Its module/address
+identity and ELF function boundary both match, the independent and reported
+SHA-256 values agree for the target and candidate artifacts, all ten
+relocations are supported and resolved, and the independent raw comparison
+has zero mismatches. Reconciliation added exactly one unique ledger row,
+raising the verified total to 369 with no duplicates. The other three members
+remain deferred.
+
+The exact external WSL command used for this calibration queue was:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_calibration_002.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_calibration_002 --workers 4 --reuse --resolve-symbols
+```
+
+Calibration 003 independently audited eight profile objects for two further
+EASY candidates. All profiles were complete and compile-ready, with zero
+compile/object/profile failures, zero SHA-256 failures, and zero unresolved
+relocations; no strict match was found. The ledger stayed at 369.
+
+## EASY family F0462/F0340 pilot 001
+
+Four new readable C siblings were reconstructed from the target assembly:
+`STAGE06:801dcd1c` and `STAGE0D:801e49c4` (F0462), plus
+`STAGE03:801e6ebc` and `STAGE0B:801e694c` (F0340). C89 compatibility and
+modern compilation/object generation passed 4/4, with exact modern target
+instruction counts of 25, 25, 26, and 26 respectively. The historical queue
+completed all four profiles and all 16 profile objects, with zero compile,
+object, or profile failures. Independent auditing found zero strict matches,
+zero SHA-256 failures, zero unresolved relocations, and no duplicate object
+references; six identity/boundary checks failed. All four sources remain
+readable C and are deferred.
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_family_0462_0340_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0462_0340_001 --workers 4 --reuse --resolve-symbols
+```
+
+## EASY family F0406 pilot 001
+
+Two readable C allocator-wrapper siblings were reconstructed:
+`STAGE04:801e36ac` and `STAGE0D:801e2308`. C89 compatibility and modern
+compile/object generation passed 2/2. All four historical profiles completed
+2/2 compile-ready rows, producing eight audited nonmatches with zero compile,
+object, or profile failures, zero SHA-256 failures, zero unresolved
+relocations, and zero duplicate references. Both candidates remain deferred;
+the verified ledger remains 369 unique functions.
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_family_0406_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0406_001 --workers 2 --reuse --resolve-symbols
+```
+
+## EASY family F0163 pilot 001
+
+Two readable C helper/state-transition siblings were reconstructed:
+`STAGE02:801deae8` and `STAGE0D:801e7f9c`. Their signed state gates,
+overlay-local helper targets, coordinate loads, copied flag byte, and cleanup
+stores were independently transcribed from target assembly. C89 and modern
+compile/object checks passed 2/2. All four historical profiles completed 2/2
+compile-ready rows; the eight audited objects produced zero strict matches,
+zero compile/object/profile failures, zero SHA-256 failures, zero unresolved
+relocations, and zero duplicate references. Both remain deferred and the
+verified ledger remains at 369 unique functions.
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_family_0163_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0163_001 --workers 2 --reuse --resolve-symbols
+```
+
+After the F0163 audit, the regenerated dynamic inventory reports 369 verified
+identities, 584 EASY, 3,580 NEEDS_RESEARCH, and 196 UNVERIFIABLE eligible
+functions. The prioritized EASY queue contains 96 unattempted identities;
+pilot-004's seven pending sources remain preserved. No new correction pattern
+has been promoted because the only new strict recovery in this campaign was
+the earlier calibration-002 direct byte-flag anchor.
+
+## EASY single candidate STAGE08:801da2ec
+
+The target-guided initialization wrapper `overlay:STAGE08:801da2ec` was
+reconstructed as readable C using its two fixed pointer constants, masked
+halfword range test, and repeated helper call. C89 compatibility and modern
+compile/object generation passed. Historical verification completed all four
+profiles and four profile objects with zero compile/object/profile failures,
+zero strict matches, zero SHA-256 failures, zero unresolved relocations, and
+zero duplicate object references. The candidate remains deferred; the ledger
+is unchanged at 369.
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_single_801da2ec_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_single_801da2ec_001 --workers 1 --reuse --resolve-symbols
+```
+
+The latest dynamic refresh reports 369 verified identities, 583 EASY, 3,581
+NEEDS_RESEARCH, and 196 UNVERIFIABLE eligible functions, with 95 unattempted
+EASY identities in the prioritized queue and all seven pilot-004 sources
+preserved. Recent bounded batches do not justify expansion to 50--100
+functions; the next batch should remain a small, assembly-evidenced family or
+pause for deeper mismatch research.
+
+## EASY family F0082 pilot 001
+
+Two readable C timer/state-transition siblings were reconstructed:
+`STAGE01:801dfb50` and `STAGE0D:801d9c90`. Both preserve the overlay-local
+helper call, byte state test, decrement, and three cleanup stores from the
+target assembly. C89 and modern compile/object checks passed 2/2. Historical
+verification completed all four profiles and eight profile objects with zero
+compile/object/profile failures and zero strict matches. Independent auditing
+found zero SHA-256 failures, zero duplicate object references, zero unresolved
+relocation fields, and six identity/boundary failures. Both sources remain
+deferred; the ledger remains at 369.
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_family_0082_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0082_001 --workers 2 --reuse --resolve-symbols
+```
+
+The post-audit dynamic inventory is 369 verified, 581 EASY, 3,583
+NEEDS_RESEARCH, and 196 UNVERIFIABLE, with 93 unattempted EASY identities
+remaining and pilot-004 preserved.
+
+## EASY single candidate STAGE0A:801dd694
+
+The deterministic STAGE0A initializer `overlay:STAGE0A:801dd694` passed C89
+and modern compile/object checks, then completed all four historical profiles
+with four compile-ready nonmatching objects. Independent audit found zero
+strict matches, zero SHA-256 failures, zero unresolved relocations, and no
+duplicate references. It remains deferred.
+
+## EASY single candidate STAGE0D:801f58e4
+
+The direct signed-state/fixed-constant candidate `overlay:STAGE0D:801f58e4`
+also passed C89 and modern compilation. Its four historical profile objects
+were compile-ready and nonmatching; independent audit found zero strict
+matches, zero SHA-256 failures, zero unresolved relocations, and no duplicate
+references. It remains deferred.
+
+## EASY single candidate STAGE09:801db18c
+
+The compact object-wrapper candidate `overlay:STAGE09:801db18c` passed C89 and
+modern compile/object checks and produced one strict historical match under
+`gcc-2.7.2-psx-o2-g0`. Independent audit confirms exact module/address
+identity, a 25-instruction ELF boundary, matching independently recomputed and
+reported SHA-256 values, two supported fully resolved relocations, and zero raw
+mismatches. Reconciliation added exactly one unique ledger row, raising the
+verified total to 370 with no duplicates. The wrapper is recorded as a
+verified exemplar in `analysis/reconstruction_pipeline/reusable_correction_patterns.md`.
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_single_801db18c_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_single_801db18c_001 --workers 1 --reuse --resolve-symbols
+```
+
+The latest dynamic inventory reports 370 verified, 579 EASY, 3,585
+NEEDS_RESEARCH, and 196 UNVERIFIABLE eligible functions, with 90 unattempted
+EASY identities remaining and all seven pilot-004 sources preserved.
+
+## EASY single candidate STAGE09:801dabd8
+
+The target-guided byte-state transition `overlay:STAGE09:801dabd8` passed C89
+and modern compile/object generation. All four historical profiles completed
+one compile-ready row, but the candidate was a strict nonmatch. Independent
+auditing found zero SHA-256 failures, zero unresolved relocations, and no
+duplicate references; it remains deferred.
+
+## EASY single candidate STAGE00:801d8b20
+
+The direct selector/table dispatcher `overlay:STAGE00:801d8b20` was
+reconstructed using the verified direct-indexing form and independently
+resolved table/record addresses. C89 and modern compile/object checks passed.
+Historical verification completed four compile-ready profile rows with zero
+strict matches, zero SHA-256 failures, zero unresolved relocations, and no
+duplicate references. The source remains deferred; the existing dispatcher
+pattern is not expanded from this nonmatch.
+
+The latest dynamic inventory reports 370 verified, 577 EASY, 3,587
+NEEDS_RESEARCH, and 196 UNVERIFIABLE eligible functions, with 88 unattempted
+EASY identities remaining and all seven pilot-004 sources preserved.
+
+Exact external WSL command for the latest queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_single_801d8b20_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_single_801d8b20_001 --workers 1 --reuse --resolve-symbols
+```
+
+## EASY family F0607 calibration 001
+
+Four previously unattempted F0607 allocator wrappers were reconstructed:
+`STAGE08:801de3ac`, `STAGE08:801e01bc`, `STAGE0D:801ecfcc`, and
+`STAGE0D:801eeddc`. Target inspection confirms identical signed 16-bit
+coordinate arguments, two saved byte parameters, allocator call, object
+offsets, constants, and 28-instruction boundaries across both overlays.
+
+C89 compatibility passed 4/4 and modern compile/object generation passed 4/4.
+Modern canonical matching was 0/4; each modern result had 21 instructions
+versus the 28-instruction target because GCC 12.4 omits the historical
+short-argument sign-extension sequence and chooses different saved-register
+allocation. This is not historical mismatch evidence, and no family member
+was discarded.
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_family_0607_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0607_001 --workers 4 --reuse --resolve-symbols
+```
+
+The completed external audit covered all 16 profile objects (four functions
+across four profiles). Every profile report was complete with 4/4
+compile-ready rows, zero compile failures, zero object failures, and zero
+profile failures. No strict raw match was found. Independent auditing found
+zero SHA-256 failures and zero duplicate object references, but sixteen
+unresolved relocation fields and twelve identity/boundary failures; therefore
+no member is promoted. The four readable C sources remain deferred as
+historical compiler/register-allocation-sensitive candidates, and the ledger
+remains at 368 unique verified functions.
+
+## EASY family F0299 calibration 001
+
+Two previously unattempted F0299 cleanup/state-transition siblings were added:
+`overlay:STAGE03:801e3258` and `overlay:STAGE0D:801de998`. Their target
+assembly is identical: 24-byte frame, two helper calls, a signed high-bit
+comparison, three byte resets, and a 25-instruction boundary.
+
+C89 compatibility passed 2/2 and modern compile/object generation passed 2/2.
+Modern canonical matching was 0/2; GCC 12.4 folds the explicit high-bit mask
+comparison into XOR/`bltz` and tail-call optimizes the reset-path helper. These
+are modern backend differences, not historical mismatch classifications.
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_family_0299_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0299_001 --workers 2 --reuse --resolve-symbols
+```
+
+The first assembly-guided correction split the zero-value path from the
+signed high-bit comparison so the historical compiler could introduce the
+mask after the early branch. C89 compatibility and modern compilation passed
+2/2. The isolated historical queue completed all four profiles with 2/2
+compile-ready rows per profile, zero compile failures, zero object failures,
+and zero profile failures, but produced zero strict raw matches. Independent
+auditing found eight compiled objects, zero duplicate references, zero
+SHA-256 failures, eight relocation-resolution failures, and eighteen
+unresolved relocation fields; no identity passed the strict promotion policy.
+Both family members remain readable C and are deferred as compiler/backend or
+relocation-sensitive nonmatches. The ledger remains at 368 unique verified
+functions.
+
+Exact external WSL command for this correction queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_family_0299_001_correction_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0299_001_correction_001 --workers 2 --reuse --resolve-symbols
+```
+
+## EASY single candidate STAGE02:801ddbec
+
+The STAGE02 initializer/dispatcher `overlay:STAGE02:801ddbec` was
+reconstructed with the evidence-backed masked byte selector and overlay-local
+direct dispatch table. C89 and modern compile/object checks passed. All four
+historical profiles completed one compile-ready row, but no strict match was
+found. Independent auditing found valid identity and ELF boundaries for all
+four objects, zero SHA-256 failures, zero unresolved relocations, and no
+duplicate references; the mismatch is generated-code-only and remains
+deferred.
+
+The latest dynamic inventory reports 370 verified, 576 EASY, 3,588
+NEEDS_RESEARCH, and 196 UNVERIFIABLE eligible functions, with 87 unattempted
+EASY identities remaining and all seven pilot-004 sources preserved.
+
+Exact external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_single_801ddbec_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_single_801ddbec_001 --workers 1 --reuse --resolve-symbols
+```
+
+## EASY campaign continuation: 801de7ec, 801e7e2c, and F0550
+
+The dynamic EASY campaign audited the prepared STAGE01 `801de7ec` and STAGE03
+`801e7e2c` candidates, followed by the two structural F0550 siblings
+`overlay:STAGE07:801dd834` and `overlay:STAGE0D:801f37ec`. Each queue passed
+the C89 compatibility preflight and completed all four historical profiles;
+there were no compile failures, object failures, unresolved relocations, or
+SHA-256 failures. None produced a strict raw match, so the ledger remains at
+370 unique verified identities. The inventory refresh after these audits is
+572 EASY, 3,592 NEEDS_RESEARCH, and 196 UNVERIFIABLE, with 83 prioritized
+EASY queue entries. The seven pending pilot-004 sources remain preserved.
+
+The F0550 historical 2.7.2 output was a useful near match. The first source
+variant inverted the branch and used an `addiu` literal where the target used
+`bne` and `ori`; a separate correction queue changed the condition to `>=`
+and tested the unsigned literal. The branch corrected, but the literal still
+emitted `addiu`, so the correction is deferred and is not promoted to the
+pattern library. A second 801f7aac dispatch-ABI correction also remained
+nonmatching across all profiles; both corrections are retained as readable C
+evidence only.
+
+Exact external WSL command for the latest bounded correction queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_single_801f7aac_001_correction_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_single_801f7aac_001_correction_001 --workers 1 --reuse --resolve-symbols
+```
+
+The next EASY candidate is `overlay:STAGE0D:801e70a0`. Its initial readable C
+model and one explicit-selector ordering variant both pass C89 compatibility
+but remain modern nonmatches at 23 instructions versus the 25-instruction
+target. The source evidence is retained without historical promotion; the
+latest variant leaves the candidate in the bounded external queue below.
+The dynamic inventory remains 370 verified, 571 EASY, 3,593 NEEDS_RESEARCH,
+and 196 UNVERIFIABLE, with 81 prioritized EASY entries and no duplicate
+verified identities.
+
+Exact next external WSL command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_single_801e70a0_001_correction_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_single_801e70a0_001_correction_001 --workers 1 --reuse --resolve-symbols
+```
+
+## EASY near-match continuation: 801e70a0, 801d892c, and 801d95c8
+
+The 801e70a0 correction reached the target 25-instruction boundary under
+GCC 2.7.2 and all four historical profiles completed successfully. Its only
+raw difference was target `ori v0,zero,6` versus candidate `addiu v0,zero,6`;
+the independent audit found zero SHA failures, zero unresolved relocations,
+and no strict match. The candidate remains deferred as a literal-selection
+backend blocker.
+
+The next 801d892c state-transition candidate and its unsigned-parameter
+correction both compiled in all profiles. The original historical output was
+25 instructions with the correct field and dispatch flow; the correction did
+not change the `addiu` encoding of helper argument `0x40`, so the family is
+deferred. The ledger remains at 370 unique identities.
+
+The 801d95c8 four-iteration initializer likewise completed all four profiles.
+GCC 2.7.2 produced the correct 26-instruction frame and loop shape, with two
+isolated differences (`slti` versus target `sltiu`, and `addiu` versus target
+`ori`). Its unsigned-index/state correction did not recover the target shape;
+both readable variants remain deferred. No correction pattern was promoted.
+
+Current dynamic inventory: 370 verified, 568 EASY, 3,596 NEEDS_RESEARCH, and
+196 UNVERIFIABLE; 79 prioritized EASY entries remain. The next prioritized
+identity is `overlay:STAGE04:801e0df8`. All seven pilot-004 sources remain
+preserved and the verified ledger has zero duplicate identities.
+
+Exact external WSL command for the latest audited correction queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_single_801d95c8_001_correction_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_single_801d95c8_001_correction_001 --workers 1 --reuse --resolve-symbols
+```
+
+## EASY campaign continuation: 801e0df8 and 801e38c0
+
+The 801e0df8 object-allocation candidate was tested with an all-integer source,
+typed byte/halfword parameters, and a pointer-result correction. The typed
+variant is the strongest: it reaches the target 26-instruction count under
+GCC 2.7.2 and leaves only two literal opcode differences, target `ori` versus
+candidate `addiu`, at the writes of `1` and `0x2a`. The pointer-result variant
+regresses modern code generation to 23 instructions and changes saved-register
+order. All variants remain readable C and are deferred; no correction pattern
+was promoted and no ledger identity was added.
+
+The next dynamic EASY entry, `overlay:STAGE06:801e38c0`, was reconstructed as
+a readable object-state helper using the verified object offsets, the resident
+`FUN_80107bf4` call, and the `DAT_8015e23c`/`DAT_8015e24a` global evidence. The
+base source reaches 26 modern instructions but hoists global-address setup and
+does not reproduce the target register schedule. A pointer-parameter correction
+also remains a 25-instruction modern nonmatch. Both queues pass the C89
+compatibility preflight and remain pending for external historical verification.
+
+The local historical runner reports `host runtime blocked` and preserves its
+queue; this is an infrastructure blocker, not a source mismatch. Therefore no
+historical result was imported or promoted in this turn. The refreshed dynamic
+inventory is 370 verified, 567 EASY, 3,597 NEEDS_RESEARCH, and 196
+UNVERIFIABLE, with 77 prioritized EASY entries. The ledger still has zero
+duplicate identities, and all seven pilot-004 sources remain preserved.
+
+The strongest next external WSL command is the typed 801e0df8 near-match queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_single_801e0df8_001_correction_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_single_801e0df8_001_correction_001 --workers 1 --reuse --resolve-symbols
+```
+
+After that result is returned, audit its objects independently before importing
+any strict match; the 801e38c0 correction queue is the subsequent bounded queue.
+
+## EASY campaign audit: 801e0df8 and movement pilot 801f7dbc
+
+The external `easy_campaign_single_801e0df8_001_correction_001` result was
+independently audited. All four compiler-profile objects were present for the
+queued `overlay:STAGE04:801e0df8` identity and had matching 26-instruction
+target/profile boundaries. The independent identity/boundary flag passed for
+GCC 2.7.2 and failed for the other three profiles, so those three are not
+boundary-qualified matches. SHA-256 checks passed for all four objects, all
+reported relocations were supported and resolved, and GCC 2.7.2 was closest at
+two raw mismatching words; the other profiles had larger
+instruction/scheduling differences. There were zero strict raw matches, zero
+SHA failures, zero relocation failures, and zero unresolved relocations. The
+ledger reconciliation therefore added zero rows and remains at 370 unique
+identities with no duplicates. This candidate is deferred as a compiler/codegen
+near match and is not promoted to a reusable correction pattern.
+
+The next EASY movement candidate is `overlay:STAGE0D:801f7dbc`, which uses the
+independently verified resident movement helper `FUN_80104c34` and explicit
+object/partner offsets. Its first readable C source is a 23-instruction modern
+nonmatch caused by saved-register order and helper scheduling. A pointer and
+comparison-order correction remains a 23-instruction modern nonmatch; both
+sources pass C89 compatibility and remain readable C. The correction queue is
+bounded to this one identity and has not been historically run yet.
+
+The refreshed dynamic inventory is 370 verified, 567 EASY, 3,597
+NEEDS_RESEARCH, and 196 UNVERIFIABLE, with 76 prioritized EASY entries. The
+seven pilot-004 sources and all verified implementations remain preserved.
+
+Exact external WSL command for the strongest next movement correction queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_single_801f7dbc_001_correction_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_single_801f7dbc_001_correction_001 --workers 1 --reuse --resolve-symbols
+```
+
+The next allocator sibling, `overlay:STAGE06:801e146c`, is also prepared as a
+single-source queue. Its readable C reproduces the verified allocator call,
+byte tags, halfword coordinate copies, and back-pointer store. Modern GCC emits
+24 instructions versus the target's 26; the remaining differences are the
+target's saved-register order, explicit `move v1,v0`, and historical `ori`
+literal selection. No source-level correction was forced because this is a
+historical-profile scheduling/register-allocation experiment rather than a
+proven C-type correction.
+
+The dynamic inventory remains 370 verified, 567 EASY, 3,597 NEEDS_RESEARCH, and
+196 UNVERIFIABLE, with 75 prioritized EASY entries and no duplicate verified
+identities.
+
+Exact external WSL command for the next allocator-sibling queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_single_801e146c_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_single_801e146c_001 --workers 1 --reuse --resolve-symbols
+```
+
+The DEMO pool-sweep candidate `overlay:DEMO:801d9660` was then prepared from
+the exact 0x801cf848 base, 0x2000 bound, 0x40 stride, and verified cleanup
+helper. The base readable C produced 24 modern instructions; a correction with
+a relocatable pool symbol and explicit initial/loop tests produced 25 of the
+target 26 instructions. Its remaining differences are register/save ordering,
+loop-bound scheduling, and the target's delay-slot layout. No further source
+variant is justified without historical evidence, so the correction remains a
+single bounded queue.
+
+Current dynamic inventory: 370 verified, 567 EASY, 3,597 NEEDS_RESEARCH, and
+196 UNVERIFIABLE; 74 prioritized EASY entries remain. No verified identities
+were duplicated and pilot-004 remains intact.
+
+The strongest pending external queue remains the allocator sibling above; the
+DEMO sweep correction is queued separately at
+`historical_verification_queue_easy_campaign_single_801d9660_001_correction_001.csv`.
+
+The existing readable reconstruction for `overlay:STAGE04:801db2c8` was
+promoted into a first bounded queue without rewriting its source. It uses the
+two historically verified anchors `FUN_801056f4` and `FUN_80105864`, copies the
+source coordinates, and applies the target's `0x180000` offset. Modern GCC
+produces 22 instructions versus the target's 26. A typed pointer-return
+correction did not improve the result, so no additional source-level retry is
+currently justified.
+
+Current dynamic inventory: 370 verified, 567 EASY, 3,597 NEEDS_RESEARCH, and
+196 UNVERIFIABLE; 73 prioritized EASY entries remain. The ledger still has no
+duplicate identities and pilot-004 remains preserved.
+
+Exact external WSL command for the strongest newly prepared object-wrapper
+queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_single_801db2c8_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_single_801db2c8_001 --workers 1 --reuse --resolve-symbols
+```
+
+The dispatch-wrapper sibling `overlay:STAGE01:801d9344` was also tested with a
+typed direct table-indexing source and an early-return correction. Both remain
+readable C and C89-compatible, but modern GCC emits 27 instructions versus the
+target's 26 and places the guarded calls in a different epilogue layout. No
+additional correction was justified without historical output.
+
+Current dynamic inventory: 370 verified, 567 EASY, 3,597 NEEDS_RESEARCH, and
+196 UNVERIFIABLE; 72 prioritized EASY entries remain. The verified ledger has
+zero duplicate identities and all pilot-004 sources remain preserved.
+
+The animation wrapper `overlay:STAGE05:801e53c0` was reconstructed as readable
+C from its linked-record tests: record state byte zero or type `0x1b`, parent
+identity at offset `0x48`, coordinate copies at `0x0c`/`0x10`, and the final
+animation helper call. C89 compatibility passed. Modern GCC preserves the
+branch and field logic but tail-calls the final helper, producing 22 instructions
+without the target's 24-byte frame and regular `jal`; this is retained as a
+historical compiler-behavior experiment, not a forced C workaround.
+
+The current dynamic inventory is 370 verified, 567 EASY, 3,597 NEEDS_RESEARCH,
+and 196 UNVERIFIABLE, with 71 prioritized EASY entries. The ledger remains
+duplicate-free and pilot-004 remains preserved.
+
+Exact external WSL command for the linked-record queue:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_easy_campaign_single_801e53c0_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/easy_campaign_single_801e53c0_001 --workers 1 --reuse --resolve-symbols
+```
+
+## Historical checkpoint: completed EASY queues 801e146c, 801db2c8, and 801e53c0
+
+The three completed external queues were independently audited and reconciled
+without changing the verified ledger. Each queue contained one function and
+four complete compiler-profile rows. All twelve rows reported `nonmatching`;
+none was promoted as a strict match.
+
+| Queue / identity | Profile | Target/candidate instructions | Raw mismatches | Relocations | Boundary identity | SHA-256 | Result |
+| --- | --- | ---: | ---: | ---: | --- | --- | --- |
+| `801e146c` / `overlay:STAGE06:801e146c` | GCC 2.7.2 | 26/26 | 2 | 1/0 unresolved | pass | pass | deferred |
+|  | GCC 2.8.0 | 26/25 | 4 | 1/0 unresolved | fail | pass | deferred |
+|  | GCC 2.8.1 | 26/25 | 4 | 1/0 unresolved | fail | pass | deferred |
+|  | GCC 2.95.2 | 26/25 | 14 | 1/0 unresolved | fail | pass | deferred |
+| `801db2c8` / `overlay:STAGE04:801db2c8` | GCC 2.7.2 | 26/26 | 2 | 2/0 unresolved | pass | pass | deferred |
+|  | GCC 2.8.0 | 26/25 | 4 | 2/0 unresolved | fail | pass | deferred |
+|  | GCC 2.8.1 | 26/25 | 4 | 2/0 unresolved | fail | pass | deferred |
+|  | GCC 2.95.2 | 26/25 | 10 | 2/0 unresolved | fail | pass | deferred |
+| `801e53c0` / `overlay:STAGE05:801e53c0` | GCC 2.7.2 | 26/26 | 2 | 1/0 unresolved | pass | pass | deferred |
+|  | GCC 2.8.0 | 26/26 | 4 | 1/0 unresolved | pass | pass | deferred |
+|  | GCC 2.8.1 | 26/26 | 4 | 1/0 unresolved | pass | pass | deferred |
+|  | GCC 2.95.2 | 26/26 | 6 | 1/0 unresolved | pass | pass | deferred |
+
+The independent audit reports are preserved in each queue's
+`historical_runs/<queue>/independent_sha_boundary_audit.csv`. All twelve rows
+passed independent SHA-256 checks and supported relocation resolution. The
+first two queues had boundary identity failures for GCC 2.8.0, 2.8.1, and
+2.95.2; their GCC 2.7.2 rows passed the identity/boundary check but still had
+raw mismatches. The 801e53c0 queue passed identity/boundary checks for all four
+profiles but still had no raw match.
+
+Recurring discrepancies were recorded as compiler/code-generation evidence:
+801e146c and 801db2c8 show target `ori` literals where candidates emit
+`addiu`, with later profile-specific epilogue/register differences. 801e53c0
+shows the same literal-selection difference plus a branch/control-flow
+difference; GCC 2.95.2 additionally changes record-pointer register allocation
+and epilogue scheduling. Calling-convention and delay-slot classifications
+were otherwise reported as matching across the rows.
+
+Each ledger reconciliation recorded zero new rows, zero duplicate audit
+identities, zero duplicate existing rows, and 370 ledger rows afterward. The
+refreshed dynamic inventory is 370 verified, 564 EASY, 3,600 NEEDS_RESEARCH,
+and 196 UNVERIFIABLE, with 71 prioritized EASY entries. The three audited
+nonmatches are deferred. No new reconstruction campaign or candidate queue was
+started in this checkpoint; all seven pilot-004 candidates and prior research
+artifacts remain preserved.

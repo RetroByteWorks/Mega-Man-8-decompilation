@@ -1,0 +1,358 @@
+{
+  "queue": "analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_006.csv",
+  "candidate_count": 100,
+  "verified_excluded": 22,
+  "nonmatching_candidate_count": 78,
+  "label_counts_multi_label": {
+    "compiler-configuration-difference": 78,
+    "control-flow-difference": 36,
+    "incorrect-constants-or-call-targets": 76,
+    "incorrect-function-signatures-or-types": 54,
+    "register-allocation-and-scheduling": 66,
+    "relocation-resolution-limitation": 16,
+    "structure-layout-discrepancy": 26
+  },
+  "priority_counts": {
+    "defer": 63,
+    "high-confidence-constant-correction": 8,
+    "high-confidence-constant-family": 7
+  },
+  "family_label_counts": {
+    "F0018": {
+      "compiler-configuration-difference": 5,
+      "incorrect-constants-or-call-targets": 5,
+      "incorrect-function-signatures-or-types": 5,
+      "relocation-resolution-limitation": 5
+    },
+    "F0036": {
+      "compiler-configuration-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "register-allocation-and-scheduling": 2
+    },
+    "F0124": {
+      "compiler-configuration-difference": 2,
+      "control-flow-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "register-allocation-and-scheduling": 2
+    },
+    "F0154": {
+      "compiler-configuration-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "incorrect-function-signatures-or-types": 2,
+      "register-allocation-and-scheduling": 2
+    },
+    "F0181": {
+      "compiler-configuration-difference": 2,
+      "control-flow-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "incorrect-function-signatures-or-types": 2,
+      "register-allocation-and-scheduling": 2
+    },
+    "F0187": {
+      "compiler-configuration-difference": 8,
+      "control-flow-difference": 8,
+      "incorrect-constants-or-call-targets": 8,
+      "register-allocation-and-scheduling": 8,
+      "relocation-resolution-limitation": 8,
+      "structure-layout-discrepancy": 8
+    },
+    "F0248": {
+      "compiler-configuration-difference": 2,
+      "control-flow-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "incorrect-function-signatures-or-types": 2
+    },
+    "F0249": {
+      "compiler-configuration-difference": 2,
+      "incorrect-constants-or-call-targets": 2
+    },
+    "F0296": {
+      "compiler-configuration-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "incorrect-function-signatures-or-types": 2,
+      "register-allocation-and-scheduling": 2
+    },
+    "F0331": {
+      "compiler-configuration-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "incorrect-function-signatures-or-types": 2,
+      "register-allocation-and-scheduling": 2,
+      "structure-layout-discrepancy": 2
+    },
+    "F0488": {
+      "compiler-configuration-difference": 2,
+      "control-flow-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "incorrect-function-signatures-or-types": 2,
+      "register-allocation-and-scheduling": 2,
+      "structure-layout-discrepancy": 2
+    },
+    "F0544": {
+      "compiler-configuration-difference": 2,
+      "control-flow-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "register-allocation-and-scheduling": 2
+    },
+    "F0561": {
+      "compiler-configuration-difference": 2,
+      "control-flow-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "register-allocation-and-scheduling": 2
+    },
+    "F0610": {
+      "compiler-configuration-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "incorrect-function-signatures-or-types": 2,
+      "register-allocation-and-scheduling": 2
+    },
+    "F0616": {
+      "compiler-configuration-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "incorrect-function-signatures-or-types": 2,
+      "register-allocation-and-scheduling": 2
+    },
+    "F0645": {
+      "compiler-configuration-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "register-allocation-and-scheduling": 2
+    },
+    "F0654": {
+      "compiler-configuration-difference": 2,
+      "control-flow-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "incorrect-function-signatures-or-types": 2,
+      "register-allocation-and-scheduling": 2,
+      "structure-layout-discrepancy": 2
+    },
+    "F_ENGINE_0e8c6109": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_12ecf8ee": {
+      "compiler-configuration-difference": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "structure-layout-discrepancy": 1
+    },
+    "F_ENGINE_1e4e8a59": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1,
+      "structure-layout-discrepancy": 1
+    },
+    "F_ENGINE_27defb77": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_2ce2420a": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "register-allocation-and-scheduling": 1,
+      "relocation-resolution-limitation": 1,
+      "structure-layout-discrepancy": 1
+    },
+    "F_ENGINE_2e651490": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_384b0054": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_3967b90c": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1,
+      "relocation-resolution-limitation": 1,
+      "structure-layout-discrepancy": 1
+    },
+    "F_ENGINE_61cbdfb9": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_6235df7c": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1,
+      "relocation-resolution-limitation": 1
+    },
+    "F_ENGINE_6679bc62": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_6d2c020f": {
+      "compiler-configuration-difference": 2,
+      "incorrect-constants-or-call-targets": 2,
+      "incorrect-function-signatures-or-types": 2,
+      "register-allocation-and-scheduling": 2
+    },
+    "F_ENGINE_757d2df1": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1,
+      "structure-layout-discrepancy": 1
+    },
+    "F_ENGINE_79998f8b": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_811a5089": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_82604eb0": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "structure-layout-discrepancy": 1
+    },
+    "F_ENGINE_93e6e4de": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1,
+      "structure-layout-discrepancy": 1
+    },
+    "F_ENGINE_94833beb": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1,
+      "structure-layout-discrepancy": 1
+    },
+    "F_ENGINE_9a82de12": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1,
+      "structure-layout-discrepancy": 1
+    },
+    "F_ENGINE_a64e817a": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_a7c83f95": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_ba50d3cc": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1,
+      "structure-layout-discrepancy": 1
+    },
+    "F_ENGINE_bb705e4e": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_c294b66f": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_cb4f9071": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1,
+      "structure-layout-discrepancy": 1
+    },
+    "F_ENGINE_cbff084e": {
+      "compiler-configuration-difference": 1,
+      "incorrect-function-signatures-or-types": 1
+    },
+    "F_ENGINE_d147c93e": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_d5d92e7a": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_d76f30cc": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_e621bed4": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_eb53f131": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_ec2aeda1": {
+      "compiler-configuration-difference": 1,
+      "control-flow-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    },
+    "F_ENGINE_eef6c879": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1,
+      "structure-layout-discrepancy": 1
+    },
+    "F_ENGINE_f75ddeda": {
+      "compiler-configuration-difference": 1,
+      "incorrect-constants-or-call-targets": 1,
+      "incorrect-function-signatures-or-types": 1,
+      "register-allocation-and-scheduling": 1
+    }
+  },
+  "interpretation": {
+    "stack_frame_match": "not used; target stack metadata is unavailable for this queue",
+    "labels": "multi-label evidence triage, not an exact-match decision",
+    "relocations": "relocation-resolution-limitation never promotes a candidate",
+    "compiler_configuration": "profile variation is retained as a compiler/backend signal"
+  }
+}

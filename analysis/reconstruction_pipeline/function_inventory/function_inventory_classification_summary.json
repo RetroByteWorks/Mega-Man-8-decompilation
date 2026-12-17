@@ -1,0 +1,35 @@
+{
+  "category_counts": {
+    "EASY": 564,
+    "NEEDS_RESEARCH": 3600,
+    "UNVERIFIABLE": 196
+  },
+  "dynamic_inputs": [
+    "analysis/reconstruction_pipeline/function_complexity.csv",
+    "analysis/overlay_comparison/function_fingerprints.csv",
+    "analysis/overlay_comparison/function_families.csv",
+    "analysis/reconstruction_pipeline/ledger/historical_verified_functions.csv",
+    "analysis/reconstruction_pipeline/historical_verification_queue_*.csv",
+    "analysis/reconstruction_pipeline/*manifest.csv"
+  ],
+  "eligible_inventory_count": 4360,
+  "excluded_artifact_count": 1004,
+  "excluded_category_counts": {
+    "bios_wrapper": 43,
+    "compiler_runtime": 4,
+    "malformed_noncode": 1,
+    "ram_noncode": 8,
+    "sony_psyq_sdk": 779,
+    "startup": 4,
+    "synthetic_gte": 153,
+    "unidentified_sdk_internal": 12
+  },
+  "overlay_eligible_count": 3905,
+  "pending_pilot_004_preserved": 7,
+  "priority_easy_queue_count": 71,
+  "resident_eligible_count": 455,
+  "schema": 1,
+  "verified_ledger_count": 370,
+  "verified_ledger_duplicate_identity_count": 0,
+  "verified_ledger_inventory_reconciled_count": 370
+}

@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE03:801e7e2c,STAGE03,0x801e7e2c,overlay,reconstruction/manual_candidates/easy_campaign_single_801e7e2c_001/overlay__STAGE03__801e7e2c.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction,priority EASY; direct dispatch and byte countdown/reset,pending,pending,pending

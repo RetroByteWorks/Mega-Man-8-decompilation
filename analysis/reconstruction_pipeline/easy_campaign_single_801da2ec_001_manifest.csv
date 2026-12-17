@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE08:801da2ec,STAGE08,0x801da2ec,overlay,reconstruction/manual_candidates/easy_campaign_single_801da2ec_001/overlay__STAGE08__801da2ec.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction,priority EASY; 25 instructions; known helper calls and pointer constants,pending,pending,pending

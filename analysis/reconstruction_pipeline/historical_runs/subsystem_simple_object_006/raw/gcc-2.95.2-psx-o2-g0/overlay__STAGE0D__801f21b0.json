@@ -1,0 +1,83 @@
+{
+  "address": "0x801f21b0",
+  "candidate_sha256": "08f0c9abcd2cce70b90e48c71635c1fa949c4ca6786690fe9f67fd095a468aa7",
+  "instruction_count": 18,
+  "mismatch_count": 4,
+  "mismatches": [
+    {
+      "candidate": "0x8603002e",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8603002e",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x8602002e"
+    },
+    {
+      "candidate": "0x04610003",
+      "mask": "0xffffffff",
+      "object_candidate": "0x04610003",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x04410003"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 60,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bd0018",
+      "offset": 64,
+      "resolved": false,
+      "target": "0x03e00008"
+    }
+  ],
+  "module": "STAGE0D",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_006/build/gcc-2.95.2-psx-o2-g0/overlay__STAGE0D__801f21b0/overlay__STAGE0D__801f21b0.o",
+  "relocation_count": 3,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 12,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801049c0",
+      "section": ".rel.text",
+      "symbol": "FUN_801049c0",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 36,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801f2d9c",
+      "section": ".rel.text",
+      "symbol": "FUN_801f2d9c",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 44,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801f2dac",
+      "section": ".rel.text",
+      "symbol": "FUN_801f2dac",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 3,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "859ac645dec1422e66ca68977c0ad7feb39348517b865389fe05172123c6f882",
+  "unresolved_relocation_count": 0
+}

@@ -1,0 +1,13 @@
+/* Assembly-guided manual reconstruction; field-level C translation of the target routine. */
+#include "mm8_engine_routine_types.h"
+extern int FUN_80105864();
+extern int FUN_801eeb6c();
+void FUN_801eeafc(int param_1)
+
+{
+  if (*(short *)(param_1 + 0x2e) < 0) {
+    FUN_801eeb6c(param_1,1);
+    FUN_80105864(param_1);
+  }
+  return;
+}

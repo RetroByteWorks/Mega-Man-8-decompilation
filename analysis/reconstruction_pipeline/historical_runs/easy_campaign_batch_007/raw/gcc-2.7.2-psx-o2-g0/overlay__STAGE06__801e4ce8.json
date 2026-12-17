@@ -1,0 +1,156 @@
+{
+  "address": "0x801e4ce8",
+  "candidate_sha256": "b31419736d4a6b766c997f31f9a89ce879aa8fe99ed37bfae4b1b9f471c4a554",
+  "instruction_count": 20,
+  "mismatch_count": 9,
+  "mismatches": [
+    {
+      "candidate": "0x3c02801b",
+      "mask": "0xffffffff",
+      "object_candidate": "0x3c020000",
+      "offset": 0,
+      "resolved": true,
+      "target": "0x27bdffe8"
+    },
+    {
+      "candidate": "0x8c422988",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8c420000",
+      "offset": 4,
+      "resolved": true,
+      "target": "0xafb00010"
+    },
+    {
+      "candidate": "0x27bdffe8",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bdffe8",
+      "offset": 8,
+      "resolved": false,
+      "target": "0x00808021"
+    },
+    {
+      "candidate": "0xafb00010",
+      "mask": "0xffffffff",
+      "object_candidate": "0xafb00010",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x3c02801b"
+    },
+    {
+      "candidate": "0x00808021",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00808021",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x94422988"
+    },
+    {
+      "candidate": "0x0c000000",
+      "mask": "0x03ffffff",
+      "object_candidate": "0x0c000000",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x0c041270"
+    },
+    {
+      "candidate": "0x8c632988",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8c630000",
+      "offset": 36,
+      "resolved": true,
+      "target": "0x84632988"
+    },
+    {
+      "candidate": "0x24020ed0",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020ed0",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x34020ed0"
+    },
+    {
+      "candidate": "0x0c000000",
+      "mask": "0x03ffffff",
+      "object_candidate": "0x0c000000",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x0c041619"
+    }
+  ],
+  "module": "STAGE06",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_007/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE06__801e4ce8/overlay__STAGE06__801e4ce8.o",
+  "relocation_count": 6,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 0,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801b2988",
+      "section": ".rel.text",
+      "symbol": "DAT_801b2988",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 4,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801b2988",
+      "section": ".rel.text",
+      "symbol": "DAT_801b2988",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 24,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "func_0x801049c0",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 32,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801b2988",
+      "section": ".rel.text",
+      "symbol": "DAT_801b2988",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 36,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801b2988",
+      "section": ".rel.text",
+      "symbol": "DAT_801b2988",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 52,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "func_0x80105864",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 4,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "d2a6e0f7e0277b6c9790f677f7039192142f6e759df83af1970e3854b26b6934",
+  "unresolved_relocation_count": 2
+}

@@ -1,0 +1,112 @@
+{
+  "address": "0x801de2c4",
+  "candidate_sha256": "9734064ea37908a4b0f60d906035b5472a781f4a93861207cfa7ffec86830079",
+  "instruction_count": 17,
+  "mismatch_count": 9,
+  "mismatches": [
+    {
+      "candidate": "0x14400005",
+      "mask": "0xffffffff",
+      "object_candidate": "0x14400005",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x10400006"
+    },
+    {
+      "candidate": "0x244200ff",
+      "mask": "0xffffffff",
+      "object_candidate": "0x244200ff",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x00000000"
+    },
+    {
+      "candidate": "0x0c077d43",
+      "mask": "0xffffffff",
+      "object_candidate": "0x0c000000",
+      "offset": 24,
+      "resolved": true,
+      "target": "0x90820050"
+    },
+    {
+      "candidate": "0x0800000b",
+      "mask": "0x03ffffff",
+      "object_candidate": "0x0800000b",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x2442ffff"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x080778be"
+    },
+    {
+      "candidate": "0x8fbf0010",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8fbf0010",
+      "offset": 44,
+      "resolved": false,
+      "target": "0x0c077d43"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x8fbf0010"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 60,
+      "resolved": false,
+      "target": "0x03e00008"
+    },
+    {
+      "candidate": "0xa0000014",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa0000014",
+      "offset": 64,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE0A",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_003/build/gcc-2.8.0-psx-o2-g0/overlay__STAGE0A__801de2c4/overlay__STAGE0A__801de2c4.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 24,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801df50c",
+      "section": ".rel.text",
+      "symbol": "FUN_801df50c",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 32,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    }
+  ],
+  "resolved_relocation_count": 1,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "d90bb7207415f7aebca8b384dd3060703102f6202ff0c0e4d37f89cd8bc4923e",
+  "unresolved_relocation_count": 0
+}

@@ -1,0 +1,33 @@
+{
+  "audit": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_004/independent_sha_boundary_audit.csv",
+  "audit_rows": 80,
+  "deferred_nonmatching_function_keys": [
+    "main:MAIN:80107204",
+    "main:MAIN:8012a5b4",
+    "main:MAIN:8012ad70",
+    "main:MAIN:80134878",
+    "overlay:STAGE01:801e5908",
+    "overlay:STAGE02:801e47b4",
+    "overlay:STAGE03:801df90c",
+    "overlay:STAGE03:801e3794",
+    "overlay:STAGE03:801e8180",
+    "overlay:STAGE04:801e0fd8",
+    "overlay:STAGE05:801e62a8",
+    "overlay:STAGE0A:801de858",
+    "overlay:STAGE0A:801dee44",
+    "overlay:STAGE0B:801dac78",
+    "overlay:STAGE0B:801e1740",
+    "overlay:STAGE0D:801deed4",
+    "overlay:STAGE0D:801f4f50",
+    "overlay:STAGE0D:801f76fc"
+  ],
+  "duplicate_audit_identities": [],
+  "duplicate_existing_rows": [],
+  "ledger_rows_after": 342,
+  "new_ledger_rows": 2,
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_004",
+  "schema": 1,
+  "strict_audited_rows": 2,
+  "strict_function_count": 2,
+  "strict_policy": "identity/boundary, independent SHA-256, supported resolved relocations, and zero unresolved relocations required"
+}

@@ -1,0 +1,24 @@
+{
+  "batch": "subsystem_simple_object_006",
+  "manifest_rows": 100,
+  "unique_module_address_identities": 100,
+  "verified_ledger_overlap": 0,
+  "preexisting_candidate_source_overlap": 0,
+  "missing_target_assembly_boundaries": 0,
+  "missing_candidate_sources": 0,
+  "target_boundaries_present": 100,
+  "compile_failures": 0,
+  "object_failures": 0,
+  "raw_status_counts": {
+    "nonmatching": 100
+  },
+  "raw_mismatch_words": 1234,
+  "resolved_relocation_fields": 209,
+  "unresolved_relocations": 0,
+  "historical_verified_added": 0,
+  "notes": [
+    "Module identity is retained for every overlay address.",
+    "Target assembly paths and instruction boundaries were checked independently of candidate status.",
+    "Strict raw comparison remains nonmatching for every candidate; no source is promoted."
+  ]
+}

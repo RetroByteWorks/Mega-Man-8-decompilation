@@ -1,0 +1,33 @@
+{
+  "families": {
+    "early-return-control-flow": [
+      "overlay:STAGE04:801e0f80"
+    ],
+    "table-index-scale": [
+      "overlay:STAGE03:801e1e18",
+      "overlay:STAGE04:801df950",
+      "overlay:STAGE04:801dfbf0",
+      "overlay:STAGE0D:801dd558"
+    ],
+    "unsigned-constant-materialization": [
+      "overlay:STAGE07:801da440",
+      "overlay:STAGE0C:801dd378",
+      "overlay:STAGE03:801e584c",
+      "overlay:STAGE0B:801e52dc",
+      "overlay:STAGE01:801e0df0",
+      "overlay:STAGE0D:801daf30"
+    ],
+    "unsigned-state-and-constant-materialization": [
+      "overlay:STAGE05:801e1698",
+      "overlay:STAGE0D:801ef934",
+      "overlay:STAGE0C:801e99e0",
+      "overlay:STAGE0B:801e279c",
+      "overlay:STAGE0B:801e3158",
+      "overlay:STAGE08:801de1b0",
+      "overlay:STAGE0D:801ecdd0",
+      "overlay:STAGE07:801dea48",
+      "overlay:STAGE07:801deb0c"
+    ]
+  },
+  "independent_verification_required": true
+}

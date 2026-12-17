@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE01:801d9344,STAGE01,0x801d9344,overlay,reconstruction/manual_candidates/easy_campaign_single_801d9344_001/overlay__STAGE01__801d9344.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction,dispatch-wrapper sibling with verified movement helper and state-3 guard,pending,pending,pending

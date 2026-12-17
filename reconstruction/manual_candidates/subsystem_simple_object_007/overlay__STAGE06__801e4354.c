@@ -1,0 +1,23 @@
+/* Assembly-guided manual reconstruction; subsystem-simple-object-007.
+ * Identity: overlay:STAGE06:0x801e4354.
+ * Evidence: object_management; resident target 80105864 FUN_80105864.
+ * The target assembly and structure offsets were independently reviewed. */
+#include "mm8_simple_object_007_types.h"
+
+extern int FUN_80105864();
+
+void FUN_801e4354(int param_1)
+
+{
+  int iVar1;
+  
+  iVar1 = *(int *)(param_1 + 0x38);
+  (*(code *)(&PTR_FUN_801e5c70)[*(byte *)(param_1 + 1)])();
+  *(u16 *)(param_1 + 0xe) = *(u16 *)(iVar1 + 0xe);
+  *(u16 *)(param_1 + 0x12) = *(u16 *)(iVar1 + 0x12);
+  if ((*(char *)(iVar1 + 1) == '\x04') || (*(char *)(iVar1 + 0x5b) != '\0')) {
+    FUN_80105864(param_1);
+  }
+  return;
+}
+

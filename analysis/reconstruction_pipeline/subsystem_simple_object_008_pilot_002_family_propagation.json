@@ -1,0 +1,26 @@
+{
+  "families": {
+    "table-index-scale": [
+      "overlay:STAGE0D:801d9430",
+      "overlay:STAGE0D:801d96dc",
+      "overlay:STAGE0D:801d98a4",
+      "overlay:STAGE0D:801da070",
+      "overlay:STAGE0D:801da39c",
+      "overlay:STAGE0D:801da914",
+      "overlay:STAGE00:801dfe58",
+      "overlay:STAGE01:801dc984",
+      "overlay:STAGE03:801d9138",
+      "overlay:STAGE0A:801daae8",
+      "overlay:STAGE02:801dda0c",
+      "overlay:STAGE06:801e49b0",
+      "overlay:STAGE06:801e4354",
+      "overlay:STAGE00:801da65c",
+      "overlay:STAGE00:801da9b0",
+      "overlay:STAGE03:801e7ae4",
+      "overlay:STAGE03:801db864",
+      "overlay:STAGE06:801e130c"
+    ]
+  },
+  "independent_verification_required": true,
+  "source_correction": "Replace typed Ghidra function-pointer indexing with direct PTR_FUN/PTR_LAB table indexing."
+}

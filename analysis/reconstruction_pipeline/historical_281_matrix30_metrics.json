@@ -1,0 +1,17 @@
+{
+  "compile_reused": 0,
+  "compile_work_seconds": 1.895617,
+  "elapsed_seconds": 13.679543,
+  "functions": 30,
+  "functions_per_second": 2.193056,
+  "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_matrix_manifest.csv",
+  "object_work_seconds": 1.388246,
+  "profile_id": "gcc-2.8.1-psx-o2-g0",
+  "resolve_symbols": false,
+  "reuse_enabled": false,
+  "status": {
+    "matching": 5,
+    "nonmatching": 25
+  },
+  "workers": 1
+}

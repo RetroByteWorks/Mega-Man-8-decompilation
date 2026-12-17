@@ -1,0 +1,42 @@
+{
+  "profiles": [
+    {
+      "assembler": "/usr/bin/mipsel-linux-gnu-as",
+      "assembler_exists": true,
+      "compile": {
+        "command": [
+          "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/.toolchain/compilers/gcc-2.7.2-psx/gcc",
+          "-O2",
+          "-G0",
+          "-S",
+          "-o",
+          "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/toolchain_preflight/gcc-2.7.2-psx-o2-g0/historical_preflight__gcc-2.7.2-psx-o2-g0.s",
+          "/tmp/mm8-historical-stage/gcc-2.7.2-psx-o2-g0/historical_preflight__gcc-2.7.2-psx-o2-g0/historical_preflight__gcc-2.7.2-psx-o2-g0.c"
+        ],
+        "failure_class": "sandbox-runtime-blocked",
+        "log": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/toolchain_preflight/gcc-2.7.2-psx-o2-g0/compile.log",
+        "output_first_line": "",
+        "returncode": -31
+      },
+      "compiler": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/.toolchain/compilers/gcc-2.7.2-psx/gcc",
+      "compiler_exists": true,
+      "maspsx": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/.toolchain/src/maspsx/maspsx.py",
+      "maspsx_exists": true,
+      "profile_id": "gcc-2.7.2-psx-o2-g0",
+      "staged_source": "/tmp/mm8-historical-stage/gcc-2.7.2-psx-o2-g0/historical_preflight__gcc-2.7.2-psx-o2-g0/historical_preflight__gcc-2.7.2-psx-o2-g0.c",
+      "staging_placeholder_free": true,
+      "status": "failed"
+    }
+  ],
+  "relocation_check": {
+    "project_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation",
+    "project_root_exists": true,
+    "project_root_source": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/tools/historical_toolchain_preflight.py",
+    "stage_root_is_external": true
+  },
+  "schema": 1,
+  "smoke_source": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/reconstruction/manual_candidates/subsystem_simple_object_008/overlay__STAGE03__801e3b50.c",
+  "stage_root": "/tmp/mm8-historical-stage",
+  "status": "failed",
+  "tool": "historical_toolchain_preflight"
+}

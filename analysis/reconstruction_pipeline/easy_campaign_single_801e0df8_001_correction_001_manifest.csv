@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE04:801e0df8,STAGE04,0x801e0df8,overlay,reconstruction/manual_candidates/easy_campaign_single_801e0df8_001_correction_001/overlay__STAGE04__801e0df8.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction correction,target field widths imply byte/halfword parameter signature; bounded register-allocation correction,pending,pending,pending

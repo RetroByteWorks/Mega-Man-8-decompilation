@@ -1,0 +1,67 @@
+{
+  "address": "0x801da65c",
+  "candidate_sha256": "4a67deb1185b2bcbb181b00bc5a0a87bd4d214442db570b1815dcdc0acc03518",
+  "instruction_count": 25,
+  "mismatch_count": 2,
+  "mismatches": [
+    {
+      "candidate": "0x00021280",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00021280",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x00021080"
+    },
+    {
+      "candidate": "0x2442fff8",
+      "mask": "0xffffffff",
+      "object_candidate": "0x2442fff8",
+      "offset": 72,
+      "resolved": false,
+      "target": "0x244200f8"
+    }
+  ],
+  "module": "STAGE00",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_007/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE00__801da65c/overlay__STAGE00__801da65c.o",
+  "relocation_count": 3,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 28,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801e270c",
+      "section": ".rel.text",
+      "symbol": "PTR_FUN_801e270c",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 36,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801e270c",
+      "section": ".rel.text",
+      "symbol": "PTR_FUN_801e270c",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 52,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801049c0",
+      "section": ".rel.text",
+      "symbol": "FUN_801049c0",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 3,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "b802633eebe6a1c797cb901d4f65597bc4102906e41499b3928050a61513d1ed",
+  "unresolved_relocation_count": 0
+}

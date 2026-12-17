@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE0D:801f7aac,STAGE0D,0x801f7aac,overlay,reconstruction/manual_candidates/easy_campaign_single_801f7aac_001_correction_001/overlay__STAGE0D__801f7aac.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction correction,prior attempt had 22 instructions; target preserves a0 through 25-instruction typed direct dispatch,pending,pending,pending

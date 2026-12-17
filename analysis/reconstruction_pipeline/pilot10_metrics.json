@@ -1,0 +1,16 @@
+{
+  "compile_reused": 0,
+  "compile_work_seconds": 0.631747,
+  "elapsed_seconds": 2.497457,
+  "functions": 10,
+  "functions_per_second": 4.004072,
+  "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/pilot10_manifest.csv",
+  "object_work_seconds": 0.654154,
+  "profile_id": "modern-gcc-12.4.0",
+  "resolve_symbols": false,
+  "reuse_enabled": false,
+  "status": {
+    "matching": 10
+  },
+  "workers": 1
+}

@@ -1,0 +1,45 @@
+{
+  "address": "0x801e7e94",
+  "candidate_sha256": "717e198da57027c030e41320851d5737fedcb6ec11f2b7bd3984648d9af508bb",
+  "instruction_count": 17,
+  "mismatch_count": 2,
+  "mismatches": [
+    {
+      "candidate": "0x24020046",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020046",
+      "offset": 4,
+      "resolved": false,
+      "target": "0x34030001"
+    },
+    {
+      "candidate": "0x24030001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24030001",
+      "offset": 8,
+      "resolved": false,
+      "target": "0x34020046"
+    }
+  ],
+  "module": "STAGE03",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_003/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE03__801e7e94/overlay__STAGE03__801e7e94.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 44,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801e7ed8",
+      "section": ".rel.text",
+      "symbol": "FUN_801e7ed8",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 1,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "d40a68f3a4c04df151f93865bb5b9aa31e515d3ddca871b371a91053b9f2cc07",
+  "unresolved_relocation_count": 0
+}

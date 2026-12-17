@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+main:MAIN:80127e2c,MAIN,0x80127e2c,main,reconstruction/manual_candidates/easy_campaign_batch_002/main__MAIN__80127e2c.c,assembly-guided-manual-c,,Assembly-guided correction; repaired PTR_DAT symbol normalization,incremental correction for batch-002 historical source compile failure,pending,pending,pending

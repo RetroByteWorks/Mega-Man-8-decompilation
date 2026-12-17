@@ -22,9 +22,18 @@ selected by splat64 0.50.0 (`PyYAML 6.0.3`, rabbitizer 1.16.2, and spimdisasm
 
 The host already supplied MIPS binutils 2.42. No sudo or system package
 installation was performed. Old 32-bit compiler binaries cannot stat files on
-the WSL `/mnt/c` mount, so only candidate C text is staged temporarily in
-`<temporary-input-dir>`; assembly, objects, logs, and comparison reports
-remain under the project-local build tree.
+the WSL `/mnt/c` mount, so only candidate C text and recursively staged quoted
+headers are copied to the real WSL temporary directory
+`${MM8_HISTORICAL_STAGE_ROOT:-/tmp/mm8-historical-stage}`; assembly, objects,
+logs, and comparison reports remain under the project-local build tree. The
+angle-bracket placeholder used by an earlier runner revision was invalid and
+is rejected by the historical preflight.
+
+Before a queue processes any candidate,
+`tools/historical_toolchain_preflight.py` compiles one previously verified
+source through every historical compiler, maspsx profile, and configured
+assembler. A failing preflight stops the queue before candidate rows are
+classified.
 
 ## Matrix results
 

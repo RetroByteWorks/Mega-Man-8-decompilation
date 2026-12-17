@@ -1,0 +1,61 @@
+{
+  "address": "0x8012a5b4",
+  "candidate_sha256": "b10d9015397e31d460d96b5e1c2294c9129fc4021eb7c8338bf51b7db0965ee8",
+  "instruction_count": 18,
+  "mismatch_count": 4,
+  "mismatches": [
+    {
+      "candidate": "0x00002021",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00002021",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x00001021"
+    },
+    {
+      "candidate": "0x38440001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x38440001",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x38420001"
+    },
+    {
+      "candidate": "0x00801021",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00801021",
+      "offset": 60,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bd0018",
+      "offset": 68,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_004_correction_001/build/gcc-2.8.0-psx-o2-g0/main__MAIN__8012a5b4/main__MAIN__8012a5b4.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 36,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x80107204",
+      "section": ".rel.text",
+      "symbol": "FUN_80107204",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 1,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "5df0fd3da54decc464c9a4ab1b8ee346e7ecc1518e8edb60212a1d155b515f27",
+  "unresolved_relocation_count": 0
+}

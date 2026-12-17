@@ -122,6 +122,16 @@ def main() -> int:
     if preflight["status"] != "ready":
         print(f"historical queue not run: host runtime blocked; queue preserved ({queue})")
         return 2
+    toolchain_preflight_path = results_dir / "historical_toolchain_preflight.json"
+    toolchain_preflight = subprocess.run([
+        sys.executable,
+        str(ROOT / "tools" / "historical_toolchain_preflight.py"),
+        "--output", str(toolchain_preflight_path),
+    ], cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    print(toolchain_preflight.stdout, end="")
+    if toolchain_preflight.returncode != 0:
+        print(f"historical queue not run: toolchain preflight failed; queue preserved ({queue})")
+        return 2
 
     run_started = time.perf_counter()
     results_by_profile: dict[str, list[dict[str, str]]] = {}

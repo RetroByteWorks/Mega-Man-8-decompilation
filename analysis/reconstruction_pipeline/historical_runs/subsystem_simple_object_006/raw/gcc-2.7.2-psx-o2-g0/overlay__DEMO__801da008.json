@@ -1,0 +1,86 @@
+{
+  "address": "0x801da008",
+  "candidate_sha256": "f8af3c3b7acfa19e206830076a8f4750eb48c1908059cd375c8df0ccfe95a2f2",
+  "instruction_count": 19,
+  "mismatch_count": 3,
+  "mismatches": [
+    {
+      "candidate": "0x8c42299a",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8c420000",
+      "offset": 28,
+      "resolved": true,
+      "target": "0x9042299a"
+    },
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020001",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0x0800000f",
+      "mask": "0x03ffffff",
+      "object_candidate": "0x0800000f",
+      "offset": 44,
+      "resolved": false,
+      "target": "0x08076811"
+    }
+  ],
+  "module": "DEMO",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_006/build/gcc-2.7.2-psx-o2-g0/overlay__DEMO__801da008/overlay__DEMO__801da008.o",
+  "relocation_count": 4,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 24,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801b299a",
+      "section": ".rel.text",
+      "symbol": "DAT_801b299a",
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 28,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801b299a",
+      "section": ".rel.text",
+      "symbol": "DAT_801b299a",
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 44,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 52,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801049c0",
+      "section": ".rel.text",
+      "symbol": "FUN_801049c0",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 3,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "24188fa6063bbd4c6fbc108e1961132368bba8209b080c4880f712a06b574b05",
+  "unresolved_relocation_count": 0
+}

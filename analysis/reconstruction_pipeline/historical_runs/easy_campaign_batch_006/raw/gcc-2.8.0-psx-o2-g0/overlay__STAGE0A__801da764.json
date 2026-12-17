@@ -1,0 +1,72 @@
+{
+  "address": "0x801da764",
+  "candidate_sha256": "b1737c0973c3106a4ecd906f6a16bc73e9bc9418d009d6a049c33d2c4a0a2731",
+  "instruction_count": 20,
+  "mismatch_count": 4,
+  "mismatches": [
+    {
+      "candidate": "0x0800000e",
+      "mask": "0x03ffffff",
+      "object_candidate": "0x0800000e",
+      "offset": 44,
+      "resolved": false,
+      "target": "0x080769e7"
+    },
+    {
+      "candidate": "0x0c000000",
+      "mask": "0x03ffffff",
+      "object_candidate": "0x0c000000",
+      "offset": 56,
+      "resolved": false,
+      "target": "0x0c041333"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 68,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bd0018",
+      "offset": 76,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE0A",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_006/build/gcc-2.8.0-psx-o2-g0/overlay__STAGE0A__801da764/overlay__STAGE0A__801da764.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 44,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 56,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "func_0x80104ccc",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "858bc6165af735b3aa1f3799f001d99fcb405a57167bc81c902a16f3cfd2dc5d",
+  "unresolved_relocation_count": 1
+}

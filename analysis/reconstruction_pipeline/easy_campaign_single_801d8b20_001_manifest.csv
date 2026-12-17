@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE00:801d8b20,STAGE00,0x801d8b20,overlay,reconstruction/manual_candidates/easy_campaign_single_801d8b20_001/overlay__STAGE00__801d8b20.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction,priority EASY; direct selector/table dispatcher and verified dispatch pattern,pending,pending,pending

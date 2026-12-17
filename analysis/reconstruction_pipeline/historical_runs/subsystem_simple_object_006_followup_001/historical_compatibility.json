@@ -1,0 +1,8 @@
+{
+  "compatible": true,
+  "findings": [],
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_subsystem_simple_object_006_followup_001.csv",
+  "schema": 1,
+  "source_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/reconstruction/manual_candidates",
+  "sources": 9
+}

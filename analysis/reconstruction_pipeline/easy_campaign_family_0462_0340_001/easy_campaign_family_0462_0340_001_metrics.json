@@ -1,0 +1,16 @@
+{
+  "compile_reused": 0,
+  "compile_work_seconds": 0.277943,
+  "elapsed_seconds": 0.561042,
+  "functions": 4,
+  "functions_per_second": 7.129585,
+  "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/easy_campaign_family_0462_0340_001_manifest.csv",
+  "object_work_seconds": 0.251098,
+  "profile_id": "modern-gcc-12.4.0",
+  "resolve_symbols": true,
+  "reuse_enabled": true,
+  "status": {
+    "nonmatching": 4
+  },
+  "workers": 2
+}

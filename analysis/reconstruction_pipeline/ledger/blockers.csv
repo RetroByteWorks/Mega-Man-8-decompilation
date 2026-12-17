@@ -1,8 +1,7 @@
 id,severity,status,owner,description
 HISTORICAL_TOOLCHAIN,high,resolved,integration,"Old GCC 2.95.2/2.8.1/2.8.0/2.7.2 PSX assets, maspsx, and splat64 are installed and verified locally."
 HISTORICAL_RUNTIME,high,open,integration,Fresh old-GCC invocations are terminated by the current WSL host with SIGSYS on compat syscall 384 before assembly output; prior successful pilot artifacts remain preserved as historical evidence.
-COMPILER_IDENTIFICATION,high,open,integration,"Experiment 002 isolates GCC release as the only measured discriminator: GCC 2.7.2 ties at 7/10 strict raw versus 5/10 for GCC 2.95.2 while ASPSX and expand-div are invariant; use GCC 2.7.2 provisionally without claiming definitive compiler identification."
+COMPILER_IDENTIFICATION,high,open,integration,Baseline historical profiles tie at 5/10 canonical pilot matches; exact raw bytes on simple functions do not identify the original compiler.
 MATRIX_SOURCES,high,resolved,integration,The bounded 20-row matrix uses traceable compile-only stubs; original Ghidra exports remain read-only evidence and are not counted as reconstructed C.
 EXPORTED_SOURCE_SEMANTICS,high,open,reconstruction,The 20 exported-reference functions still need real candidate C and dependency recovery; compile-only matrix stubs provide no semantic or compiler-identification evidence.
 INTEGRATION_GATE,high,resolved,integration,Modern campaign gate is authorized; historical compiler verification remains a separate final-status requirement.
-SUBSYSTEM_HEADER_COMPATIBILITY,high,resolved,reconstruction,"Subsystem historical queue failures were caused by unstaged quoted header mm8_object_types.h; recursive historical include staging, C89 preflight, PSX layout checks, and header-aware fingerprints are now active."

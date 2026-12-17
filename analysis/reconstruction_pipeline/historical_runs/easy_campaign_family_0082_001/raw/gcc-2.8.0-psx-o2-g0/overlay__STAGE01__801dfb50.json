@@ -1,0 +1,80 @@
+{
+  "address": "0x801dfb50",
+  "candidate_sha256": "fe154426462553625df92166ccc9c21cc5818615704ef8dab58f40c5d3b29036",
+  "instruction_count": 26,
+  "mismatch_count": 5,
+  "mismatches": [
+    {
+      "candidate": "0x24020002",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020002",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x34020002"
+    },
+    {
+      "candidate": "0x24020004",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020004",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x34020004"
+    },
+    {
+      "candidate": "0x08000015",
+      "mask": "0x03ffffff",
+      "object_candidate": "0x08000015",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x08077ee7"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 92,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bd0018",
+      "offset": 96,
+      "resolved": false,
+      "target": "0x03e00008"
+    }
+  ],
+  "module": "STAGE01",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_family_0082_001/build/gcc-2.8.0-psx-o2-g0/overlay__STAGE01__801dfb50/overlay__STAGE01__801dfb50.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 12,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801e158c",
+      "section": ".rel.text",
+      "symbol": "FUN_801e158c",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 36,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    }
+  ],
+  "resolved_relocation_count": 1,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "1e2dfd2fbec591ef1f3b2ee6e15343a8cc28b7bda5ca9916bc37a5b389c1c67c",
+  "unresolved_relocation_count": 0
+}

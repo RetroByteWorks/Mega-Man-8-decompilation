@@ -1,0 +1,77 @@
+{
+  "address": "0x801dff80",
+  "candidate_sha256": "704f7d87650d3c57704a379dddb6f478ef6cdb65f89237e4adb222c61d7840ed",
+  "instruction_count": 22,
+  "mismatch_count": 6,
+  "mismatches": [
+    {
+      "candidate": "0x24110001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24110001",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x34110001"
+    },
+    {
+      "candidate": "0x24020016",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020016",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x34020016"
+    },
+    {
+      "candidate": "0x2405000a",
+      "mask": "0xffffffff",
+      "object_candidate": "0x2405000a",
+      "offset": 24,
+      "resolved": false,
+      "target": "0x3405000a"
+    },
+    {
+      "candidate": "0x0c000000",
+      "mask": "0x03ffffff",
+      "object_candidate": "0x0c000000",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x0c041223"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 76,
+      "resolved": false,
+      "target": "0x27bd0020"
+    },
+    {
+      "candidate": "0x27bd0020",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bd0020",
+      "offset": 80,
+      "resolved": false,
+      "target": "0x03e00008"
+    }
+  ],
+  "module": "STAGE01",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/easy_campaign_batch_007/build/gcc-2.8.0-psx-o2-g0/overlay__STAGE01__801dff80/overlay__STAGE01__801dff80.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 36,
+      "resolution_source": "",
+      "resolved_address": "",
+      "section": ".rel.text",
+      "symbol": "func_0x8010488c",
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "109515297f47ceca66d509f342d65f2964088cf3e3839f10e1a708a073b53fb2",
+  "unresolved_relocation_count": 1
+}

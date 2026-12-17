@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+overlay:STAGE0D:801e70a0,STAGE0D,0x801e70a0,overlay,reconstruction/manual_candidates/easy_campaign_single_801e70a0_001/overlay__STAGE0D__801e70a0.c,assembly-guided-manual-c,,Assembly-guided manual reconstruction,priority EASY rank 1; initializer with fixed fields and masked direct dispatch at 0x801f89bc,pending,pending,pending
