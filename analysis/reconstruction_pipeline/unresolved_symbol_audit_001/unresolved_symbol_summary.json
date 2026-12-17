@@ -1,0 +1,20 @@
+{
+  "artifact_rows_with_unresolved_symbols": 20,
+  "policy": "Explicit resident mappings remove only the named relocation ambiguity; boundary, SHA-256, and full raw-byte checks remain mandatory. No mapping promotes a result.",
+  "resolved_unresolved_relocation_count": 0,
+  "schema": 1,
+  "strict_raw_exact_functions_after_explicit_map": 0,
+  "strict_raw_exact_observations_after_explicit_map": 0,
+  "symbol_map": {
+    "CdControlB": "0x800cf14c",
+    "ChangeTh": "0x800d66d4",
+    "SsSeqPause": "0x800c6320"
+  },
+  "symbol_observation_counts": {
+    "CdControlB": 4,
+    "ChangeTh": 8,
+    "SsSeqPause": 8
+  },
+  "symbol_observations": 20,
+  "symbols": 3
+}

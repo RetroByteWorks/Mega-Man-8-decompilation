@@ -1,0 +1,20 @@
+{
+  "exact_functions_with_gcc272_provenance": 43,
+  "expected_status_rows": 172,
+  "independent_exact_functions": 43,
+  "policy": "source and quoted dependency SHA-256 fingerprints must still match; source provenance is separate from raw-byte exactness",
+  "profile_counts": {
+    "gcc-2.7.2-psx-o2-g0": 43,
+    "gcc-2.8.0-psx-o2-g0": 43,
+    "gcc-2.8.1-psx-o2-g0": 43,
+    "gcc-2.95.2-psx-o2-g0": 43
+  },
+  "provenance_failures": 0,
+  "provenance_ok_rows": 172,
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/unverifiable_audit_001/historical_verification_queue_unverifiable_resolver_recheck_001.csv",
+  "queue_functions": 43,
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/unverifiable_resolver_recheck_001",
+  "schema": 1,
+  "status_rows": 172,
+  "strict_source_provenance_ok": true
+}

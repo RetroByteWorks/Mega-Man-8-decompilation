@@ -1,0 +1,16 @@
+{
+  "compile_reused": 0,
+  "compile_work_seconds": 3.159915,
+  "elapsed_seconds": 7.794343,
+  "functions": 39,
+  "functions_per_second": 5.003629,
+  "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/boundary_gap_audit_001/historical_verification_queue_boundary_recovery_001.csv",
+  "object_work_seconds": 1.925669,
+  "profile_id": "gcc-2.95.2-psx-o2-g0",
+  "resolve_symbols": true,
+  "reuse_enabled": false,
+  "status": {
+    "nonmatching": 39
+  },
+  "workers": 4
+}

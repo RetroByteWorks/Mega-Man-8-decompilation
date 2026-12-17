@@ -1,8 +1,8 @@
 {
   "category_counts": {
-    "EASY": 564,
+    "EASY": 607,
     "NEEDS_RESEARCH": 3600,
-    "UNVERIFIABLE": 196
+    "UNVERIFIABLE": 153
   },
   "dynamic_inputs": [
     "analysis/reconstruction_pipeline/function_complexity.csv",
@@ -29,7 +29,7 @@
   "priority_easy_queue_count": 71,
   "resident_eligible_count": 455,
   "schema": 1,
-  "verified_ledger_count": 370,
+  "verified_ledger_count": 413,
   "verified_ledger_duplicate_identity_count": 0,
-  "verified_ledger_inventory_reconciled_count": 370
+  "verified_ledger_inventory_reconciled_count": 413
 }

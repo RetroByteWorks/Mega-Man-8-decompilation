@@ -1,0 +1,91 @@
+{
+  "address_resolvable_artifact_count": 960,
+  "artifact_evidence_counts": {
+    "boundary-validation-gap": 548,
+    "genuine-instruction-nonmatch": 345,
+    "raw-exact-after-address-resolution": 51,
+    "tooling-blocked": 8,
+    "unresolved-symbol-evidence-remains": 20
+  },
+  "bounded_recheck_queue_functions": 43,
+  "bounded_recheck_independent_audit": {
+    "compiled_objects_audited": 172,
+    "expected_compiled_objects": 172,
+    "independent_raw_exact_objects": 43,
+    "independent_raw_exact_functions": 43,
+    "identity_boundary_failures": 106,
+    "sha256_failures": 0,
+    "relocation_failures": 0,
+    "unresolved_relocations": 0,
+    "duplicate_object_references": 0,
+    "source_provenance_rows": 172,
+    "source_provenance_failures": 0,
+    "ledger_rows_added": 43,
+    "ledger_duplicate_identities": 0
+  },
+  "boundary_gap_audit": {
+    "function_identities": 123,
+    "artifact_observations": 552,
+    "target_boundary_errors": 0,
+    "artifact_class_counts": {
+      "assembler-metadata-delay-slot": 116,
+      "candidate-text-short": 78,
+      "genuine-size-or-codegen-difference": 240,
+      "section-padding-only": 118
+    },
+    "boundary_recovery_queue_functions": 39
+  },
+  "boundary_recovery_queue_result": {
+    "queue_functions": 39,
+    "audited_objects": 156,
+    "recovered_exact_functions": 0,
+    "raw_nonmatching_objects": 156,
+    "remaining_boundary_failure_objects": 116,
+    "genuine_code_generation_mismatch_functions": 39,
+    "genuine_code_generation_mismatch_objects": 156,
+    "local_section_relocations_resolved": 4,
+    "ledger_rows_added": 0,
+    "compile_failures": 0,
+    "object_failures": 0
+  },
+  "resident_symbol_audit": {
+    "symbols": [
+      "ChangeTh@0x800d66d4",
+      "CdControlB@0x800cf14c",
+      "SsSeqPause@0x800c6320"
+    ],
+    "unresolved_observations": 20,
+    "resolved_relocation_observations": 20,
+    "strict_raw_exact_functions_after_map": 0
+  },
+  "function_disposition_counts": {
+    "boundary-evidence-gap": 123,
+    "genuine-instruction-nonmatch": 25,
+    "missing-symbol-evidence": 3,
+    "resolver-recovered-candidate": 43,
+    "tooling-limitation": 2
+  },
+  "hi16_lo16_pair_artifact_count": 412,
+  "historical_artifacts_audited": 972,
+  "inventory_unverifiable_functions": 196,
+  "nonzero_relocation_addend_artifact_count": 46,
+  "outputs": [
+    "unverifiable_artifacts.csv",
+    "unverifiable_functions.csv",
+    "historical_verification_queue_unverifiable_resolver_recheck_001.csv"
+  ],
+  "raw_exact_after_address_resolution_functions": 43,
+  "relocation_type_counts": {
+    "R_MIPS_26": 964,
+    "R_MIPS_HI16": 412,
+    "R_MIPS_LO16": 412
+  },
+  "schema": 1,
+  "section_padding_byte_counts": {
+    "0": 256,
+    "12": 212,
+    "4": 322,
+    "8": 174
+  },
+  "strict_policy": "address resolution is checked, not assumed; unresolved relocations, boundary failures, and SHA evidence remain blockers"
+}

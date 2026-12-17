@@ -27,7 +27,11 @@ RELOCATION_NAMES = {
     7: "R_MIPS_GPREL16",
     10: "R_MIPS_PC16",
 }
-SYMBOL_ADDRESS_SUFFIX = re.compile(r"(?:^|_)([0-9a-fA-F]{8})$")
+# Ghidra/maspsx exports use both ``DAT_801d...`` and ``func_0x801d...``
+# spellings.  The latter was previously left unresolved because the ``x``
+# immediately preceded the address.  Both forms carry explicit address
+# evidence; accepting the optional ``0x`` does not infer a symbol address.
+SYMBOL_ADDRESS_SUFFIX = re.compile(r"(?:^|_)(?:0x)?([0-9a-fA-F]{8})$")
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -159,6 +163,7 @@ def relocation_masks(
     masks: dict[int, int] = {}
     rows: list[dict[str, object]] = []
     text = next((row for row in sections if row["name"] == ".text"), None)
+    text_index = next((index for index, row in enumerate(sections) if row["name"] == ".text"), None)
     if text is None:
         return masks, rows
     for section in sections:
@@ -186,6 +191,7 @@ def relocation_masks(
                 "type": relocation_type,
                 "type_name": RELOCATION_NAMES.get(relocation_type, f"R_MIPS_{relocation_type}"),
                 "symbol": symbol.get("name", ""),
+                "symbol_section": symbol.get("section"),
                 "unresolved": bool(symbol.get("undefined", True)),
                 "mask": f"0x{mask:08x}",
                 "resolved_address": f"0x{resolved_address:08x}" if resolved_address is not None else "",
@@ -198,6 +204,7 @@ def candidate_text(
     object_path: Path,
     size: int,
     manifest_symbols: dict[str, object] | None = None,
+    local_text_base: int | None = None,
 ) -> tuple[bytes, dict[str, object]]:
     data = object_path.read_bytes()
     sections, _ = section_table(data)
@@ -209,6 +216,26 @@ def candidate_text(
         raise ValueError(f"candidate .text is short: wanted {size}, got {len(candidate)}")
     symbol_table = symbols(data, sections)
     masks, relocations = relocation_masks(data, sections, symbol_table, manifest_symbols)
+    # A relocatable object can retain an R_MIPS_26 relocation against its own
+    # .text section for a local jump.  The section symbol plus the instruction's
+    # explicit jump addend establishes the final virtual target once the
+    # function's module/address identity is known.  Resolve that word
+    # explicitly; never treat it as an external symbol or silently mask it.
+    if local_text_base is not None:
+        for relocation in relocations:
+            local_section = relocation.get("symbol_section") == next(
+                index for index, section in enumerate(sections) if section["name"] == ".text"
+            )
+            if relocation.get("type_name") != "R_MIPS_26" or not local_section:
+                continue
+            offset = int(relocation["offset"])
+            word = int.from_bytes(data[text["offset"] + offset:text["offset"] + offset + 4], "little")
+            target = int(local_text_base) + ((word & 0x03FFFFFF) << 2)
+            relocation.update({
+                "resolved_address": f"0x{target:08x}",
+                "resolution_source": "local-section-offset",
+                "unresolved": False,
+            })
     return candidate, {"relocations": relocations, "masks": masks, "text_size": text["size"]}
 
 
@@ -248,7 +275,12 @@ def compare_object(
     try:
         target, target_meta = target_bytes(manifest, module, number(address), size)
         manifest_symbols = manifest.get("symbols", {}) if resolve_symbols else None
-        candidate, candidate_meta = candidate_text(object_path, size, manifest_symbols if isinstance(manifest_symbols, dict) else None)
+        candidate, candidate_meta = candidate_text(
+            object_path,
+            size,
+            manifest_symbols if isinstance(manifest_symbols, dict) else None,
+            local_text_base=number(address) if resolve_symbols else None,
+        )
     except (OSError, ValueError, struct.error) as error:
         base_result.update({"status": "blocked", "reason": str(error), "relocation_count": 0, "unresolved_relocation_count": 0})
         return base_result

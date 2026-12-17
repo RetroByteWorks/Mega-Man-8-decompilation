@@ -1,0 +1,4 @@
+symbol,resident_address,resident_size_bytes,resident_export_status,classification,classification_evidence,resident_target_sha256,resident_source_c,mapping_policy
+ChangeTh,0x800d66d4,12,success,bios_wrapper,,16972a388f5c7c427e9068428c6e11b7da0d931d0b6c39f69c3ccc192b5db38c,exports/c/800d66d4.c,"Explicit resident executable address; SDK/BIO class is corroborating identity, not compiler evidence"
+CdControlB,0x800cf14c,280,success,sony_psyq_sdk,,d3d9eb40c7fbf11935c13c2f41c3bd5e80e5222240ad168bbcc9c5a0e26963d8,exports/c/800cf14c.c,"Explicit resident executable address; SDK/BIO class is corroborating identity, not compiler evidence"
+SsSeqPause,0x800c6320,40,success,sony_psyq_sdk,,c21abb6e02fa163e3456cbaaa78a4d7be33b9b7b3b382a61d0b520d3a44ee14e,exports/c/800c6320.c,"Explicit resident executable address; SDK/BIO class is corroborating identity, not compiler evidence"

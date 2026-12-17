@@ -1,0 +1,45 @@
+{
+  "artifact_class_counts": {
+    "assembler-metadata-delay-slot": 116,
+    "candidate-text-short": 78,
+    "genuine-size-or-codegen-difference": 240,
+    "section-padding-only": 118
+  },
+  "artifact_observations_audited": 552,
+  "boundary_recovery_queue_functions": 39,
+  "boundary_recovery_queue_policy": "Queue only existing readable C sources with explicit delay-slot metadata evidence and zero unresolved relocations; current raw nonmatches remain nonmatches until full target-byte comparison succeeds.",
+  "function_class_counts": {
+    "genuine-size-or-codegen-evidence": 72,
+    "mixed-or-padding-boundary-evidence": 12,
+    "recoverable-delay-slot-metadata": 39
+  },
+  "functions_audited": 123,
+  "historical_recovery": {
+    "audited_objects": 156,
+    "boundary_failure_functions": 39,
+    "boundary_failure_objects": 116,
+    "compile_failures": 0,
+    "genuine_code_generation_mismatch_functions": 39,
+    "genuine_code_generation_mismatch_objects": 156,
+    "local_section_relocation_objects": 4,
+    "object_failures": 0,
+    "promotion_policy": "No promotion unless identity, authoritative boundary, SHA-256, fully resolved relocations, and strict raw equality all pass.",
+    "queue_functions": 39,
+    "raw_exact_functions": 0,
+    "raw_exact_objects": 0,
+    "raw_nonmatching_objects": 156,
+    "relocation_resolution_source_counts": {
+      "local-section-offset": 4,
+      "symbol-address-suffix": 432
+    },
+    "relocation_type_counts": {
+      "R_MIPS_26": 240,
+      "R_MIPS_HI16": 98,
+      "R_MIPS_LO16": 98
+    },
+    "schema": 1
+  },
+  "schema": 1,
+  "strict_matching_policy": "No truncation, ignored bytes, inferred boundaries, or promotion from boundary evidence alone.",
+  "target_assembly_errors": 0
+}

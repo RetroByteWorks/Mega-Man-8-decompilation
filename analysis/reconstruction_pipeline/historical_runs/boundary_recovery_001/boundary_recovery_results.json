@@ -1,0 +1,25 @@
+{
+  "audited_objects": 156,
+  "boundary_failure_functions": 39,
+  "boundary_failure_objects": 116,
+  "compile_failures": 0,
+  "genuine_code_generation_mismatch_functions": 39,
+  "genuine_code_generation_mismatch_objects": 156,
+  "local_section_relocation_objects": 4,
+  "object_failures": 0,
+  "promotion_policy": "No promotion unless identity, authoritative boundary, SHA-256, fully resolved relocations, and strict raw equality all pass.",
+  "queue_functions": 39,
+  "raw_exact_functions": 0,
+  "raw_exact_objects": 0,
+  "raw_nonmatching_objects": 156,
+  "relocation_resolution_source_counts": {
+    "local-section-offset": 4,
+    "symbol-address-suffix": 432
+  },
+  "relocation_type_counts": {
+    "R_MIPS_26": 240,
+    "R_MIPS_HI16": 98,
+    "R_MIPS_LO16": 98
+  },
+  "schema": 1
+}

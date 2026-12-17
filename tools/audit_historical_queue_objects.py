@@ -48,7 +48,10 @@ def write_csv(path: Path, rows: list[dict[str, object]], fields: list[str]) -> N
 
 def target_assembly(row: dict[str, str]) -> Path:
     address = row["address"].lower().removeprefix("0x")
-    if row.get("source") == "main":
+    # Module identity is authoritative.  Some older/generated queues carry a
+    # generic source label for MAIN rows; never route those through an overlay
+    # namespace merely because the source label is imprecise.
+    if row.get("module", "").upper() == "MAIN" or row.get("source") == "main":
         return ROOT / "exports" / "asm" / f"{address}.asm"
     return ROOT / "overlay_exports-production" / row["module"] / "asm" / f"{address}.asm"
 
@@ -158,7 +161,12 @@ def main() -> int:
                 target_count = assembly_boundary(target_path)
                 function_size = candidate_function_size(object_path, address)
                 target, target_meta = target_bytes(manifest, module, number(address), target_count * 4)
-                candidate, candidate_meta = candidate_text(object_path, target_count * 4, manifest.get("symbols", {}) if args.resolve_symbols else None)
+                candidate, candidate_meta = candidate_text(
+                    object_path,
+                    target_count * 4,
+                    manifest.get("symbols", {}) if args.resolve_symbols else None,
+                    local_text_base=number(address) if args.resolve_symbols else None,
+                )
                 sections, _ = section_table(object_path.read_bytes())
                 text_section = next(section for section in sections if section["name"] == ".text")
                 text_size = int(text_section["size"])
@@ -207,7 +215,12 @@ def main() -> int:
                 int(raw_report.get("relocation_count", -1)) == len(relocations)
                 and int(raw_report.get("unresolved_relocation_count", -1)) == unresolved_count == 0
                 and int(raw_report.get("resolved_relocation_count", -1)) == resolved_count == len(relocations)
-                and all(row.get("type_name") in supported_relocations and row.get("resolved_address") and row.get("resolution_source") == "symbol-address-suffix" for row in relocations)
+                and all(
+                    row.get("type_name") in supported_relocations
+                    and row.get("resolved_address")
+                    and row.get("resolution_source") in {"symbol-address-suffix", "manifest-symbol-map", "local-section-offset"}
+                    for row in relocations
+                )
             )
             if not relocation_ok:
                 issues.append("relocation-resolution-mismatch")
@@ -250,7 +263,7 @@ def main() -> int:
         "missing_queue_keys": missing_keys,
         "raw_status_reported_counts": dict(sorted(Counter(str(row["raw_status_reported"]) for row in rows).items())),
         "audit_csv": str(csv_path),
-        "raw_policy": "strict external target bytes; exact raw words only after explicit supported MIPS relocation resolution (R_MIPS_26/HI16/LO16); unresolved relocations never count",
+        "raw_policy": "strict external target bytes; exact raw words only after explicit supported MIPS relocation resolution (R_MIPS_26/HI16/LO16, including ELF-local .text R_MIPS_26 section offsets); unresolved relocations never count",
     }
     json_path = results_dir / "independent_sha_boundary_audit.json"
     json_path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")

@@ -1,0 +1,70 @@
+{
+  "address": "0x801e2744",
+  "candidate_sha256": "207e6c6f095e4c685f8249191bdafa05698a88d85e9773499fa4357dd5a9c220",
+  "instruction_count": 16,
+  "mismatch_count": 5,
+  "mismatches": [
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020001",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0x240400a3",
+      "mask": "0xffffffff",
+      "object_candidate": "0x240400a3",
+      "offset": 16,
+      "resolved": false,
+      "target": "0x340400a3"
+    },
+    {
+      "candidate": "0x24020002",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020002",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x34020002"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bd0018",
+      "offset": 56,
+      "resolved": false,
+      "target": "0x03e00008"
+    }
+  ],
+  "module": "STAGE03",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/boundary_recovery_001/build/gcc-2.8.0-psx-o2-g0/overlay__stage03__801e2744/overlay__stage03__801e2744.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 28,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x800fd100",
+      "section": ".rel.text",
+      "symbol": "func_0x800fd100",
+      "symbol_section": 0,
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 1,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "b6a5a66aa9aae94183e76038b53737dfcdadd409eba9ef4928dd975ebb42c22a",
+  "unresolved_relocation_count": 0
+}

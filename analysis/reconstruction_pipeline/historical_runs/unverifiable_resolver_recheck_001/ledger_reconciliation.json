@@ -1,0 +1,14 @@
+{
+  "audit": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/unverifiable_resolver_recheck_001/independent_sha_boundary_audit.csv",
+  "audit_rows": 172,
+  "deferred_nonmatching_function_keys": [],
+  "duplicate_audit_identities": [],
+  "duplicate_existing_rows": [],
+  "ledger_rows_after": 413,
+  "new_ledger_rows": 43,
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/unverifiable_resolver_recheck_001",
+  "schema": 1,
+  "strict_audited_rows": 43,
+  "strict_function_count": 43,
+  "strict_policy": "identity/boundary, independent SHA-256, supported resolved relocations, and zero unresolved relocations required"
+}

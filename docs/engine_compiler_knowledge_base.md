@@ -1,6 +1,51 @@
 # Engine and compiler reconstruction knowledge base
 
-Updated: 2026-12-15
+Updated: 2026-12-17
+
+## UNVERIFIABLE audit and relocation-resolution calibration
+
+The 196-function UNVERIFIABLE inventory was reclassified from existing
+historical artifacts without copying target bytes or changing strict matching.
+There are 43 identities with at least one boundary-qualified raw-exact object
+after explicit address-suffix resolution, 123 with an ELF `FUNC` boundary gap,
+25 genuine instruction nonmatches after resolution, three with unresolved
+external symbols, and two tooling-limited identities. The bounded recheck queue
+is `analysis/reconstruction_pipeline/unverifiable_audit_001/historical_verification_queue_unverifiable_resolver_recheck_001.csv`.
+
+The relocation resolver must recognize both `DAT_801xxxxx` and
+`func_0x801xxxxx`/`FUN_0x801xxxxx` symbol spellings. `R_MIPS_26` local and
+resident call records are address-resolvable only when the symbol spelling or
+an explicit manifest map supplies the address. Overlay addresses are always
+qualified by module; the common overlay load base does not identify a symbol.
+
+The UNVERIFIABLE artifacts contain 964 `R_MIPS_26`, 412 `R_MIPS_HI16`, and 412
+`R_MIPS_LO16` records. There are 412 HI16/LO16 pairs and 46 artifacts with
+nonzero relocation addends. No resolver-recovered exact artifact has a nonzero
+addend, so the current zero-addend HI16/LO16 behavior is evidence-backed only
+for that bounded queue. Do not generalize it to nonzero addends until paired
+addend handling is tested against exact anchors and preserved nonmatches.
+
+ELF `.text` section size includes alignment padding and is not a function
+boundary. In this audit, 708 artifacts had 4/8/12 bytes beyond their `FUNC`
+symbol, while 123 identities still had a `FUNC` size mismatch against the
+target instruction count. Padding may be excluded only after the symbol size
+itself is boundary-qualified.
+
+The independent completed-queue control remains healthy after the resolver
+change: subsystem-simple-object-005 audited 400 objects with 100 exact, 300
+nonmatching, and zero identity, boundary, SHA-256, relocation, or unresolved
+relocation failures. This supports using address resolution as a stronger raw
+check, not as a relaxed match criterion.
+
+Family search against the remaining inventory found 23 groups with a verified
+anchor, covering 90 eligible members. Twenty-two groups are complete. F0001 is
+the only exact verified family with a remaining sibling:
+`overlay:STAGE0D:801f64d4`, which stays deferred because its one resolved call
+word differs. The bounded resolver queue has ten members in structural families
+F0042 (2), F0122 (4), F0440 (2), and F0587 (2); the other 33 have no family
+metadata and must not inherit a source model by name alone. This gives a
+reusable-family opportunity count without treating structural similarity as a
+match.
 
 This is the reusable reference for assembly-guided C reconstruction. It keeps
 source-model knowledge separate from compiler and comparison-tool evidence.
@@ -886,3 +931,88 @@ byte-wrap arithmetic (`+0xf8u`) reproduced the target form where `-8` did not,
 and a known signed halfword global declaration (`short`) reproduced `lh` where
 `u32` produced `lw`. The unsigned-small-constant `ori` hypothesis remained
 nonmatching in all three residual tests and is not reusable.
+
+## Independent resolver recheck and boundary recovery — 2026-12-17
+
+The 172-object `unverifiable_resolver_recheck_001` return was audited separately
+from the historical status reports. All 43 reported raw matches passed exact
+module/address identity, independently established target and ELF boundaries,
+candidate/target SHA-256 equality, source provenance, and full resolution of
+supported `R_MIPS_26`, `R_MIPS_HI16`, and `R_MIPS_LO16` relocations. They are all
+GCC 2.7.2 observations. The other 129 objects remain nonmatching; 106 of those
+have boundary failures, while zero audited rows failed SHA-256 or relocation
+checks. The source audit passed 172/172 rows, including quoted-header dependency
+fingerprints. Ledger reconciliation added 43 unique identities, no duplicates,
+and brought the verified ledger to 413.
+
+Boundary evidence now has a reusable second-pass method. Among the 123 remaining
+boundary-gap identities, 552 observations classify as 118 section-padding-only,
+116 one-word `FUNC` metadata delay-slot cases, 78 candidate-text-short, and 240
+genuine size/code-generation differences. These are overlapping profile
+observations; at identity level, 39 have explicit delay-slot metadata evidence,
+72 have genuine size/code-generation evidence, and 12 have mixed padding evidence.
+All 123 target assembly lists were contiguous and correctly started at their
+identity address, so no incorrect target boundary extraction or missing ELF
+symbol metadata was found in this population. The common delay-slot shape is
+`st_size == target_bytes - 4`, candidate instruction count equal to target, and
+`.text` reaching target length with a target `jr ra`/delay-slot tail. It is a
+recoverable boundary explanation only; it cannot waive full raw comparison.
+
+The bounded queue contains 39 existing readable C sources and passed C89
+preflight. Its potential unlock is 39 identities, but the current objects are
+all strict raw nonmatches. This is the highest-leverage boundary improvement;
+section-padding recognition affects 12 mixed identities and prevents false
+failures, while 72 identities still require source/code-generation correction.
+The exact report and queue are under
+`analysis/reconstruction_pipeline/boundary_gap_audit_001/`.
+
+Relocation review found no `R_MIPS_PC16` local-branch relocation in the 972
+unverifiable artifacts. Local branches are assembler-resolved instruction words,
+not an absent symbol boundary. The observed relocation population is 964
+`R_MIPS_26`, 412 `R_MIPS_HI16`, and 412 `R_MIPS_LO16`, including 412 paired
+HI16/LO16 symbols and 46 nonzero-addend artifacts. No recovered exact artifact
+used a nonzero addend, so the conservative zero-addend HI16/LO16 handling is
+validated only for that lane. Overlay identity remains `(module, virtual
+address)` despite the shared `0x801d8000` load region.
+
+Resident symbol investigation established `ChangeTh` at `MAIN:0x800d66d4`,
+`CdControlB` at `MAIN:0x800cf14c`, and `SsSeqPause` at `MAIN:0x800c6320` from
+the resident export, address/size table, and SDK/BIO classification. Applying
+that explicit map resolves all 20 unresolved relocation observations, but
+produces zero exact functions. The map removes ambiguity for future queues; it
+does not alter the strict match gate or promote these functions.
+
+The resolver and boundary infrastructure were regression-tested against the
+completed 100-function subsystem-simple-object-005 control: 400 objects, 100
+exact, 300 preserved nonmatches, zero identity/boundary failures, zero SHA-256
+failures, zero relocation failures, and zero unresolved relocations. The four-
+profile historical lane remains safely consolidatable into one explicit WSL
+queue invocation with isolated per-function staging and queue-specific results;
+the sandbox restrictions and strict verification gates are unchanged.
+
+## Boundary-recovery queue result — 2026-12-17
+
+The 39-source boundary-recovery queue was run in external Ubuntu WSL with all
+four historical profiles. All 156 objects compiled and assembled; there were
+zero source or object-tool failures. Independent strict auditing found zero
+raw-exact objects and zero exact functions. Every object had genuine
+instruction mismatches; 116/156 also retained an ELF `FUNC` boundary failure,
+while 40/156 had a target-sized boundary but still differed in instruction
+words. No source was changed to compensate for metadata.
+
+Four intra-section `R_MIPS_26` relocations were found in the queue. They target
+the relocatable object's own `.text` section; resolving the explicit jump
+addend against the established function virtual address gives a
+`local-section-offset` resolution. This is now explicit relocation evidence,
+not masking. The queue ended with zero unresolved relocations and zero
+relocation-audit failures. The updated resolver was regression-tested against
+the completed simple-object-005 control: 400 objects, 100 exact, 300
+nonmatching, zero identity/boundary failures, zero SHA-256 failures, zero
+relocation failures, and zero unresolved relocations.
+
+The queue's 39 identities therefore divide into 39 genuine code-generation
+mismatch candidates and 39 identities with at least one remaining boundary
+failure. The detailed per-function reasons are in
+`historical_runs/boundary_recovery_001/boundary_recovery_results.csv`. Ledger
+reconciliation added zero rows; the verified ledger remains 413 unique
+identities.

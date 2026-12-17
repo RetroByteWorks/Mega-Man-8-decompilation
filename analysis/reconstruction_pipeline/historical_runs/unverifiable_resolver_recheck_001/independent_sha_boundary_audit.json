@@ -1,0 +1,24 @@
+{
+  "audit_csv": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/unverifiable_resolver_recheck_001/independent_sha_boundary_audit.csv",
+  "canonical_matching_objects": 0,
+  "compiled_objects_audited": 172,
+  "duplicate_object_references": 0,
+  "expected_compiled_objects": 172,
+  "identity_boundary_failures": 106,
+  "independent_raw_exact_functions": 43,
+  "independent_raw_exact_objects": 43,
+  "missing_queue_keys": [],
+  "profile_reports": 4,
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/unverifiable_audit_001/historical_verification_queue_unverifiable_resolver_recheck_001.csv",
+  "queue_functions": 43,
+  "raw_policy": "strict external target bytes; exact raw words only after explicit supported MIPS relocation resolution (R_MIPS_26/HI16/LO16); unresolved relocations never count",
+  "raw_status_reported_counts": {
+    "exact_with_resolved_relocations": 43,
+    "nonmatching": 129
+  },
+  "relocation_failures": 0,
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/unverifiable_resolver_recheck_001",
+  "schema": 1,
+  "sha256_failures": 0,
+  "unresolved_relocations": 0
+}
