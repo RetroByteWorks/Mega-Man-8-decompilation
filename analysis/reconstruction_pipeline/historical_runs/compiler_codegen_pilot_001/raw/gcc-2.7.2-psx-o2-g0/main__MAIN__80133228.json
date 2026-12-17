@@ -1,0 +1,25 @@
+{
+  "address": "0x80133228",
+  "candidate_sha256": "487f55d38a67d07eeeb9bbdc603fa0943f076f1c4b9baec035a3de3268a3cc4f",
+  "instruction_count": 10,
+  "mismatch_count": 1,
+  "mismatches": [
+    {
+      "candidate": "0x2c620005",
+      "mask": "0xffffffff",
+      "object_candidate": "0x2c620005",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x2c620006"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_codegen_pilot_001/build/gcc-2.7.2-psx-o2-g0/main__MAIN__80133228/main__MAIN__80133228.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "c175126bc19b027ca8dc616e2d86d732e3f78a91b490f7a6e0f07b0d774d3f6a",
+  "unresolved_relocation_count": 0
+}

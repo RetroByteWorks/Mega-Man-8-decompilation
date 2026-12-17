@@ -1,0 +1,57 @@
+{
+  "address": "0x80104a40",
+  "candidate_sha256": "c852ef8cf16dffcacec707b9b04cd25b60465a4afff48d512ce8afd3e543c733",
+  "instruction_count": 10,
+  "mismatch_count": 5,
+  "mismatches": [
+    {
+      "candidate": "0x8482002e",
+      "mask": "0xffffffff",
+      "object_candidate": "0x8482002e",
+      "offset": 0,
+      "resolved": false,
+      "target": "0x8483002e"
+    },
+    {
+      "candidate": "0x04410005",
+      "mask": "0xffffffff",
+      "object_candidate": "0x04410005",
+      "offset": 8,
+      "resolved": false,
+      "target": "0x04610005"
+    },
+    {
+      "candidate": "0x00001821",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00001821",
+      "offset": 12,
+      "resolved": false,
+      "target": "0x00001021"
+    },
+    {
+      "candidate": "0x2c430001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x2c430001",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x2c420001"
+    },
+    {
+      "candidate": "0x00601021",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00601021",
+      "offset": 36,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/object_animation_subsystem_001/build/gcc-2.8.1-psx-o2-g0/main__MAIN__80104a40/main__MAIN__80104a40.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "f98055c9f09b1eec80b783130f28aabf4c6d2fbd042b9d13286bb153b836527b",
+  "unresolved_relocation_count": 0
+}

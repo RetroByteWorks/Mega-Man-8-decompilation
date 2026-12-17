@@ -1,0 +1,49 @@
+{
+  "ledger_verified_unique": 415,
+  "gcc_272_status_files": 83,
+  "nonverified_unique_candidates": 821,
+  "category_counts": {
+    "branch-delay-scheduling": 61,
+    "call-delay-slot": 24,
+    "constant-materialization": 445,
+    "general-codegen": 269,
+    "insufficient-token-evidence": 20,
+    "local-branch-relocation": 2
+  },
+  "potential_resolvable_difference_counts": {
+    "branch-delay-scheduling": 61,
+    "call-delay-slot": 24,
+    "constant-materialization": 0,
+    "general-codegen": 0,
+    "insufficient-token-evidence": 0,
+    "local-branch-relocation": 0
+  },
+  "top_25": [
+    "main:MAIN:801061dc",
+    "main:MAIN:80104a40",
+    "overlay:STAGE00:801dfe30",
+    "overlay:STAGE00:801e06c0",
+    "overlay:STAGE04:801dd734",
+    "overlay:STAGE06:801da668",
+    "overlay:STAGE0C:801da194",
+    "main:MAIN:80120d80",
+    "overlay:STAGE05:801e5770",
+    "overlay:STAGE08:801def8c",
+    "overlay:STAGE0D:801edbac",
+    "main:MAIN:8010559c",
+    "main:MAIN:80105628",
+    "main:MAIN:801057b0",
+    "overlay:STAGE01:801db228",
+    "overlay:STAGE0A:801da764",
+    "overlay:STAGE03:801e38d0",
+    "overlay:STAGE0D:801df010",
+    "overlay:STAGE03:801e3794",
+    "overlay:STAGE0D:801deed4",
+    "overlay:STAGE08:801da2ec",
+    "overlay:stage06:801e087c",
+    "overlay:STAGE02:801e0e10",
+    "overlay:STAGE04:801e3590",
+    "overlay:STAGE05:801e24f4"
+  ],
+  "method": "best available GCC 2.7.2 row per identity; verified identities excluded; local branch relocation and constant-only forms are not credited as source corrections"
+}

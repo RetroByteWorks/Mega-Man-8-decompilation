@@ -1,0 +1,16 @@
+{
+  "compile_reused": 6,
+  "compile_work_seconds": 0.538152,
+  "elapsed_seconds": 0.533872,
+  "functions": 6,
+  "functions_per_second": 11.238651,
+  "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/verified_family_expansion_001_manifest.csv",
+  "object_work_seconds": 0.445161,
+  "profile_id": "modern-gcc-12.4.0",
+  "resolve_symbols": true,
+  "reuse_enabled": true,
+  "status": {
+    "nonmatching": 6
+  },
+  "workers": 4
+}

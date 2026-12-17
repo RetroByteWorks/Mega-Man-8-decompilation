@@ -1,0 +1,7 @@
+function_key,instruction_index,byte_offset,target_word,batch003_candidate_word,batch004_candidate_word,resolved_change,fixed
+overlay:STAGE06:801ddc3c,3,12,0x10400005,0x14400005,,False,True
+overlay:STAGE06:801ddc3c,8,32,0x24420130,0x24420010,,False,True
+overlay:STAGE06:801ddc3c,12,48,0x24420010,0x24420130,,False,True
+overlay:STAGE0D:801e58e4,3,12,0x10400005,0x14400005,,False,True
+overlay:STAGE0D:801e58e4,8,32,0x24420130,0x24420010,,False,True
+overlay:STAGE0D:801e58e4,12,48,0x24420010,0x24420130,,False,True

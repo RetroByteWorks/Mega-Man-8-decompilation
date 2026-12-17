@@ -67,3 +67,31 @@ source model for similarly shaped wrappers, but must be reverified
 independently for each module/address and helper target before family-wide
 propagation.
 
+## Verified-family expansion 001: reusable evidence, not promotion
+
+The 413 verified implementations were searched against the remaining eligible
+resident and overlay inventory using normalized structural fingerprints,
+family membership, target instruction counts, call targets, and field offsets.
+Only six previously unattempted members passed the bounded high-confidence
+selection gate. They use two reusable models:
+
+- F0058 animation initialization: byte state at offsets `0x1`/`0x2`, the
+  verified `8010488c` initializer, and a module-local completion callback.
+- F0523 movement/animation wrapper: verified `801049c0`, a signed halfword at
+  offset `0x2e`, and verified `80105864`; one extension adds a byte guard at
+  `0x32` before `801072a0`.
+
+The six-source modern campaign compiled and assembled all rows, but produced
+zero canonical matches and zero strict raw matches. All six have authoritative
+target boundaries and zero unresolved relocations; the failures are genuine
+code-generation differences, not boundary or relocation waivers. The exact
+per-row reasons are in
+`analysis/reconstruction_pipeline/verified_family_expansion_001/verified_family_expansion_001_audit.csv`.
+
+`DAT_801b29a6` is declared as an unsigned byte only because the target uses
+`lbu`; no wider declaration was found in the readable candidate tree. The
+near-structural STAGE03 dispatch candidate at `801dd1f8` was deliberately
+excluded because its longer call/table chain did not meet the evidence
+threshold. The seven pilot-004 sources remain in their existing separate
+queue.
+

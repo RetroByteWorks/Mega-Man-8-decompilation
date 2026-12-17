@@ -1,0 +1,62 @@
+{
+  "address": "0x801da6f8",
+  "candidate_sha256": "aaea0b925ed214f3e4aa6a21d8031b9bdd30a6e66408ddf64afdfb66e177552e",
+  "instruction_count": 20,
+  "mismatch_count": 4,
+  "mismatches": [
+    {
+      "candidate": "0x244200ff",
+      "mask": "0xffffffff",
+      "object_candidate": "0x244200ff",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x2442ffff"
+    },
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020001",
+      "offset": 48,
+      "resolved": false,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 68,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bd0018",
+      "offset": 76,
+      "resolved": false,
+      "target": "0x00000000"
+    }
+  ],
+  "module": "STAGE0C",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_variant_experiment_001/build/gcc-2.8.0-psx-o2-g0/overlay__STAGE0C__801da6f8__variant__v00_baseline_copy/overlay__STAGE0C__801da6f8__variant__v00_baseline_copy.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 56,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801da530",
+      "section": ".rel.text",
+      "symbol": "FUN_801da530",
+      "symbol_section": 0,
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": true
+    }
+  ],
+  "resolved_relocation_count": 1,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "3ff9684fe8972952ed70e867be4d2e6556c132deec405beb4e338d5d30d610fe",
+  "unresolved_relocation_count": 0
+}

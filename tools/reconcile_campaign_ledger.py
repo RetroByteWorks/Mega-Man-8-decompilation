@@ -36,6 +36,17 @@ def identity(row: dict[str, str]) -> tuple[str, str]:
     return row.get("module", "").upper(), row.get("address", "").lower().removeprefix("0x")
 
 
+def base_function_key(function_key: str) -> str:
+    """Map generated queue identities back to the resident function identity.
+
+    Diagnosis and variant queues deliberately suffix the identity so their
+    objects remain independently auditable.  The verified ledger is keyed by
+    module/address, however, and must never acquire one row per generated
+    variant or compiler profile.
+    """
+    return function_key.split(":variant:", 1)[0]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, required=True)
@@ -49,7 +60,10 @@ def main() -> int:
     audit_report = json.loads(audit_report_path.read_text(encoding="utf-8")) if audit_report_path.is_file() else {}
     queue_path = (args.queue or Path(str(audit_report.get("queue", "")))).resolve()
     queue_rows = read_csv(queue_path) if queue_path.is_file() else []
-    queue_sources = {row["function_key"]: row.get("matrix_source_path", "") for row in queue_rows}
+    queue_sources = {
+        row["function_key"]: row.get("matrix_source_path", "")
+        for row in queue_rows
+    }
     existing = read_csv(LEDGER)
     existing_ids = {identity(row) for row in existing}
 
@@ -62,6 +76,7 @@ def main() -> int:
         if row.get("independent_raw_exact") == "true"
         and row.get("identity_and_boundary_ok") == "true"
         and row.get("sha256_ok") == "true"
+        and row.get("resolved_sha256_equal") == "true"
         and row.get("relocations_ok") == "true"
         and row.get("raw_status_reported") in EXACT
         and row.get("unresolved_relocation_count") == "0"
@@ -84,7 +99,7 @@ def main() -> int:
             duplicate_existing.append(function_key)
             continue
         additions.append({
-            "function_key": function_key,
+            "function_key": base_function_key(function_key),
             "module": first["module"],
             "address": first["address"],
             "historical_status": "historically-verified-candidate",

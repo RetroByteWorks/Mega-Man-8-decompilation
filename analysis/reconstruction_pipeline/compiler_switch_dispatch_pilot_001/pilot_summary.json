@@ -1,0 +1,23 @@
+{
+  "compiler_switch_jump_table_rows": 0,
+  "conditional_branch_reconstruction_rows": 0,
+  "eligible_switch_rows": 182,
+  "function_pointer_dispatch_rows": 182,
+  "historical_queue": "analysis/reconstruction_pipeline/compiler_switch_dispatch_pilot_001/historical_queue.csv",
+  "inventory_categories": {
+    "direct indexed callback table": 173,
+    "state-machine dispatch": 9
+  },
+  "selected_candidates": 25,
+  "modern_compile_ready": 25,
+  "modern_rows": 25,
+  "modern_status_counts": {
+    "nonmatching": 25
+  },
+  "c89_compatible": true,
+  "selected_categories": {
+    "direct indexed callback table": 25
+  },
+  "source_correction_policy": "Only scalar byte declarations with a visible indexed jalr table and a mechanical code-pointer-array correction are selected; no unresolved relocation is ignored.",
+  "table_address_or_relocation_gap_rows": 182
+}

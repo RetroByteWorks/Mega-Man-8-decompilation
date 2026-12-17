@@ -1,0 +1,50 @@
+{
+  "audit_failures": {
+    "duplicate_ledger_identities": 0,
+    "duplicate_objects": 0,
+    "identity_boundary": 0,
+    "provenance": 0,
+    "queue_identity": 0,
+    "relocations": 0,
+    "sha256": 0,
+    "unresolved_relocations": 0
+  },
+  "batch": "compiler_switch_dispatch_batch_002",
+  "batch_candidate_identities": 100,
+  "batch_objects_audited": 400,
+  "batch_profiles": 4,
+  "ledger_rows_after": 537,
+  "ledger_unique_total_after": 537,
+  "ledger_unique_total_before": 437,
+  "mechanism_assessment": {
+    "interpretation": "The guard recognized 100 direct callback tables and all 100 reproduced under GCC 2.7.2; state-machine and incomplete-evidence rows were excluded rather than corrected.",
+    "original_dispatch_inventory_rows": 182,
+    "original_incompatible_rows": 12,
+    "original_state_machine_rows": 9,
+    "selected_false_positive_recognition_count": 0,
+    "selected_sources": 100,
+    "strict_raw_success_rate": 1.0
+  },
+  "milestone": "500 verified historical functions",
+  "nonmatching_profile_observations": 300,
+  "previously_verified_batch_identities": 0,
+  "profile_exclusivity": {
+    "gcc-2.7.2-psx-o2-g0": 100
+  },
+  "rejected_candidate_matches": 0,
+  "reusable_capabilities": [
+    "module-qualified identity and alias-safe ledger promotion",
+    "FUNC-boundary validation independent of .text padding",
+    "strict original-byte comparison with resolved MIPS relocations",
+    "independent target/candidate SHA-256 checks",
+    "source provenance and C89 compatibility checks",
+    "evidence-gated typed function-pointer array correction"
+  ],
+  "schema": 1,
+  "source_artifacts": {
+    "independent_audit": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002/independent_sha_boundary_audit.json",
+    "ledger_reconciliation": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002/ledger_reconciliation.json",
+    "provenance_audit": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002/provenance_identity_audit.json"
+  },
+  "strict_verified_new_functions": 100
+}

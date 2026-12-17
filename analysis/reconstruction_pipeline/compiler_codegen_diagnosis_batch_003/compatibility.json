@@ -1,0 +1,8 @@
+{
+  "compatible": true,
+  "findings": [],
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_codegen_diagnosis_batch_003/historical_queue.csv",
+  "schema": 1,
+  "source_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/reconstruction/manual_candidates/compiler_codegen_diagnosis_batch_003",
+  "sources": 2
+}

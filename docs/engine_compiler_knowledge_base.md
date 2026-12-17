@@ -150,6 +150,73 @@ functions while 2.95.2 does not. Recurring differences include:
 These patterns are evidence for staged compiler-specific correction. They are
 not a reason to relax raw matching or to insert assembly-only C constructs.
 
+## Compiler investigation 002: controlled source-form evidence
+
+The independent audit of `object_animation_type_correction_001` covered eight
+objects from two identities and four profiles. It promoted zero functions:
+all eight had SHA-256 and relocation agreement, but every object had genuine
+raw mismatches; only one row was boundary-qualified. The exact audit is kept
+under `historical_runs/object_animation_type_correction_001/`.
+
+The 415-function ledger is the positive-control baseline. A GCC 2.7.2 scan of
+the remaining inventory, deduplicated by `(module, virtual address)`, found
+821 nonverified identities: 445 constant-materialization candidates, 61
+branch-delay candidates, 24 call-delay candidates, 269 general code-generation
+cases, 20 with insufficient token evidence, and two local-branch relocation
+cases. Constant-only and local-branch cases receive no source-correction
+credit. The full ranking is in
+`analysis/reconstruction_pipeline/compiler_codegen_investigation_002/`.
+
+Five modern GCC 12.4.0 literal/store forms all emitted `li` rather than the
+target `ori`, so changing unsigned literal spelling alone is not a validated
+correction. Four bounded source experiments then isolated call delay-slot
+ordering, linked-loop counter lifetime, and the F0537 old-phase/next-phase
+schedule. They all compile under the historical C89 preflight but remain
+modern nonmatches: modern GCC tail-call eliminates the call wrapper and keeps
+the F0537 position load ahead of the phase store. This is evidence of a
+historical backend/scheduler difference, not permission to add volatile or
+artificial observable operations.
+
+The four hypotheses are isolated in
+`historical_verification_queue_compiler_codegen_pilot_001.csv`; external GCC
+2.7.2 execution is required before any source or ledger promotion. The
+verified anchors and all previous source versions remain unchanged.
+
+## Compiler variant testing and constant-materialization audit
+
+The 16 objects from `compiler_codegen_pilot_001` were independently audited:
+zero strict matches were promoted, all 16 had SHA-256 and relocation
+agreement, 15 had qualified ELF `FUNC` boundaries, and one GCC 2.95.2 loop
+object failed the boundary check. The audit report is retained with the
+historical run and does not alter the 415-function ledger.
+
+The 445 GCC 2.7.2 constant-materialization identities were rechecked against
+existing compiled objects and raw reports before source edits. Of the 445,
+435 had usable artifacts: 315 were genuine raw encoding differences after
+relocation checks, and 120 were unresolved-relocation/tooling cases. Ten had
+no reusable compiled artifact. No case was treated as solved by `li`, `lui`,
+`ori`, or `addiu` spelling. In particular, GNU/MASPSX `li` expansion to a
+signed-immediate `addiu` is a genuine word difference when the target word is
+`ori`; pseudo-instruction display alone cannot change the raw verdict.
+
+The audit files are under
+`analysis/reconstruction_pipeline/compiler_codegen_investigation_002/`.
+
+An automated variant runner is now available as
+`tools/run_compiler_variant_experiment.py`. It selects at most 20 existing
+nonverified GCC 2.7.2 near matches with one to five raw differences and
+independently qualified ELF `FUNC` boundaries. It generates at most 16
+deduplicated, conservative source variants per function, fingerprints sources,
+headers, compiler, assembler, MASPSX, flags, and profile, compiles in isolated
+work directories, scores instruction similarity, rejects regressions, and
+requires strict raw equality, matching SHA-256, resolved relocations, and a
+qualified boundary before marking a potential match. The prepared pilot has
+20 functions and 34 unique variants, including 19 branch-delay and one
+call-delay candidate.
+
+This runner is experimental infrastructure only. It never modifies original
+C sources or promotes ledger rows automatically.
+
 ## PSXDecomp ecosystem assessment
 
 The repository already adopts PSXDecomp 0.7.2 metadata/procedure conventions.
@@ -1016,3 +1083,496 @@ failure. The detailed per-function reasons are in
 `historical_runs/boundary_recovery_001/boundary_recovery_results.csv`. Ledger
 reconciliation added zero rows; the verified ledger remains 413 unique
 identities.
+
+## Verified-function-driven expansion — 2026-12-17
+
+The 413-row verified ledger was used as the anchor set for a second-pass family
+search over resident and overlay functions. The searchable extension is
+`analysis/overlay_comparison/verified_family_anchors.csv`; the enriched family
+database is under `analysis/reconstruction_pipeline/verified_family_expansion_001/`.
+
+The search covered 658 generated families, 1,526 family members, 5,364
+fingerprint rows, and 3,184 pairwise matches. Most verified-family siblings
+were already verified or had prior attempts. Only six previously unattempted
+members met the high-confidence gate, so the queue was not padded to 100:
+three F0058 animation siblings, MAIN:8012f5e4 in the F0523 movement pattern,
+STAGE05:801da538 as a byte-global F0058 extension, and STAGE03:801e04f0 as a
+guarded F0523 extension. STAGE03:801dd1f8 was excluded as a weaker,
+near-structural table-dispatch hypothesis.
+
+The six readable C adaptations compile and assemble under the modern harness.
+Their target assembly boundaries are independently present and consistent with
+the raw target byte counts (6/6 boundary-qualified), all relocations are
+resolved (10 total, 0 unresolved), but none is exact: canonical matches 0/6,
+raw matches 0/6, and SHA-256 equalities 0/6. The failure class is genuine
+compiler/code-generation mismatch; no instructions were truncated, normalized,
+or ignored. Per-row mismatch words are 24, 24, 24, 10, 27, and 17.
+
+The new historical queue is
+`analysis/reconstruction_pipeline/historical_verification_queue_verified_family_expansion_001.csv` and its C89 preflight passed 6/6. It is ready for
+the external historical runner, but no historical compiler was invoked in this
+checkpoint. The seven pilot-004 sources remain in their separate seven-row
+queue. The verified ledger remains 413 unique identities with no duplicates.
+
+The dynamic classifier was regenerated after the campaign and remains at 4,360
+eligible functions: 607 EASY, 3,600 NEEDS_RESEARCH, and 153 UNVERIFIABLE.
+The six new sources are now recorded as modern-nonmatching NEEDS_RESEARCH rows
+with their readable source paths and family evidence; this does not alter the
+413-row verified ledger or the seven pilot-004 pending rows.
+
+## Independent object queues and object-animation evidence — 2026-12-17
+
+The two historical queues `verified_family_expansion_001` and
+`subsystem_simple_object_008_pilot_004` were audited independently, covering 52
+objects and 13 function identities. Only `main:MAIN:8012f5e4` and
+`overlay:STAGE03:801e04f0` pass strict raw comparison. Both are independently
+boundary-qualified under GCC 2.7.2, have equal candidate/target SHA-256 values,
+and have fully resolved relocations; both are present exactly once in the
+reconciled 415-row ledger. The remaining 11 are nonmatches: one has qualified
+boundaries in all four profiles and a genuine one-word code-generation
+mismatch, while ten have genuine mismatches plus at least one control-profile
+ELF `FUNC` size gap. The audit found zero SHA-256 failures, relocation failures,
+or unresolved relocations. Boundary gaps never authorize ignoring bytes.
+
+The reusable object model has independent pool evidence for five pools:
+A=`DAT_8015b174`/64 records/`0x60` stride, B=`DAT_801b12ac`/32/`0x60`,
+C=`DAT_801d184c`/64/`0x40`, D=`DAT_801b1eec`/32/`0x50`, and
+E=`DAT_801cf848`/128/`0x40`. All five use an active byte at offset zero and
+first-inactive scanning. Pool A's selected-record clear at `+0x48` and pool B's
+allocator/cleanup word at `+0x38` are pool-specific evidence; equal C/E strides
+do not establish equal layouts.
+
+`DAT_8014ff74` is a two-level animation pointer table. Its selected records are
+four bytes (`s16` frame/command marker, `u8` duration, `u8` phase/subtimer), and
+the shared animation surface is object offsets `+0x27`, `+0x28`, `+0x2e`,
+`+0x30`, `+0x31`, and `+0x32`; the `+0x32` meaning remains inferred. Confirmed
+state/type dispatch tables are MAIN `0x8015222c` for pool B and MAIN
+`0x8015029c` for pool E; overlay tables remain module-local hypotheses.
+
+The field-access database covers 2,572 related functions and 41 offsets (19
+confirmed, 16 inferred, 6 unknown). An independent audit of the original 18
+inferred fields promoted only `+0x1c` x acceleration and `+0x20` y
+acceleration, supported by verified movement-helper anchors; the other 16
+remain inferred because recurrence alone does not prove a universal semantic
+or pool-independent contract. The 270-candidate universe contains 257 genuine
+object-relative field-access candidates and 13 stack-only/no-object-evidence
+rows retained as tooling-limit records. This is a reuse/prioritization measure,
+not an exact-match forecast. The five-source
+pilot passed C89 and modern object generation but produced 0/5 strict raw
+matches; its isolated historical queue is prepared separately from completed
+queues.
+
+## Object-animation candidate ranking — 2026-12-17
+
+The five-source pilot queue is ready for external WSL execution with this
+isolated command:
+
+```text
+cd /mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation && MM8_GAME_ROOT='/mnt/c/Users/Ricardo/Desktop/Mega Man 8 (USA)' python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/historical_verification_queue_object_animation_subsystem_001.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/object_animation_subsystem_001 --workers 4 --reuse --resolve-symbols
+```
+
+No historical run was started here. The ranked inventory covers all 270 prior
+non-verified candidates. After excluding stack/frame bases from the scanner,
+257 have genuine object-relative field accesses and 13 are explicitly retained
+as tooling-limit rows with no such evidence. The ranking considers confirmed
+offsets, inferred offsets, operation width and signedness, shared structure and
+signature recurrence, prior raw mismatch counts, GCC 2.7.2 observations, and
+reusable verified patterns. It finds 77 total width/signedness suspects (66
+width, 21 signedness, overlapping sets), of which 26 directly conflict with a
+confirmed field type (5 width and 21 signedness). The other 61 depend on
+inferred or unknown field semantics; this is evidence for targeted source
+review, not proof that a field definition caused every differing instruction.
+
+The strongest 25 are recorded in
+`analysis/object_animation_subsystem_001/top25_targeted_reconstruction.csv`.
+They are a bounded review queue, not regenerated implementations. Existing
+pending queues are excluded from new-source selection.
+
+The inferred-field audit reviewed all original 18 inferred fields using
+cross-module, cross-subsystem, and verified-anchor evidence. Only `+0x1c` x
+acceleration and `+0x20` y acceleration were promoted; the other 16 remain
+inferred because recurrence does not establish universal semantics or a
+pool-independent layout. The current field catalog is 19 confirmed, 16
+inferred, and 6 unknown. The strict raw, boundary, SHA-256, and relocation
+requirements remain unchanged.
+
+## Object-animation boundary and type-correction findings — 2026-12-17
+
+The independent 20-object historical audit confirms that ELF `FUNC` metadata
+must be treated separately from code-generation evidence. Fifteen objects fail
+the exact target-span check: one 33-instruction target has +12 and +4-byte
+profile overruns, one 10-instruction target has a +4-byte overrun in one
+profile, and three 29-instruction pool queries are uniformly four bytes short.
+The five boundary-qualified objects still have strict raw mismatches. There
+were no SHA-256, relocation, or unresolved-relocation failures. Short or long
+symbol metadata never authorizes truncating or ignoring instructions.
+
+The confirmed type inventory contains five width and 21 signedness conflicts.
+The reusable rule is to change a source declaration only when target memory
+operations disagree with the prior generated operation. That evidence justified
+two isolated corrections: `signed char`/`u16` for the DEMO global accesses
+(`lb`/`lhu`), and `signed char *` for the STAGE03 byte table (`lb`). Twenty
+other conflicts already emit the target load/store operation and should be
+investigated through structure role, pointer provenance, function signatures,
+integer promotion, register allocation, and delay-slot scheduling instead of
+mechanically changing types. Four matrix-only stubs remain uneditable without
+readable C provenance.
+
+The modern correction run compiled and assembled both sources with zero
+unresolved relocations but produced zero exact matches. The DEMO correction
+has 31 raw mismatches in a 34-instruction candidate versus a 32-instruction
+target; the STAGE03 correction has 29 raw mismatches in a 29-instruction
+candidate versus a 36-instruction target. The latter is an important control:
+modern GCC already emits `lb` for the plain-char source on this host, so signed
+source typing is expected to matter primarily in the historical compiler lane.
+The queue is isolated at
+`analysis/reconstruction_pipeline/historical_verification_queue_object_animation_type_correction_001.csv`.
+The 415-row verified ledger and seven pending pilot-004 sources remain
+unchanged.
+
+## Compiler variant audit and selection rules — 2026-12-17
+
+The 144-object compiler-variant experiment was independently audited with
+module/address identity, independently counted target boundaries, ELF `FUNC`
+sizes, SHA-256 equality, strict raw words, and resolved relocations. The three
+reported strict potentials were all the existing
+`overlay:STAGE05:801dfb9c` regression control at three profiles. Including the
+independent resident control, there are six strict rows but zero new matching
+identities and zero duplicate new identities. No ledger promotion is allowed
+from this experiment; the ledger remains 415 unique functions.
+
+The first runner had a target-selection defect: generated MAIN manifest rows
+had an empty source-kind field, while target selection recognized MAIN only
+when `source == main`. Thus 24 MAIN rows were compared against zero target
+instructions. This is a tooling limitation, not code-generation evidence. The
+corrected runner derives target identity from `(module, virtual address)` and
+writes explicit `main`/`overlay` source kinds.
+
+The original 25 nonregressions are all baseline-preserving: 14
+`baseline-copy`, 10 `parenthesize-rhs`, and one `single-argument-temporary`;
+zero reduced the raw mismatch count and zero increased independent instruction
+similarity. Consequently there are no successful source transformations or
+cross-function applicability claims from experiment 001. Its 119 rejected
+rows decompose, under the original runner's classification, into 81 boundary
+regressions, 30 raw-worse candidate regressions, and eight regression controls.
+After independent target recovery, 62 remain boundary-qualified only in the
+corrected comparison and 49 are raw-worse; these are diagnostic
+reclassifications, not promotions.
+
+The next bounded selection is recorded in
+`analysis/reconstruction_pipeline/compiler_variant_experiment_002/`: 100
+previously unverified target-sized identities, 66 source-level variants, and two positive
+controls, split into 61 near-match, 34 branch-delay, and five call-delay
+evidence classes. It has zero overlap with experiment 001 and passed C89
+compatibility for all 68 manifest rows. No-op baseline copies are excluded
+from the new variant budget; existing baseline artifacts remain comparison
+evidence. The selection gate now requires a
+GCC 2.7.2 one-to-five-word near match, readable source, equal target/object
+instruction counts, exact ELF `FUNC` size, nonmembership in the 415-row ledger,
+and explicit module/address identity. Additional profiles remain comparison
+controls rather than compiler-identification claims.
+
+## Relocation/tooling case audit — 2026-12-17
+
+The 120 constant-materialization rows classified as unresolved-relocation or
+tooling cases were rechecked using their existing object and raw-report
+artifacts. Address-suffixed `DAT_`, `FUN_0x`, `func_0x`, and `PTR_FUN_`
+identities now resolve through explicit hexadecimal addresses, including
+supported `R_MIPS_26`, `R_MIPS_HI16`, and `R_MIPS_LO16` handling. This removed
+all unresolved records from 117 rows; all 120 still have genuine instruction
+mismatches. The remaining three unresolved records are the unsuffixed
+`ChangeTh`, `CdControlB`, and `SsSeqPause` symbols. Resident executable and
+SDK identification evidence does not safely establish their addresses, so
+they remain unresolved and cannot qualify a match.
+
+The resolver was independently tested for address-suffix, local-section
+`R_MIPS_26`, HI16/LO16 zero-addend policy, and unknown-symbol behavior in
+`tools/test_relocation_resolution.py`. A separate 20-object historical
+calibration audit reports zero current relocation-resolution failures and zero
+unresolved records. Twelve old report counters are stale because they predate
+local-section resolution; they are tracked as provenance discrepancies rather
+than treated as exact evidence. Strict raw equality and unresolved-relocation
+rejection are unchanged.
+
+## Experiment 002 audit and diagnosis-driven redesign — 2026-12-17
+
+The 272 compiler-variant results were independently rechecked. The six strict
+potential rows are only the two preserved regression controls across GCC 2.7.2,
+2.8.0, and 2.8.1. No duplicate identity or new function passed the complete
+identity, boundary, SHA-256, raw-byte, and relocation gate. Five candidate rows
+were raw-exact after relocation resolution but failed SHA-256 equality; a
+relocation-resolved word comparison is not sufficient for promotion.
+
+The 61 reported nonregressions contain one partial raw improvement: a
+`parenthesize-rhs` variant reduced `overlay:STAGE00:801e0998` from two raw
+mismatches to one under GCC 2.7.2. Its sequence ratio remained unchanged and
+the remaining word is a genuine `addiu` versus `ori` constant-materialization
+difference. The other 60 rows preserve baseline output. No instruction
+sequence similarity increased. Experiment 001 had 0/136 control-excluded raw
+reductions; experiment 002 had 6/264, all from `single-argument-temporary`
+or the one parenthesization case, yet both had zero meaningful similarity
+improvements and zero strict new identities. Generic bulk transformation is
+therefore suspended.
+
+The comparison artifacts are
+`analysis/reconstruction_pipeline/compiler_variant_comparison_001/comparison.md`
+and `improvement_rows.csv`. Future transformations must begin with a diagnosed
+target/candidate instruction mismatch and identify the corresponding C cause:
+register lifetime, expression order, branch/call delay placement, argument or
+return type, stack frame, global width, or a compiler-specific scheduling
+pattern. No transformation is eligible merely because it changes the source.
+
+The bounded replacement pilot is recorded in
+`analysis/reconstruction_pipeline/compiler_codegen_diagnosis_pilot_001/`.
+It has 11 diagnosis-driven variants: two global-word-width, two
+branch-polarity/delay, two global signed-halfword, two global-byte-width, two
+pointer-lifetime, and one dispatch-representation hypothesis. Four separate
+controls cover two verified positives and two known nonmatches. All modern
+compile/object and C89 checks passed; historical execution remains external.
+
+The 117 address-suffixed relocation cases remain nonmatching. The three
+unsuffixed symbols are now resolved only in the audit-scoped map supported by
+resident exports, function sizes, executable target identity, and SDK/BIO
+classification: `ChangeTh` at `0x800d66d4`, `CdControlB` at `0x800cf14c`, and
+`SsSeqPause` at `0x800c6320`. The map produces zero exact rows and zero
+unresolved records across the 120-case recheck. It does not weaken generic
+unknown-symbol handling or strict raw verification.
+
+## Diagnosis-driven pilot audit and pattern reuse — 2026-12-17
+
+The 44 objects returned from the diagnosis pilot were independently audited
+by module/address, target assembly span, ELF `FUNC` size, raw words, recorded
+and recomputed SHA-256 values, and relocation records. Thirteen exact
+object/profile rows collapse to eight unique identities; one case-only
+`DEMO`/`demo` pair is a duplicate identity, not a ninth function. Eight new
+identities were promoted to the reconciled 423-row ledger. No pilot object
+failed the independent SHA check or current relocation resolution. Twelve
+profile observations failed the authoritative boundary check and remain
+non-promoting.
+
+The eight promoted identities validate five reusable source patterns:
+
+- global declaration width: `u8` to `u32` changes `lbu`/zero-base output to
+  the target `lui`/`lw` sequence at the established global;
+- branch polarity and delay layout: an equivalent condition inversion and
+  body swap selects the historical branch opcode and fall-through delay
+  scheduling;
+- global byte width: evidence-backed `u32` to `u8` declarations restore the
+  two target `lbu` accesses;
+- signed global halfword: `u32` to signed `short` restores `lh`, sign
+  extension, and signed comparison behavior; and
+- pointer lifetime: one local parent-pointer temporary removes a repeated
+  object+0x4c load and lets GCC 2.7.2 retain the value in a register.
+
+The exact original mismatching tokens, source corrections, successful
+profiles, and applicability evidence are in
+`analysis/reconstruction_pipeline/historical_runs/compiler_codegen_diagnosis_pilot_001/diagnosis_corrections.csv`.
+The machine-readable pattern definitions are in
+`analysis/reconstruction_pipeline/compiler_codegen_pattern_knowledge_base.json`.
+
+The five experiment-002 raw-exact/SHA-discrepant candidates remain a
+regression guard. The new pilot has zero such rows. The diagnosis engine
+therefore treats raw comparison, boundary qualification, SHA consistency,
+and complete relocation resolution as separate mandatory gates.
+
+The next queue contains 13 high-confidence candidates: 11 branch-polarity or
+signed-halfword family members with one-to-six raw differences and two
+additional branch-family rows with larger diagnosed differences. All 13
+compile under the modern harness and pass C89 compatibility. Constant-only
+materialization cases and speculative register/scheduler variants were not
+used to fill the batch. Historical execution remains external and the broad
+variant generator remains suspended.
+
+## Diagnosis batch 003 and multi-category inventory — 2026-12-17
+
+Batch 003's eight objects were all boundary-qualified and relocation-complete.
+The signed-halfword correction fixed the `DAT_801d2928` address/load form, but
+both functions retained the same three differences under GCC 2.7.2, 2.8.0,
+and 2.8.1: branch polarity and the two swapped `addiu` constants. GCC 2.95.2
+also changed the value register. This is evidence for composing independent
+corrections, not for weakening raw comparison or treating resolved relocations
+as a match.
+
+The reusable engine now supports a generic composed diagnosis when a width
+correction and a branch/body-order correction are both independently visible.
+Batch 004 contains the two `DAT_801d2928` siblings with that composition and
+is awaiting external verification.
+
+The remaining inventory ranking scans 268 readable, nonconstant,
+non-tooling candidates and selects 50 across seven categories: switch or
+jump-table dispatch; register lifetime and temporary reuse; prototype,
+argument, and return ABI; pointer arithmetic and array indexing; loop,
+branch, and delay scheduling; global or field width and signedness; and other
+evidence-backed code generation. Each row records recurrence, direct token
+evidence, instruction-count agreement, estimated difficulty, and reuse
+potential. The inventory is a ranking, not a promotion or bulk variant run.
+
+## Diagnosis batch 002 outcome and pattern limits — 2026-12-17
+
+The 52 external objects from the second diagnosis batch produced five strict
+raw-exact object/profile rows and three unique promoted identities. The exact
+rows were independently boundary-qualified, SHA-consistent, and relocation
+complete. The ten remaining candidates contain five genuine emitted-size
+boundary failures, one mixed boundary/codegen case, and four
+boundary-qualified code-generation mismatches. There were no tooling
+limitations, SHA failures, or unresolved relocations.
+
+The lower source success rate than pilot 001 (3/13 versus 8/11) is explained
+by candidate selection: the second batch generalized the branch-polarity rule
+to family members whose targets also changed global-width loads, jump/value
+materialization, register allocation, or instruction count. The signed
+halfword rule likewise encountered additional globals, unresolved address
+forms, and call-delay/register differences. These unsuccessful applications
+are recorded in the pattern knowledge base and
+`analysis/reconstruction_pipeline/historical_runs/compiler_codegen_diagnosis_batch_002/nonmatching_classification.csv`.
+
+The engine now requires a small diagnosed instruction-difference estimate for
+branch and single-global signed-halfword corrections, rejects mixed
+multi-global cases, and allows a pattern to fall through to a more specific
+width diagnosis instead of returning early. Two cross-module siblings expose
+the same `DAT_801d2928` `lh` versus `lw` discrepancy. They form the next
+two-source evidence extension and remain pending historical validation.
+
+## Batch 004 compound correction and indexed dispatch — 2026-12-17
+
+The independent batch-004 audit found six exact object/profile rows and two
+unique promoted identities. Boundaries, raw words, resolved-byte SHA-256
+values, and relocations all passed. Compared with batch 003, the compound
+correction removes exactly three raw instruction differences per identity:
+the `beq`/`bne` polarity at instruction 3 and the reversed `0x130`/`0x10`
+`addiu` bodies at instructions 8 and 12. The `DAT_801d2928` signed-halfword
+change supplies the correct `lui`/`lh` materialization. This validates the
+compound pattern for GCC 2.7.2, 2.8.0, and 2.8.1 only when the same global,
+equal ELF instruction count, one flat source condition, and exactly those
+three residual words are present. GCC 2.95.2's additional register choice is
+outside the pattern.
+
+The 268-candidate inventory is filtered, not exhaustive: it excludes the
+428-row ledger, active queues, and rows whose evidence is only constant
+materialization, unresolved relocation, or an unbounded token mismatch.
+Within it, 182 rows were flagged by indexed-load/indirect-call evidence. The
+target instruction shape is `sll` + table address + `lw` + `jalr`; therefore
+these are function-pointer/callback dispatches rather than compiler-generated
+switch jump tables (`jr`). Independent classification found 173 direct
+indexed callback tables and 9 state-machine-like dispatches with object-field
+work or a conditional after the handler. All 182 show table-address/type
+evidence; no candidate was promoted by masking that difference.
+
+The 25-source switch-dispatch pilot applies only a mechanical, source-visible
+correction: scalar byte table declarations become `code` pointer arrays and
+the decompiler's explicit byte arithmetic is removed. Modern GCC emits a
+tail-call form for these void callbacks, so the pilot remains historically
+pending. Its results must be evaluated with the same boundary, raw-byte,
+resolved SHA-256, and relocation gates.
+
+## Compiler switch-dispatch pilot audit — 2026-12-17
+
+The independent audit of `compiler_switch_dispatch_pilot_001` covered all 25
+queued identities across four historical profiles: 100 object/profile rows.
+Every object compiled and assembled. The strict audit found 25/100 raw-exact
+objects, all 25 from `gcc-2.7.2-psx-o2-g0`; the other three profiles produced
+75 genuine raw nonmatches. All 25 exact objects have the original module and
+virtual address, an equal target/ELF `FUNC` boundary, independent target and
+candidate SHA-256 values, zero unresolved relocations, and fully resolved
+`R_MIPS_26`, `R_MIPS_HI16`, and `R_MIPS_LO16` fields. The queued source marker
+and source SHA-256 also passed for all 100 rows. The queue and verified ledger
+have no duplicate `(module,address)` identities.
+
+The aggregate report's 25/25 result is a raw-lane result, not a canonical
+profile result. The profile CSVs retain `matching_status=nonmatching` because
+the normalized instruction-token matcher does not recognize the historical
+object's indexed dispatch representation as canonical. The runner separately
+collects `raw_match_status`; GCC 2.7.2 has
+`exact_with_resolved_relocations` for all 25, so the aggregate marks each
+identity `profile-raw-matching`. This is a reporting distinction, not a reason
+to infer canonical matching or compiler identification. The independent audit
+and ledger reconciliation are authoritative for promotion; 16 pilot identities
+were already in the ledger, so only 9 new identities were promoted.
+
+On this indexed `jalr` sample, GCC 2.7.2 is the only tested historical profile
+that reproduces the original dispatch sequences. GCC 2.8.0, GCC 2.8.1, and
+GCC 2.95.2 compile all 25 but reproduce none strictly. This is a profile
+behavior on the dispatch source shape, not definitive identification of the
+game's compiler.
+
+## Reusable indexed function-pointer table pattern
+
+The formal pattern is `indexed-function-pointer-table-type`, defined in
+`config/reconstruction_patterns.json` and implemented by
+`tools/prepare_switch_dispatch_pilot.py`. It recognizes a target `jalr`
+through a word `lw`, with a four-byte `sll index,2` scale, and a source that
+declares a scalar `volatile unsigned char` table plus a
+`typedef void (*code)(void)` casted indexed callback. The correction changes
+the declaration to `extern code TABLE[]` and the call to `TABLE[index]()`.
+
+The validated model is deliberately narrow: the index is an eight-bit byte or
+byte-like selector, each table element is four bytes, the table address is
+materialized by module-qualified absolute HI16/LO16 addressing, and the loaded
+callback uses the normal volatile register/`jalr` ABI with no invented object
+argument. The callback must be the terminal operation apart from its delay-slot
+and epilogue. State-machine dispatches with post-callback field loads, stores,
+branches, or additional calls are excluded; so are `jr` jump tables,
+unresolved/address-only tables, and incompatible callback signatures.
+
+The recognizer reports all 182 original dispatch rows, analyzes the 157 rows
+remaining after the pilot, and preserves duplicate spelling aliases under the
+same module/address identity. It classified the remaining rows as 148 direct
+callback tables and 9 state-machine dispatches; 12 rows lack the complete
+mechanical correction evidence. Of the remaining unverified identities, 100
+direct tables passed the guard and were prepared in the isolated bounded
+manifest `compiler_switch_dispatch_batch_002/historical_queue.csv`. Its modern
+lane compiled 100/100, with 0/100 modern exact matches; no historical objects
+were generated in this environment. Structural incompatibilities remain in
+the inventory rather than being force-corrected.
+
+The next historical command, when an external historical compiler environment
+is available, is:
+
+```text
+python3 tools/run_historical_queue.py --queue analysis/reconstruction_pipeline/compiler_switch_dispatch_batch_002/historical_queue.csv --source-root reconstruction/manual_candidates --results-dir analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002 --workers 4 --reuse --resolve-symbols
+```
+
+The queue is compatibility-clean and intentionally stops before that external
+step. The initial local attempt was blocked by the host seccomp policy with
+`SIGSYS` on compat syscall 384 before compiler output. A completed isolated
+batch-002 historical run is now present and independently audited below;
+fresh reruns remain subject to the runtime blocker. Existing sources, pilot
+reports, verified ledger rows, and SHA defect guards remain preserved.
+
+## Compiler switch-dispatch batch-002 audit and 500-function milestone
+
+The completed batch-002 audit covered 400 historical objects: 100 candidates
+under each of four profiles. All 100 GCC 2.7.2 objects were strict raw exact;
+the 300 observations from GCC 2.8.0, GCC 2.8.1, and GCC 2.95.2 were strict
+nonmatches. Independent checks found zero exact-boundary failures, SHA-256
+failures, relocation failures, unresolved relocations, provenance failures,
+queue aliases, or ledger duplicates. The exact objects had fully resolved
+MIPS relocations and independently recomputed original/candidate hashes.
+
+The batch promoted exactly 100 new identities. No candidate identity was
+previously present in the 437-identity ledger, and the updated ledger contains
+537 unique module/address identities. No candidate match was rejected after
+the strict audit; the 300 nonmatching profile observations are retained as
+negative compiler evidence. GCC 2.7.2 therefore remains the exclusive tested
+historical compiler reproducing this dispatch pattern in both the 25-function
+pilot and the 100-function batch.
+
+The automated correction had a 100/100 (100%) strict raw success rate on its
+selected sources and zero selected false-positive recognitions. Its supported
+shape is a target `jalr` through a word `lw` after `sll index,2`, paired with a
+source scalar byte table, an eight-bit selector, a four-byte element stride,
+and a `void (*)(void)` callback expression. The table address remains an
+absolute, module-qualified HI16/LO16 relocation subject to independent
+resolution. It must be a callback-only tail; post-callback field work,
+branches, stores, additional calls, `jr` switch tables, unresolved table
+addresses, and incompatible signatures are excluded.
+
+The complete dispatch inventory contained 182 rows: 173 direct indexed
+callback candidates and 9 state-machine candidates. The follow-up selection
+correctly excluded the state-machine structures and 3 additional direct rows
+without complete mechanical evidence, for 12 non-correctable rows. This is a
+recognition limitation by design, not a failed match. Detailed milestone
+artifacts are in
+`analysis/reconstruction_pipeline/milestones/compiler_switch_dispatch_500_milestone.md`
+and `.json`; the complete object audit remains in the batch historical-run
+directory.

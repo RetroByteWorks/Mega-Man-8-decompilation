@@ -1,0 +1,8 @@
+table_or_field,format,relationship,evidence_status,evidence
+DAT_8014ff74,two-level pointer table,group byte 0x27 -> sequence index byte -> 4-byte record,confirmed,"8010488c, 801048dc, 801049c0"
+MM8AnimationRecord,4-byte sequence record,s16 frame/command; u8 duration; u8 phase/subtimer,confirmed-widths/partial-semantics,8010488c and 801049c0
+object +0x28,cursor pointer,points at current 4-byte animation record,confirmed,8010488c stores; 801049c0 advances
+object +0x2e,frame marker,signed marker; high bit selects backward command path,confirmed,801049c0 and 80104a40
+object +0x30,sequence index,selected byte index,confirmed,8010488c and 801048dc
+object +0x31,duration timer,decrement/reload byte,confirmed,801049c0
+object +0x32,phase/subtimer or flags,byte value is consumed by related routines; command encoding unknown,inferred,animation-family cross-references

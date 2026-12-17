@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "patterns": [
+    {
+      "id": "indexed-function-pointer-table-type",
+      "description": "A decompiler scalar-byte declaration that is actually an indexed table of four-byte void callbacks.",
+      "applicability": {
+        "target_required": [
+          "jalr through a loaded word",
+          "sll index by 2 before the word load",
+          "callback-only tail after jalr (delay slot may be nop)"
+        ],
+        "source_required": [
+          "typedef void (*code)(void)",
+          "volatile unsigned char PTR_FUN/PTR_LAB/DAT scalar declaration",
+          "casted indexed callback expression using that symbol"
+        ],
+        "index_width_bits": 8,
+        "table_element_width_bytes": 4,
+        "table_addressing": "absolute HI16/LO16 target table address; preserve module-qualified identity and relocations"
+      },
+      "correction": {
+        "declaration": "extern code TABLE[];",
+        "expression": "TABLE[index]();",
+        "preserve": ["callback signature", "index mask/width", "module/address identity", "raw relocation evidence"]
+      },
+      "register_and_abi_evidence": {
+        "index": "byte/parameter selector is zero-extended or otherwise visibly constrained before sll",
+        "table_address": "HI16/LO16 materializes the table base in at; indexed word load uses the scaled selector",
+        "callee": "loaded function address is in a volatile register and invoked by jalr; no implicit object argument is added"
+      },
+      "limitations": [
+        "Do not apply to state-machine dispatch with object/state work after the callback.",
+        "Do not apply to jr jump tables, switch lowering, unresolved table addresses, or incompatible callback signatures.",
+        "A typed-array correction is source evidence, not historical compiler proof.",
+        "Promotion still requires independent FUNC boundary, original-byte SHA-256, and fully resolved relocations."
+      ],
+      "verification": {
+        "modern": "independent modern compile/canonical/raw report",
+        "historical": "bounded profile queue with per-profile raw audit",
+        "promotion_key": "(module, virtual address)"
+      }
+    }
+  ]
+}

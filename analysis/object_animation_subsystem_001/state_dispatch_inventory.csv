@@ -1,0 +1,4 @@
+module,address_or_symbol,role,relationship,evidence_status,evidence
+MAIN,0x8015222c,pool-B state/type table,object +0x06 selects handler,confirmed,STAGE00 801d81b4 and pool-B evidence
+MAIN,0x8015029c,pool-E state/type table,object +0x06 selects handler,confirmed,resident pool-E dispatcher 8011ef28
+overlay,stage-local PTR_FUN tables,overlay object state dispatch,byte state/substate selects local handler,inferred,related overlay exports; individual table identities remain module-specific

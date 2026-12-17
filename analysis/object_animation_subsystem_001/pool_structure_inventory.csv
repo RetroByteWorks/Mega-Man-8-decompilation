@@ -1,0 +1,6 @@
+pool,base_symbol,range_bytes,stride_bytes,capacity,active_test,allocation_policy,selected_record_action,confirmed_field_offsets,inferred_field_offsets,evidence_status,evidence
+A,DAT_8015b174,0x1800,0x60,64,lbu +0,first inactive,clear +0x48,+0x00 active; +0x06 type; +0x48 clear,tail fields not generalized,confirmed,allocator 8010559c; query 80105d48
+B,DAT_801b12ac,0xc00,0x60,32,lbu +0,first inactive,clear +0x38,+0x00 active; +0x06 type; +0x38 allocator/cleanup,other tail fields pool-specific,confirmed,allocator 80105628; dispatcher 801d81b4; query 80105c60
+C,DAT_801d184c,0x1000,0x40,64,lbu +0,first inactive,none established,+0x00 active,tail fields unknown,confirmed,allocator/scan 801056b4 and child creator 80116884
+D,DAT_801b1eec,0xa00,0x50,32,lbu +0,first inactive,none established,+0x00 active; +0x06 type,tail fields not generalized,confirmed,scan 801056f4; query 80105dbc
+E,DAT_801cf848,0x2000,0x40,128,lbu +0,first inactive,none established,+0x00 active; +0x06 dispatch; +0x34/+0x36 shadows,tail fields pool-specific,confirmed,scan 80105770; dispatcher 8011ef28

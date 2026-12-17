@@ -1,0 +1,26 @@
+{
+  "independent_cross_reference_policy": "verified anchors and cross-module/cross-subsystem recurrence required; repeated access alone does not promote a universal field meaning",
+  "inferred_fields_audited": 18,
+  "promoted_to_confirmed": [
+    "0x1c",
+    "0x20"
+  ],
+  "retained_inferred": [
+    "0x01",
+    "0x02",
+    "0x03",
+    "0x04",
+    "0x05",
+    "0x07",
+    "0x08",
+    "0x24",
+    "0x25",
+    "0x32",
+    "0x38",
+    "0x3c",
+    "0x43",
+    "0x4c",
+    "0x4d",
+    "0x5c"
+  ]
+}

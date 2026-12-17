@@ -1,0 +1,47 @@
+{
+  "boundary_failures": 0,
+  "case_alias_identities": 0,
+  "duplicate_object_references": 0,
+  "duplicate_profile_observations": 4,
+  "ledger_rows_after_reconciliation": 428,
+  "new_ledger_rows_promoted": 2,
+  "pattern_counts": {
+    "branch-polarity-and-delay": {
+      "all": 5,
+      "anchors": 0,
+      "remaining": 0
+    },
+    "global-byte-width": {
+      "all": 2,
+      "anchors": 0,
+      "remaining": 0
+    },
+    "global-signed-halfword": {
+      "all": 2,
+      "anchors": 0,
+      "remaining": 1
+    },
+    "global-signed-halfword+branch-polarity-and-delay": {
+      "all": 2,
+      "anchors": 2,
+      "remaining": 0
+    },
+    "global-word-width": {
+      "all": 2,
+      "anchors": 0,
+      "remaining": 0
+    },
+    "pointer-lifetime-reuse": {
+      "all": 2,
+      "anchors": 0,
+      "remaining": 0
+    }
+  },
+  "queue_objects": 8,
+  "relocation_failures": 0,
+  "sha256_failures": 0,
+  "strict_exact_object_rows": 6,
+  "strict_function_keys": 2,
+  "strict_policy": "module/address identity, authoritative ELF boundary, raw instruction equality, independent SHA-256 recomputation matching the recorded target/candidate hashes, and fully resolved relocations are all required",
+  "strict_unique_module_address_identities": 2
+}

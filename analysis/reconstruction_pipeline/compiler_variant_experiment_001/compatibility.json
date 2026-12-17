@@ -1,0 +1,8 @@
+{
+  "compatible": true,
+  "findings": [],
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_variant_experiment_001/execution_manifest.csv",
+  "schema": 1,
+  "source_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/reconstruction/manual_candidates/compiler_variant_experiment_001",
+  "sources": 36
+}

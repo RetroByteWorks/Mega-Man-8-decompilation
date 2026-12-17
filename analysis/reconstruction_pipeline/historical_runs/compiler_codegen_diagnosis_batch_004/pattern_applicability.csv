@@ -1,0 +1,16 @@
+function_key,module,address,pattern,raw_mismatch_count,instruction_difference_estimate,candidate_instruction_count,target_instruction_count,source_path,eligible_remaining,strict_verified_anchor
+overlay:STAGE03:801e38d0,STAGE03,0x801e38d0,global-word-width,3,3,12,12,reconstruction/manual_candidates/manual_batch_007/overlay__STAGE03__801e38d0.c,false,false
+overlay:STAGE0D:801df010,STAGE0D,0x801df010,global-word-width,3,3,12,12,reconstruction/manual_candidates/manual_batch_007/overlay__STAGE0D__801df010.c,false,false
+overlay:STAGE03:801e3794,STAGE03,0x801e3794,branch-polarity-and-delay,4,4,18,18,reconstruction/manual_candidates/easy_campaign_batch_004/overlay__STAGE03__801e3794.c,false,false
+overlay:STAGE0D:801deed4,STAGE0D,0x801deed4,branch-polarity-and-delay,4,4,18,18,reconstruction/manual_candidates/easy_campaign_batch_004/overlay__STAGE0D__801deed4.c,false,false
+overlay:demo:801db46c,DEMO,0x801db46c,global-byte-width,2,2,20,20,reconstruction/manual_candidates/easy_campaign_batch_006/overlay__DEMO__801db46c.c,false,false
+overlay:STAGE06:801e0c34,STAGE06,0x801e0c34,global-signed-halfword,3,3,21,21,reconstruction/manual_candidates/easy_campaign_batch_007/overlay__STAGE06__801e0c34.c,false,false
+overlay:STAGE06:801e0c88,STAGE06,0x801e0c88,global-signed-halfword,3,3,30,30,reconstruction/manual_candidates/subsystem_simple_object_007/overlay__STAGE06__801e0c88.c,true,false
+overlay:STAGE03:801e5f34,STAGE03,0x801e5f34,pointer-lifetime-reuse,3,3,14,14,reconstruction/manual_candidates/subsystem_simple_object_006/overlay__STAGE03__801e5f34.c,false,false
+overlay:STAGE0B:801e59c4,STAGE0B,0x801e59c4,pointer-lifetime-reuse,3,3,14,14,reconstruction/manual_candidates/subsystem_simple_object_006/overlay__STAGE0B__801e59c4.c,false,false
+overlay:DEMO:801db46c,DEMO,0x801db46c,global-byte-width,3,3,20,20,reconstruction/manual_candidates/easy_campaign_batch_006/overlay__DEMO__801db46c.c,false,false
+main:MAIN:80127f18,MAIN,0x80127f18,branch-polarity-and-delay,4,4,16,15,reconstruction/manual_candidates/manual_batch_007/main__MAIN__80127f18.c,false,false
+overlay:STAGE08:801dff4c,STAGE08,0x801dff4c,branch-polarity-and-delay,4,4,10,10,reconstruction/manual_candidates/manual_batch_004/overlay__STAGE08__801dff4c.c,false,false
+overlay:STAGE0D:801eeb6c,STAGE0D,0x801eeb6c,branch-polarity-and-delay,4,4,10,10,reconstruction/manual_candidates/manual_batch_004/overlay__STAGE0D__801eeb6c.c,false,false
+overlay:STAGE06:801ddc3c,STAGE06,0x801ddc3c,global-signed-halfword+branch-polarity-and-delay,6,6,17,17,reconstruction/manual_candidates/easy_campaign_batch_003/overlay__STAGE06__801ddc3c.c,false,true
+overlay:STAGE0D:801e58e4,STAGE0D,0x801e58e4,global-signed-halfword+branch-polarity-and-delay,6,6,17,17,reconstruction/manual_candidates/easy_campaign_batch_003/overlay__STAGE0D__801e58e4.c,false,true

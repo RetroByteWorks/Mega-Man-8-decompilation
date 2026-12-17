@@ -1,0 +1,11 @@
+{
+  "boundary_failures": 0,
+  "boundary_qualified": 6,
+  "functions": 6,
+  "genuine_codegen_mismatches": 6,
+  "ledger_baseline_preserved": 413,
+  "promoted": 0,
+  "raw_exact": 0,
+  "sha256_equal": 0,
+  "unresolved_relocations": 0
+}

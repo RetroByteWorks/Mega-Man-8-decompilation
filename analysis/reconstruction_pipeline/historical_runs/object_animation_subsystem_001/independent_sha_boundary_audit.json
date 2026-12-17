@@ -1,0 +1,23 @@
+{
+  "audit_csv": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/object_animation_subsystem_001/independent_sha_boundary_audit.csv",
+  "canonical_matching_objects": 0,
+  "compiled_objects_audited": 20,
+  "duplicate_object_references": 0,
+  "expected_compiled_objects": 20,
+  "identity_boundary_failures": 15,
+  "independent_raw_exact_functions": 0,
+  "independent_raw_exact_objects": 0,
+  "missing_queue_keys": [],
+  "profile_reports": 4,
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_object_animation_subsystem_001.csv",
+  "queue_functions": 5,
+  "raw_policy": "strict external target bytes; exact raw words only after explicit supported MIPS relocation resolution (R_MIPS_26/HI16/LO16, including ELF-local .text R_MIPS_26 section offsets); unresolved relocations never count",
+  "raw_status_reported_counts": {
+    "nonmatching": 20
+  },
+  "relocation_failures": 0,
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/object_animation_subsystem_001",
+  "schema": 1,
+  "sha256_failures": 0,
+  "unresolved_relocations": 0
+}

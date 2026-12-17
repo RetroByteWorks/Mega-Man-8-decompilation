@@ -1,0 +1,26 @@
+/* Assembly-guided manual reconstruction; subsystem-simple-object-008.
+ * Identity: overlay:STAGE05:0x801e1698.
+ * Evidence: animation; resident target 801049c0 FUN_801049c0.
+ * Target assembly, boundaries, and structure offsets were independently reviewed. */
+#include "subsystem_simple_object_008__mm8_simple_object_008_types.h"
+
+extern int FUN_801049c0();
+extern int FUN_80106214();
+
+void FUN_801e1698(int param_1)
+
+{
+  char cVar1;
+  
+  FUN_801049c0();
+  FUN_80106214(param_1);
+  cVar1 = *(char *)(param_1 + 0x50) + -1;
+  *(char *)(param_1 + 0x50) = cVar1;
+  if (cVar1 == '\0') {
+    *(u8 *)(param_1 + 4) = 0;
+    *(u8 *)(param_1 + 0x50) = 2;
+    *(char *)(param_1 + 3) = *(char *)(param_1 + 3) + '\x01';
+  }
+  return;
+}
+

@@ -1,0 +1,30 @@
+{
+  "compile_ready": 272,
+  "nonregressions": 61,
+  "plan": {
+    "baseline_copies_included": false,
+    "comparison_profiles": [
+      "gcc-2.8.0-psx-o2-g0",
+      "gcc-2.8.1-psx-o2-g0",
+      "gcc-2.95.2-psx-o2-g0"
+    ],
+    "duplicate_variants_rejected": 0,
+    "excluded_prior_identities": 22,
+    "generated_variants": 66,
+    "max_functions": 100,
+    "max_variants_per_function": 16,
+    "profile": "gcc-2.7.2-psx-o2-g0",
+    "regression_controls": 2,
+    "selected_functions": 100,
+    "selection_policy": "existing GCC 2.7.2 artifacts; nonverified; raw mismatch count 1..5; source exists; ELF FUNC size equals target instruction bytes; no-op baseline copies excluded unless explicitly requested",
+    "strict_requirements": [
+      "independent ELF FUNC boundary",
+      "strict raw bytes",
+      "SHA-256",
+      "fully resolved relocations"
+    ]
+  },
+  "regressions_rejected": 211,
+  "results": 272,
+  "strict_potential": 6
+}

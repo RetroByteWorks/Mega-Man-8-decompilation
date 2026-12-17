@@ -1,0 +1,64 @@
+{
+  "analysis_csv": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_switch_dispatch_batch_002/remaining_dispatch_analysis.csv",
+  "duplicate_identity_groups": {
+    "STAGE00:801e0188": [
+      "overlay:stage00:801e0188",
+      "overlay:STAGE00:801e0188"
+    ],
+    "STAGE09:801d9210": [
+      "overlay:stage09:801d9210",
+      "overlay:STAGE09:801d9210"
+    ]
+  },
+  "inventory": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_switch_dispatch_pilot_001/switch_dispatch_inventory.csv",
+  "pattern_guard": {
+    "callback_signature": "void (*)(void)",
+    "excluded_structures": [
+      "state-machine post-dispatch work",
+      "switch/jump-table jr",
+      "unresolved or address-only correction"
+    ],
+    "id": "indexed-function-pointer-table-type",
+    "index_width_bits": 8,
+    "promotion_policy": "historical raw exactness still requires independent module/address, FUNC boundary, SHA-256, and resolved-relocation audit",
+    "required_source_evidence": [
+      "scalar volatile unsigned char table",
+      "casted indexed callback expression"
+    ],
+    "required_target_evidence": [
+      "jalr",
+      "lw",
+      "sll index,2"
+    ],
+    "table_element_width_bytes": 4
+  },
+  "pilot_manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_switch_dispatch_pilot_001/pilot_manifest.csv",
+  "pilot_rows": 25,
+  "recognition_status_counts": {
+    "already-historically-verified": 141,
+    "deferred-state-machine-dispatch": 9,
+    "deferred-structurally-incompatible": 3,
+    "unselected-correction-eligible": 4
+  },
+  "remaining_category_counts": {
+    "direct indexed callback table": 148,
+    "state-machine dispatch": 9
+  },
+  "remaining_correction_counts": {
+    "false": 12,
+    "true": 145
+  },
+  "remaining_rows": 157,
+  "remaining_unique_identities": 155,
+  "remaining_unverified_correction_eligible_unique_identities": 4,
+  "remaining_unverified_unique_identities": 14,
+  "schema": 1,
+  "selection": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_switch_dispatch_batch_002/historical_queue.csv",
+  "selection_category_counts": {
+    "direct indexed callback table": 100
+  },
+  "selection_rows": 100,
+  "selection_unique_identities": 100,
+  "total_inventory_rows": 182,
+  "total_inventory_unique_identities": 180
+}

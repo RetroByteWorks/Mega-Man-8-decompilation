@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "confirmed_conflicts": 26,
+  "width_conflicts": 5,
+  "signedness_conflicts": 21,
+  "justified_source_corrections": 2,
+  "catalogue_conflicts_without_source_opcode_change": 20,
+  "unreadable_matrix_stubs": 4,
+  "modern_exact": 0,
+  "modern_compile_failures": 0,
+  "modern_object_failures": 0,
+  "corrected_unresolved_relocations": 0,
+  "verified_ledger_count": 415,
+  "pending_pilot_004_sources": 7
+}

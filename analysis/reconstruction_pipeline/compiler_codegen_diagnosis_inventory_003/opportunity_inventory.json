@@ -1,0 +1,23 @@
+{
+  "eligible_candidates_scanned": 268,
+  "recurrence_by_category": {
+    "global/field width and signedness": 2,
+    "loop/branch/delay scheduling": 4,
+    "other evidence-backed codegen": 4,
+    "pointer arithmetic/array indexing": 10,
+    "prototype/argument/return ABI": 22,
+    "register lifetime/temporary reuse": 44,
+    "switch/jump-table dispatch": 182
+  },
+  "selected_candidates": 50,
+  "selected_categories": {
+    "global/field width and signedness": 2,
+    "loop/branch/delay scheduling": 4,
+    "other evidence-backed codegen": 4,
+    "pointer arithmetic/array indexing": 10,
+    "prototype/argument/return ABI": 10,
+    "register lifetime/temporary reuse": 10,
+    "switch/jump-table dispatch": 10
+  },
+  "selection_policy": "Readable C, nonconstant/nontooling evidence, raw mismatch <=8, instruction-difference estimate <=14, recurrence and reusable source evidence ranked; no source is promoted by ranking."
+}

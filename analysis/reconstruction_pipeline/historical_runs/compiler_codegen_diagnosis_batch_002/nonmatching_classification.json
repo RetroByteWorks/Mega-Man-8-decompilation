@@ -1,0 +1,10 @@
+{
+  "classifications": {
+    "boundary-failure-genuine-emitted-size": 5,
+    "genuine-codegen-mismatch": 4,
+    "mixed-boundary-and-codegen": 1
+  },
+  "nonmatching_candidates": 10,
+  "policy": "Boundary failures are not promoted; section padding is reported separately; no mismatch or unresolved relocation is ignored.",
+  "tooling_limitation_candidates": 0
+}

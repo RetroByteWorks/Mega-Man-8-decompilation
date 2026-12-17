@@ -150,3 +150,67 @@ Modern campaign waves may continue while `modern_campaign_authorized` is true.
 `tools/run_historical_queue.py` must report historical profile matches before a
 candidate receives `historically-verified-candidate`; the current host runtime
 blocker prevents that final promotion.
+
+## Diagnosis-driven historical queue workflow
+
+`tools/audit_codegen_diagnosis_pilot.py` independently audits returned queue
+objects and emits correction provenance, pattern applicability, and a SHA
+defect guard. `tools/reconcile_campaign_ledger.py` groups generated
+`:variant:` identities by module/address before promotion, so compiler-profile
+rows and case-only module aliases cannot duplicate the verified ledger.
+
+`tools/prepare_codegen_diagnosis_pilot.py` loads only patterns marked
+`validated` in
+`analysis/reconstruction_pipeline/compiler_codegen_pattern_knowledge_base.json`.
+It preserves the original source, rewrites only evidence-backed declarations
+or equivalent control-flow forms, runs modern object/raw checks, and emits a
+separate incremental historical queue. The current bounded queue is
+`analysis/reconstruction_pipeline/compiler_codegen_diagnosis_batch_002/`;
+its 13 candidates pass the C89 preflight. Use the queue-specific command in
+the project-state entry, not a completed 400-function queue. Do not expand
+the batch until returned historical results independently justify a pattern.
+
+The completed batch-002 audit covered 52 objects and promoted three unique
+identities. Its nonmatching classification separates emitted-size boundary
+failures from boundary-qualified code-generation mismatches and records
+section padding independently. The engine does not treat raw equality,
+section padding, or a resolved relocation as a promotion shortcut. Batch 003
+contains only the two cross-module `DAT_801d2928` signed-halfword extensions;
+it is ready for the queue-specific external command recorded in project state.
+
+## Diagnosis batch 003 audit and batch 004 handoff — 2026-12-17
+
+Batch 003's eight historical objects were independently checked against
+module/address identity, ELF boundaries, raw bytes, resolved-byte SHA-256, and
+relocations. Both two-source identities had exact 68-byte function boundaries;
+the additional 12 bytes were section padding. No boundary, SHA, duplicate,
+alias, or relocation defect was found. The signed-halfword declaration fixed
+the `lui`/`lh` materialization, but did not fix the branch polarity or the
+swapped `addiu` bodies. GCC 2.95.2 also selected a different temporary
+register. The ledger therefore remains at 426.
+
+The diagnosis engine now records these as separate source reconstruction,
+branch scheduling/body-order, and register-allocation findings rather than
+attributing them to relocation tooling. A bounded batch 004 composes the
+independently supported width and branch corrections for the same two
+identities. It has passed modern compilation and C89 checks and is intentionally
+stopped before external historical execution. The remaining inventory ranks
+50 candidates across seven recurring categories; no blind variant generation
+was resumed.
+
+## Batch 004 audit and indexed-dispatch pilot — 2026-12-17
+
+Batch 004 independently verified two new module/address identities from six
+strict object/profile rows. ELF boundaries, original bytes, resolved-byte
+SHA-256 values, and relocations all passed; the ledger is now 428 unique
+functions. The signed-halfword plus branch-polarity/body-order composition is
+validated only for the exact three-word residual signature and the documented
+GCC 2.7.2/2.8.x profiles.
+
+The previously ranked 268 rows are a filtered subset of remaining eligible
+functions. Its 182 indexed-dispatch rows contain 173 direct callback tables
+and 9 state-machine-like dispatches; none is a compiler-generated `jr`
+switch-table target. A 25-source pilot applies only the evidence-backed
+scalar-byte-to-function-pointer-table correction. Modern compilation and C89
+checks pass, but modern GCC emits a tail-call form, so the incremental
+historical queue is the next external step.

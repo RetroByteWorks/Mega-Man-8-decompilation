@@ -1,0 +1,31 @@
+{
+  "audit": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_pilot_001/independent_sha_boundary_audit.csv",
+  "audit_rows": 100,
+  "deferred_nonmatching_function_keys": [],
+  "duplicate_audit_identities": [],
+  "duplicate_existing_rows": [
+    "overlay:STAGE02:801e54ac:variant:switch_dispatch_table_001",
+    "overlay:STAGE02:801e6664:variant:switch_dispatch_table_001",
+    "overlay:STAGE02:801e7760:variant:switch_dispatch_table_001",
+    "overlay:STAGE02:801e7e14:variant:switch_dispatch_table_001",
+    "overlay:STAGE03:801d85d0:variant:switch_dispatch_table_001",
+    "overlay:STAGE03:801dbeb8:variant:switch_dispatch_table_001",
+    "overlay:STAGE03:801e0160:variant:switch_dispatch_table_001",
+    "overlay:STAGE03:801e20ac:variant:switch_dispatch_table_001",
+    "overlay:STAGE03:801e24c8:variant:switch_dispatch_table_001",
+    "overlay:STAGE03:801e2c54:variant:switch_dispatch_table_001",
+    "overlay:STAGE03:801e3058:variant:switch_dispatch_table_001",
+    "overlay:STAGE03:801e32bc:variant:switch_dispatch_table_001",
+    "overlay:STAGE03:801e3ba4:variant:switch_dispatch_table_001",
+    "overlay:STAGE03:801e53ec:variant:switch_dispatch_table_001",
+    "overlay:STAGE03:801e6b48:variant:switch_dispatch_table_001",
+    "overlay:STAGE03:801e7110:variant:switch_dispatch_table_001"
+  ],
+  "ledger_rows_after": 437,
+  "new_ledger_rows": 9,
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_pilot_001",
+  "schema": 1,
+  "strict_audited_rows": 25,
+  "strict_function_count": 25,
+  "strict_policy": "identity/boundary, independent SHA-256, supported resolved relocations, and zero unresolved relocations required"
+}

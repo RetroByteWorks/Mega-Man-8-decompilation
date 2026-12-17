@@ -1,0 +1,33 @@
+{
+  "audited_objects": 272,
+  "counts": {
+    "corrected-bucket-boundary-regressions": 170,
+    "corrected-bucket-raw-worse-regressions": 33,
+    "independent-boundary-failures": 171,
+    "independent-raw-exact-objects": 11,
+    "nonregression-baseline-preserved": 60,
+    "nonregression-instruction-similarity-improved": 0,
+    "nonregression-raw-improved": 6,
+    "nonregression-rows": 66,
+    "regression-control-results": 8,
+    "regression-results": 206,
+    "relocation-failures": 0,
+    "reported-bucket-boundary-regressions": 170,
+    "reported-bucket-nonregressions": 61,
+    "reported-bucket-raw-worse-regressions": 33,
+    "reported-bucket-regression-controls": 8,
+    "reported-nonregression-baseline-preserved": 60,
+    "reported-nonregression-raw-improved": 1,
+    "reported-nonregression-rows": 61,
+    "reported-nonregression-similarity-improved": 0,
+    "sha256-mismatches-on-raw-exact": 5,
+    "strict-potential-controls-or-ledger": 6,
+    "strict-potential-duplicate-identity-rows": 0,
+    "strict-potential-new-identities": 0,
+    "strict-potential-objects": 6
+  },
+  "experiment": "compiler_variant_experiment_002",
+  "new_matches": [],
+  "promotion_policy": "identity, independently counted boundary, SHA-256 equality, strict raw equality, and zero unresolved relocations required; controls and duplicate profiles never promote as new identities",
+  "reported_strict_potential_rows": 6
+}

@@ -1,0 +1,32 @@
+{
+  "audit_sources": [
+    "analysis/reconstruction_pipeline/historical_runs/verified_family_expansion_001/independent_sha_boundary_audit.csv",
+    "analysis/reconstruction_pipeline/historical_runs/subsystem_simple_object_008_pilot_004/independent_sha_boundary_audit.csv"
+  ],
+  "codegen_with_profile_boundary_gap": 10,
+  "expected_historical_objects": 52,
+  "functions_audited": 13,
+  "functions_by_queue": {
+    "subsystem_simple_object_008_pilot_004": 7,
+    "verified_family_expansion_001": 6
+  },
+  "genuine_codegen_only": 1,
+  "historical_objects_audited": 52,
+  "ledger_duplicate_identities": 0,
+  "ledger_rows": 415,
+  "ledger_unique_identities": 415,
+  "nonmatching_functions": 11,
+  "objects_by_queue": {
+    "subsystem_simple_object_008_pilot_004": 28,
+    "verified_family_expansion_001": 24
+  },
+  "relocation_failures": 0,
+  "sha256_failures": 0,
+  "strict_matches_missing_from_ledger": [],
+  "strict_matches_present_in_ledger": [
+    "main:MAIN:8012f5e4",
+    "overlay:STAGE03:801e04f0"
+  ],
+  "strict_raw_matches": 2,
+  "unresolved_relocations": 0
+}

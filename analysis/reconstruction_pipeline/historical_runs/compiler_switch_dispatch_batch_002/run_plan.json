@@ -1,0 +1,31 @@
+{
+  "functions": 100,
+  "profiles": [
+    {
+      "build_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002/build/gcc-2.95.2-psx-o2-g0",
+      "profile_id": "gcc-2.95.2-psx-o2-g0",
+      "status": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002/profiles/gcc-2.95.2-psx-o2-g0/historical_status.csv"
+    },
+    {
+      "build_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002/build/gcc-2.8.1-psx-o2-g0",
+      "profile_id": "gcc-2.8.1-psx-o2-g0",
+      "status": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002/profiles/gcc-2.8.1-psx-o2-g0/historical_status.csv"
+    },
+    {
+      "build_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002/build/gcc-2.8.0-psx-o2-g0",
+      "profile_id": "gcc-2.8.0-psx-o2-g0",
+      "status": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002/profiles/gcc-2.8.0-psx-o2-g0/historical_status.csv"
+    },
+    {
+      "build_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002/build/gcc-2.7.2-psx-o2-g0",
+      "profile_id": "gcc-2.7.2-psx-o2-g0",
+      "status": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002/profiles/gcc-2.7.2-psx-o2-g0/historical_status.csv"
+    }
+  ],
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_switch_dispatch_batch_002/historical_queue.csv",
+  "resolve_symbols": true,
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002",
+  "reuse": true,
+  "source_root": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/reconstruction/manual_candidates/compiler_switch_dispatch_batch_002",
+  "workers": 4
+}

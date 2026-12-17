@@ -192,7 +192,12 @@ def relocation_masks(
                 "type_name": RELOCATION_NAMES.get(relocation_type, f"R_MIPS_{relocation_type}"),
                 "symbol": symbol.get("name", ""),
                 "symbol_section": symbol.get("section"),
-                "unresolved": bool(symbol.get("undefined", True)),
+                # An undefined ELF symbol can still carry explicit address
+                # evidence in the repository's address-suffixed naming
+                # convention (DAT_, FUN_0x, func_0x, PTR_FUN_). Treat that
+                # relocation as resolved only when symbol_address() produced
+                # an address; unsuffixed SDK/global symbols remain unresolved.
+                "unresolved": resolved_address is None,
                 "mask": f"0x{mask:08x}",
                 "resolved_address": f"0x{resolved_address:08x}" if resolved_address is not None else "",
                 "resolution_source": resolution_source,

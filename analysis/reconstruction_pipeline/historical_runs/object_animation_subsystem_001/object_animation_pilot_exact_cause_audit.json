@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "source_audit": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/object_animation_subsystem_001/independent_sha_boundary_audit.csv",
+  "functions": 5,
+  "objects": 20,
+  "exact_objects": 0,
+  "boundary_failure_objects": 15,
+  "sha256_failures": 0,
+  "relocation_failures": 0
+}

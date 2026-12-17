@@ -1,0 +1,57 @@
+{
+  "conclusion": "No strict new identities. Experiment 002 has six raw-mismatch reductions, but zero sequence-similarity improvements and zero strict promotions; the transformation engine should be suspended for bulk generation and redesigned around diagnosed instruction mismatches.",
+  "experiments": [
+    {
+      "candidate_objects_control_excluded": 136,
+      "control_objects": 8,
+      "experiment": "compiler_variant_experiment_001",
+      "independent_boundary_failures_control_excluded": 62,
+      "independent_raw_delta": {
+        "regressed": 94,
+        "unchanged": 42
+      },
+      "independent_raw_delta_boundary_qualified": {
+        "regressed": 32,
+        "unchanged": 42
+      },
+      "independent_raw_exact_rows_control_excluded": 0,
+      "independent_raw_exact_sha_failures": 0,
+      "independent_relocation_failures_control_excluded": 0,
+      "independent_strict_rows_control_excluded": 0,
+      "meaningful_improvements": 0,
+      "reported_nonregression_baseline_preserved": 25,
+      "reported_nonregression_raw_improvements": 0,
+      "reported_nonregression_rows": 25,
+      "reported_nonregression_similarity_improvements": 0,
+      "strict_new_identity_policy": "strict raw equality, SHA-256 equality, independent ELF FUNC boundary, identity, and zero unresolved relocations; controls excluded",
+      "total_objects": 144
+    },
+    {
+      "candidate_objects_control_excluded": 264,
+      "control_objects": 8,
+      "experiment": "compiler_variant_experiment_002",
+      "independent_boundary_failures_control_excluded": 170,
+      "independent_raw_delta": {
+        "improved": 6,
+        "regressed": 198,
+        "unchanged": 60
+      },
+      "independent_raw_delta_boundary_qualified": {
+        "improved": 6,
+        "regressed": 28,
+        "unchanged": 60
+      },
+      "independent_raw_exact_rows_control_excluded": 5,
+      "independent_raw_exact_sha_failures": 5,
+      "independent_relocation_failures_control_excluded": 0,
+      "independent_strict_rows_control_excluded": 0,
+      "meaningful_improvements": 0,
+      "reported_nonregression_baseline_preserved": 60,
+      "reported_nonregression_raw_improvements": 1,
+      "reported_nonregression_rows": 61,
+      "reported_nonregression_similarity_improvements": 0,
+      "strict_new_identity_policy": "strict raw equality, SHA-256 equality, independent ELF FUNC boundary, identity, and zero unresolved relocations; controls excluded",
+      "total_objects": 272
+    }
+  ]
+}

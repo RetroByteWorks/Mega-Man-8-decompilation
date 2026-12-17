@@ -1,0 +1,15 @@
+{
+  "all_batch004_relocations_resolved": true,
+  "all_batch004_target_candidate_sha_equal": true,
+  "batch003_mismatch_counts": [
+    3
+  ],
+  "batch003_objects": 8,
+  "batch004_mismatch_counts": [
+    0
+  ],
+  "batch004_objects": 8,
+  "instruction_delta_rows": 6,
+  "shared_identities": 2,
+  "strict_policy": "Instruction deltas are raw-word comparisons after only supported relocation resolution; no mismatch was normalized."
+}

@@ -1,0 +1,65 @@
+/* Assembly-guided manual reconstruction; repository-local C89 aliases. */
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef unsigned long long u64;
+typedef unsigned char byte;
+typedef unsigned char u_char;
+typedef unsigned short ushort;
+typedef unsigned int uint;
+typedef int bool;
+#define false 0
+#define true 1
+typedef void (*code)();
+
+/* Target tables and data remain external read-only evidence. */
+extern code PTR_FUN_801e28dc[256];
+extern code PTR_FUN_801e7110[256];
+extern code PTR_FUN_801e9fbc[256];
+extern code PTR_FUN_801f8504[256];
+extern code PTR_FUN_801f8510[256];
+extern code PTR_FUN_801f8520[256];
+extern code PTR_FUN_801f8530[256];
+extern code PTR_FUN_801f8558[256];
+extern code PTR_FUN_801f8ba8[256];
+extern code PTR_FUN_801f8df0[256];
+extern code PTR_FUN_801f8f78[256];
+extern code PTR_FUN_801f8f84[256];
+extern u32 DAT_80159fbb;
+extern u32 DAT_8015e2cf;
+extern u32 DAT_8017035a;
+extern u32 DAT_801703f6;
+extern u32 DAT_801b2960;
+extern u32 DAT_801b2988;
+extern u32 DAT_801d291c;
+extern u32 DAT_801d2936;
+extern u32 DAT_801d293a;
+extern u32 DAT_801d2979;
+extern u32 DAT_801e5764;
+extern int FUN_801dcde4();
+extern int FUN_801df038();
+extern int FUN_801e0ee0();
+extern int FUN_801e0fd8();
+extern int FUN_801e2174();
+extern int FUN_801e5b90();
+extern int FUN_801e6100();
+extern int FUN_801ece30();
+extern int FUN_801f2d9c();
+extern int FUN_801f2dd8();
+extern int func_0x80103184();
+extern int func_0x801047c8();
+extern int func_0x8010488c();
+extern int func_0x801049c0();
+extern int func_0x80104aec();
+extern int func_0x80104ccc();
+extern int func_0x80104d00();
+extern int func_0x80104d18();
+extern int func_0x80105120();
+extern int func_0x8010544c();
+extern int func_0x80105864();
+extern int func_0x80106214();
+extern int func_0x80108e84();
+extern int func_0x80109080();
+extern int func_0x8012a5fc();
+extern int func_0x8012c108();

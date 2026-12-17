@@ -1,0 +1,51 @@
+{
+  "aggregate_raw_matching_functions": 25,
+  "aggregate_vs_profile_discrepancy": "aggregate uses raw_match_status; profile matching_status is the independent canonical-token lane and remains nonmatching for this dispatch representation",
+  "audit_rows": 100,
+  "independent_raw_exact_functions": 25,
+  "independent_raw_exact_profiles": {
+    "gcc-2.7.2-psx-o2-g0": 25
+  },
+  "independent_raw_exact_rows": 25,
+  "ledger_duplicate_identities": {},
+  "ledger_rows": 437,
+  "ledger_unique_identities": 437,
+  "new_ledger_rows_from_reconciliation": 9,
+  "policy": "promotion requires independent raw audit plus queued assembly-guided source provenance; ledger identity is module/address, never profile or variant",
+  "profile_summary": {
+    "gcc-2.7.2-psx-o2-g0": {
+      "canonical_matching": 0,
+      "canonical_nonmatching": 25,
+      "raw_exact_reported": 25,
+      "rows": 25
+    },
+    "gcc-2.8.0-psx-o2-g0": {
+      "canonical_matching": 0,
+      "canonical_nonmatching": 25,
+      "raw_exact_reported": 0,
+      "rows": 25
+    },
+    "gcc-2.8.1-psx-o2-g0": {
+      "canonical_matching": 0,
+      "canonical_nonmatching": 25,
+      "raw_exact_reported": 0,
+      "rows": 25
+    },
+    "gcc-2.95.2-psx-o2-g0": {
+      "canonical_matching": 0,
+      "canonical_nonmatching": 25,
+      "raw_exact_reported": 0,
+      "rows": 25
+    }
+  },
+  "provenance_failures": 0,
+  "provenance_ok_rows": 100,
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_switch_dispatch_pilot_001/historical_queue.csv",
+  "queue_duplicate_identities": {},
+  "queue_identity_failures": 0,
+  "queue_rows": 25,
+  "queue_unique_identities": 25,
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_pilot_001",
+  "schema": 1,
+  "strict_unique_ledger_identities_after_promotion": 25
+}

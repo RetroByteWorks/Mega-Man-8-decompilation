@@ -96,6 +96,21 @@ def compare_words(target: bytes, candidate: bytes, relocations: list[dict[str, o
     return mismatches, unresolved, resolved_count
 
 
+def resolved_candidate_sha256(candidate: bytes, relocations: list[dict[str, object]], resolve_symbols: bool) -> tuple[str, int]:
+    """Hash candidate instruction bytes after applying only resolved relocations."""
+    data = bytearray(candidate)
+    resolved_count = 0
+    for relocation in relocations:
+        offset = int(relocation["offset"])
+        word = int.from_bytes(data[offset:offset + 4], "little")
+        resolved = relocated_word(word, relocation) if resolve_symbols else None
+        if resolved is None:
+            continue
+        data[offset:offset + 4] = int(resolved).to_bytes(4, "little")
+        resolved_count += 1
+    return sha256_bytes(bytes(data)), resolved_count
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--queue", type=Path, required=True)
@@ -139,7 +154,8 @@ def main() -> int:
                     "module": module, "address": address, "object_path": str(object_path),
                     "status_reported": historical.get("status", ""), "canonical_status": historical.get("matching_status", ""),
                     "raw_status_reported": historical.get("raw_match_status", ""), "target_boundary": "", "profile_boundary": historical.get("target_instruction_count", ""),
-                    "object_text_size": "", "target_sha256_independent": "", "target_sha256_reported": "",
+                    "target_function_size_bytes": "", "candidate_function_size_bytes": "", "boundary_delta_bytes": "", "section_padding_bytes": "",
+                    "object_text_size": "", "target_sha256_independent": "", "target_sha256_reported": "", "resolved_candidate_sha256": "", "resolved_sha256_equal": "false",
                     "candidate_sha256_independent": "", "candidate_sha256_reported": "", "relocation_count": "",
                     "resolved_relocation_count": "", "unresolved_relocation_count": "", "raw_mismatch_count_independent": "",
                     "identity_and_boundary_ok": "false", "sha256_ok": "false", "relocations_ok": "false", "independent_raw_exact": "false",
@@ -211,10 +227,14 @@ def main() -> int:
                 issues.append("sha256-mismatch")
             relocations = candidate_meta.get("relocations", [])
             supported_relocations = {"R_MIPS_26", "R_MIPS_HI16", "R_MIPS_LO16"}
-            relocation_ok = (
-                int(raw_report.get("relocation_count", -1)) == len(relocations)
-                and int(raw_report.get("unresolved_relocation_count", -1)) == unresolved_count == 0
-                and int(raw_report.get("resolved_relocation_count", -1)) == resolved_count == len(relocations)
+            # Resolve relocations independently from the historical raw JSON.
+            # Older reports predate local-section R_MIPS_26 resolution and may
+            # therefore contain stale resolved/unresolved counters even when
+            # the object is fully resolvable now.  Keep that provenance issue
+            # separate from the current strict relocation result.
+            relocation_resolution_ok = (
+                unresolved_count == 0
+                and resolved_count == len(relocations)
                 and all(
                     row.get("type_name") in supported_relocations
                     and row.get("resolved_address")
@@ -222,9 +242,25 @@ def main() -> int:
                     for row in relocations
                 )
             )
-            if not relocation_ok:
-                issues.append("relocation-resolution-mismatch")
-            independent_exact = identity_ok and sha_ok and relocation_ok and mismatch_count == 0
+            relocation_report_consistent = (
+                int(raw_report.get("relocation_count", -1)) == len(relocations)
+                and int(raw_report.get("unresolved_relocation_count", -1)) == unresolved_count
+                and int(raw_report.get("resolved_relocation_count", -1)) == resolved_count
+            )
+            if not relocation_resolution_ok:
+                issues.append("relocation-resolution-failure")
+            if not relocation_report_consistent:
+                issues.append("historical-relocation-report-stale")
+            resolved_candidate_hash, independently_resolved_count = resolved_candidate_sha256(candidate, relocations, args.resolve_symbols)
+            resolved_sha_ok = (
+                unresolved_count == 0
+                and independently_resolved_count == len(relocations)
+                and bool(target_meta.get("sha256"))
+                and resolved_candidate_hash == target_meta.get("sha256")
+            )
+            if mismatch_count == 0 and not resolved_sha_ok:
+                issues.append("resolved-sha256-mismatch")
+            independent_exact = identity_ok and sha_ok and relocation_resolution_ok and resolved_sha_ok and mismatch_count == 0
             if not independent_exact:
                 issues.append("independent-raw-nonmatch")
             rows.append({
@@ -232,11 +268,15 @@ def main() -> int:
                 "module": module, "address": address, "object_path": str(object_path.relative_to(ROOT)) if object_path.is_relative_to(ROOT) else str(object_path),
                 "status_reported": historical.get("status", ""), "canonical_status": historical.get("matching_status", ""),
                 "raw_status_reported": historical.get("raw_match_status", ""), "target_boundary": target_count, "profile_boundary": profile_count,
+                "target_function_size_bytes": target_count * 4, "candidate_function_size_bytes": function_size,
+                "boundary_delta_bytes": function_size - (target_count * 4), "section_padding_bytes": text_size - (target_count * 4),
                 "object_text_size": text_size, "target_sha256_independent": target_meta.get("sha256", ""), "target_sha256_reported": raw_report.get("target_sha256", ""),
                 "candidate_sha256_independent": sha256_bytes(candidate), "candidate_sha256_reported": raw_report.get("candidate_sha256", ""),
+                "resolved_candidate_sha256": resolved_candidate_hash, "resolved_sha256_equal": str(resolved_sha_ok).lower(),
                 "relocation_count": len(relocations), "resolved_relocation_count": resolved_count, "unresolved_relocation_count": unresolved_count,
                 "raw_mismatch_count_independent": mismatch_count, "identity_and_boundary_ok": str(identity_ok).lower(), "sha256_ok": str(sha_ok).lower(),
-                "relocations_ok": str(relocation_ok).lower(), "independent_raw_exact": str(independent_exact).lower(), "issues": ";".join(issues),
+                "relocations_ok": str(relocation_resolution_ok).lower(), "relocation_report_consistent": str(relocation_report_consistent).lower(),
+                "independent_raw_exact": str(independent_exact).lower(), "issues": ";".join(issues),
             })
 
     fields = list(rows[0]) if rows else []
@@ -257,7 +297,12 @@ def main() -> int:
         "canonical_matching_objects": sum(row["canonical_status"] == "matching" for row in rows),
         "identity_boundary_failures": sum(row["identity_and_boundary_ok"] != "true" for row in rows),
         "sha256_failures": sum(row["sha256_ok"] != "true" for row in rows),
+        "resolved_sha256_failures_on_reported_exact": sum(
+            row.get("raw_status_reported") in RAW_EXACT_STATUSES and row.get("resolved_sha256_equal") != "true"
+            for row in rows
+        ),
         "relocation_failures": sum(row["relocations_ok"] != "true" for row in rows),
+        "historical_relocation_report_stale": sum(row.get("relocation_report_consistent") != "true" for row in rows),
         "unresolved_relocations": sum(int(row["unresolved_relocation_count"]) for row in rows if str(row["unresolved_relocation_count"]).lstrip("-").isdigit()),
         "duplicate_object_references": duplicate_objects,
         "missing_queue_keys": missing_keys,

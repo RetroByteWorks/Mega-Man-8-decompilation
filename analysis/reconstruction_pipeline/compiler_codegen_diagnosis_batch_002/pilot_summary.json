@@ -1,0 +1,23 @@
+{
+  "batch_name": "compiler_codegen_diagnosis_batch_002",
+  "controls": 4,
+  "historical_execution": "completed-external-independent-audit",
+  "historical_objects_audited": 52,
+  "historical_strict_exact_objects": 5,
+  "historical_strict_unique_functions": 3,
+  "historical_promoted_functions": 3,
+  "historical_nonmatching_candidates": 10,
+  "historical_boundary_failure_candidates": 5,
+  "historical_mixed_boundary_codegen_candidates": 1,
+  "historical_genuine_codegen_candidates": 4,
+  "historical_sha256_failures": 0,
+  "historical_unresolved_relocations": 0,
+  "modern_compile_ready": 17,
+  "modern_rows": 17,
+  "selected_candidates": 13,
+  "strict_policy": "independent boundary, strict raw bytes, SHA-256 equality, and fully resolved relocations remain mandatory",
+  "validated_patterns": [
+    "branch-polarity-and-delay",
+    "global-signed-halfword"
+  ]
+}

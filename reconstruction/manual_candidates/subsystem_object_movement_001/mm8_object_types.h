@@ -30,6 +30,7 @@ typedef struct MM8Object {
     MM8FixedPoint y;
     s32 x_velocity;
     s32 y_velocity;
+    /* Confirmed by independent verified movement helpers at +0x1c/+0x20. */
     s32 x_acceleration;
     s32 y_acceleration;
     u8 collision_flags;

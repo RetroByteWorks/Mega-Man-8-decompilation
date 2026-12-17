@@ -1,0 +1,10 @@
+{
+  "input_constant_materialization_identities": 445,
+  "artifact_usable_identities": 435,
+  "category_counts": {
+    "artifact-unavailable": 10,
+    "genuine-encoding-difference": 315,
+    "unresolved-relocation-tooling": 120
+  },
+  "strict_policy": "raw equality requires exact words after only explicitly supported relocation resolution; canonical or pseudo spelling never substitutes for raw equality"
+}

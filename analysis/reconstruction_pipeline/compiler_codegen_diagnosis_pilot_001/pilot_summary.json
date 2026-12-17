@@ -1,0 +1,8 @@
+{
+  "controls": 4,
+  "historical_execution": "pending-external",
+  "modern_compile_ready": 15,
+  "modern_rows": 15,
+  "selected_candidates": 11,
+  "strict_policy": "independent boundary, strict raw bytes, SHA-256 equality, and fully resolved relocations remain mandatory"
+}

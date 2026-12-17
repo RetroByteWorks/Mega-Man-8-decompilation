@@ -1,0 +1,15 @@
+{
+  "experiment": "compiler_variant_experiment_002",
+  "guard": "Promotion requires independently recomputed target and candidate SHA-256 values to match their recorded hashes; raw equality alone never promotes.",
+  "pilot_object_rows": 8,
+  "pilot_sha256_failures": 0,
+  "pilot_unresolved_relocations": 0,
+  "raw_exact_sha_discrepancy_identities": [
+    "overlay:STAGE02:801e4598",
+    "overlay:STAGE03:801e6e48",
+    "overlay:STAGE0A:801e15b8",
+    "overlay:STAGE0B:801e68d8",
+    "overlay:STAGE0D:801f74e0"
+  ],
+  "raw_exact_sha_discrepancy_rows": 5
+}

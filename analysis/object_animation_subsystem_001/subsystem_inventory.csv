@@ -1,0 +1,15 @@
+category,identity,role,confirmed_evidence,inferred_or_unknown,source_evidence
+pool,DAT_8015b174,Pool A record array,active byte +0; stride 0x60; capacity 64; first inactive; selected clear +0x48,pool-specific tail semantics,allocator 8010559c; query 80105d48
+pool,DAT_801b12ac,Pool B record array,active byte +0; stride 0x60; capacity 32; first inactive; allocator word +0x38,pool-specific tail semantics,allocator 80105628; dispatcher 801d81b4; query 80105c60
+pool,DAT_801d184c,Pool C record array,active byte +0; stride 0x40; capacity 64; first inactive,tail layout and destruction writes,allocator/scan 801056b4; child creator 80116884
+pool,DAT_801b1eec,Pool D record array,active byte +0; stride 0x50; capacity 32; first inactive,tail layout and destruction writes,scan 801056f4; query 80105dbc
+pool,DAT_801cf848,Pool E record array,active byte +0; stride 0x40; capacity 128; first inactive,tail layout and destruction writes,scan 80105770; dispatcher 8011ef28
+animation,DAT_8014ff74,two-level animation table,group/index pointer relationship; four-byte records,specific command values and +0x32 semantics,8010488c; 801048dc; 801049c0
+animation,MM8AnimationRecord,sequence record,s16 frame/command; u8 duration; u8 phase/subtimer,terminal/loop command encoding,8010488c; 801049c0
+animation,object +0x27..+0x32,animation state surface,+0x28 cursor; +0x2e marker; +0x30 index; +0x31 timer,+0x32 flags or phase semantics,animation cross-references; 80104a40
+dispatch,MAIN:0x8015222c,pool-B state/type dispatch,object +0x06 indexes handler table,individual handler signatures,STAGE00 801d81b4; pool-B evidence
+dispatch,MAIN:0x8015029c,pool-E state/type dispatch,object +0x06 indexes handler table,individual handler signatures,resident 8011ef28
+dispatch,overlay stage-local PTR_FUN tables,overlay state dispatch,byte state/substate selects local handler,table identity and complete signatures,related overlay exports
+relationship,object movement and animation,shared object fields,+0x0c/+0x10 positions and +0x14/+0x18 velocities coexist with animation state,exact update ordering and render handoff,verified movement helpers and animation cross-references
+relationship,animation and rendering,frame marker/index feed rendering-facing state,+0x2e/+0x30 and related flags are read by render families,renderer-specific interpretation,field-access database
+signature,pool queries and allocators,byte type filters and output pointer tables,loop contracts and return counts are established,full ABI names and all caller expectations,80105c60; 80105d48; 80105dbc

@@ -1,0 +1,41 @@
+{
+  "address": "0x801ea758",
+  "candidate_sha256": "c30eb011dba96bc5f3fdda188b1a93e8eba43ba33196628a13d358f289268252",
+  "instruction_count": 15,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "module": "STAGE0D",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_switch_dispatch_batch_002/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE0D__801ea758__variant__switch_dispatch_table_001/overlay__STAGE0D__801ea758__variant__switch_dispatch_table_001.o",
+  "relocation_count": 2,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 20,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801f8b24",
+      "section": ".rel.text",
+      "symbol": "PTR_LAB_801f8b24",
+      "symbol_section": 0,
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 28,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801f8b24",
+      "section": ".rel.text",
+      "symbol": "PTR_LAB_801f8b24",
+      "symbol_section": 0,
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    }
+  ],
+  "resolved_relocation_count": 2,
+  "status": "exact_with_resolved_relocations",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "16b7c99317631ffb5452ff1cd815dff96b9b49d4123b4e5d7a9cb82aee008563",
+  "unresolved_relocation_count": 0
+}

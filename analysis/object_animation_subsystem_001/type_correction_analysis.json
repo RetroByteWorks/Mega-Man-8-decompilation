@@ -1,0 +1,18 @@
+{
+  "catalogue_conflicts_not_source_opcode": 20,
+  "confirmed_conflicts": 26,
+  "matrix_stubs": 4,
+  "pilot_boundary_failures": 15,
+  "pilot_exact_objects": 0,
+  "pilot_objects_audited": 20,
+  "pilot_relocation_failures": 0,
+  "pilot_sha256_failures": 0,
+  "pilot_unresolved_relocations": 0,
+  "prior_instruction_evidence_available": 26,
+  "readable_c_candidates": 22,
+  "signedness_conflict_candidates": 21,
+  "source_opcode_corrections_justified": 2,
+  "strict_policy": "type evidence never waives raw bytes, independent boundaries, SHA-256 equality, or relocation resolution",
+  "unreadable_source_stubs": 4,
+  "width_conflict_candidates": 5
+}

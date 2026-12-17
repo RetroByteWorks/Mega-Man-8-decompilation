@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "policy": "Only patterns with an independently strict historical match may drive new diagnosis candidates; raw bytes, ELF boundaries, SHA-256, and fully resolved relocations remain mandatory.",
+  "patterns": [
+    {
+      "pattern_id": "global-word-width",
+      "status": "validated",
+      "source_correction": "Change the evidence-backed global declaration from unsigned byte to unsigned word.",
+      "instruction_signature": "target lui/lw at 0x80170574; candidate zero-base/lbu",
+      "successful_identities": ["overlay:STAGE03:801e38d0", "overlay:STAGE0D:801df010"],
+      "successful_profiles": ["gcc-2.7.2-psx-o2-g0"],
+      "compiler_behavior": "GCC 2.7.2 preserves the declared object width in the load and address materialization; the corrected declaration restores lw and the target high-half address.",
+      "reusable_scope": "Only candidates with the same target address and declaration evidence are eligible."
+    },
+    {
+      "pattern_id": "branch-polarity-and-delay",
+      "status": "validated",
+      "source_correction": "Invert an equivalent inner condition and swap its bodies so the old GCC branch opcode and delay-slot order are selected.",
+      "instruction_signature": "target beq/bne polarity differs while surrounding body instructions are equivalent",
+      "successful_identities": ["overlay:STAGE03:801e3794", "overlay:STAGE0D:801deed4"],
+      "successful_profiles": ["gcc-2.7.2-psx-o2-g0", "gcc-2.8.0-psx-o2-g0", "gcc-2.8.1-psx-o2-g0"],
+      "compiler_behavior": "The historical backend schedules the fall-through body and delay slot from source branch polarity; equivalent C semantics do not imply equivalent opcode or layout.",
+      "reusable_scope": "Only equal-length branch-diagnosed candidates with a source-level equivalent condition are eligible."
+    },
+    {
+      "pattern_id": "global-byte-width",
+      "status": "validated",
+      "source_correction": "Narrow the independently identified global declarations from u32 to u8.",
+      "instruction_signature": "target lbu at 0x801b29a0/0x801b29a4; candidate word load through unresolved base",
+      "successful_identities": ["overlay:DEMO:801db46c"],
+      "successful_profiles": ["gcc-2.7.2-psx-o2-g0"],
+      "compiler_behavior": "The old compiler uses the declared width and known symbol placement to select byte loads; a word declaration changes both access width and address form.",
+      "reusable_scope": "Only the two identified DEMO globals and exact cross-referenced declarations are eligible."
+    },
+    {
+      "pattern_id": "global-signed-halfword",
+      "status": "validated",
+      "source_correction": "Narrow the evidence-backed global declaration from u32 to signed short.",
+      "instruction_signature": "target lh at 0x801d291c; candidate word load through unresolved base",
+      "successful_identities": ["overlay:STAGE06:801e0c34"],
+      "successful_profiles": ["gcc-2.7.2-psx-o2-g0"],
+      "compiler_behavior": "Signedness and width select lh plus sign extension; the u32 declaration selects lw and unsigned comparisons.",
+      "reusable_scope": "Candidates must reference the same independently established global or a separately cross-referenced signed-halfword global. DAT_801d2928 is currently a two-sibling evidence extension pending independent historical validation."
+    },
+    {
+      "pattern_id": "pointer-lifetime-reuse",
+      "status": "validated",
+      "source_correction": "Introduce one local parent-pointer temporary and reuse it for all accesses.",
+      "instruction_signature": "target one lw from object+0x4c; candidate loads object+0x4c into two temporaries",
+      "successful_identities": ["overlay:STAGE03:801e5f34", "overlay:STAGE0B:801e59c4"],
+      "successful_profiles": ["gcc-2.7.2-psx-o2-g0"],
+      "compiler_behavior": "A longer C lifetime lets GCC 2.7.2 retain the pointer in a register and removes the redundant load without changing semantics.",
+      "reusable_scope": "Only candidates with the exact duplicate parent-pointer load signature and safe same-block lifetime are eligible."
+    },
+    {
+      "pattern_id": "global-signed-halfword+branch-polarity-and-delay",
+      "status": "validated",
+      "source_correction": "Compose the signed-halfword declaration correction with an equivalent branch-condition inversion and body swap when both independent token diagnoses are present.",
+      "instruction_signature": "target lh at DAT_801d2928 plus target beq/candidate bne and swapped constant bodies",
+      "successful_identities": ["overlay:STAGE06:801ddc3c", "overlay:STAGE0D:801e58e4"],
+      "successful_profiles": ["gcc-2.7.2-psx-o2-g0", "gcc-2.8.0-psx-o2-g0", "gcc-2.8.1-psx-o2-g0"],
+      "compiler_behavior": "The width correction resolves the global address/load form; the control-flow correction separately selects the historical branch and addiu ordering.",
+      "reusable_scope": "Composition is allowed only when the target has the same signed-halfword global identity, one independently diagnosed beq/bne polarity difference, two equivalent constant bodies whose order is reversed, equal ELF instruction counts, and one source-level flat condition. It is not applicable when extra globals, calls, register lifetimes, branch targets, or instruction counts differ."
+    }
+  ],
+  "application_history": [
+    {
+      "batch": "compiler_codegen_diagnosis_pilot_001",
+      "pattern": "global-word-width",
+      "strict_successes": ["overlay:STAGE03:801e38d0", "overlay:STAGE0D:801df010"],
+      "unsuccessful_applications": [],
+      "lesson": "Requires the exact established global address and declaration; do not generalize from an unresolved zero-base load alone."
+    },
+    {
+      "batch": "compiler_codegen_diagnosis_pilot_001",
+      "pattern": "branch-polarity-and-delay",
+      "strict_successes": ["overlay:STAGE03:801e3794", "overlay:STAGE0D:801deed4"],
+      "unsuccessful_applications": [],
+      "lesson": "Validated only when the equivalent condition preserves target body shape, register lifetime, and instruction count."
+    },
+    {
+      "batch": "compiler_codegen_diagnosis_pilot_001",
+      "pattern": "global-byte-width",
+      "strict_successes": ["overlay:DEMO:801db46c"],
+      "unsuccessful_applications": [],
+      "lesson": "Restricted to the independently identified DEMO globals at 0x801b29a0 and 0x801b29a4."
+    },
+    {
+      "batch": "compiler_codegen_diagnosis_pilot_001",
+      "pattern": "global-signed-halfword",
+      "strict_successes": ["overlay:STAGE06:801e0c34"],
+      "unsuccessful_applications": [],
+      "lesson": "The width correction must be paired with the correct symbol identity and signed comparison context."
+    },
+    {
+      "batch": "compiler_codegen_diagnosis_pilot_001",
+      "pattern": "pointer-lifetime-reuse",
+      "strict_successes": ["overlay:STAGE03:801e5f34", "overlay:STAGE0B:801e59c4"],
+      "unsuccessful_applications": [],
+      "lesson": "Requires an exact duplicate object+0x4c load and a same-block lifetime that is safe to extend."
+    },
+    {
+      "batch": "compiler_codegen_diagnosis_batch_002",
+      "pattern": "branch-polarity-and-delay",
+      "strict_successes": ["main:MAIN:80127f18", "overlay:STAGE08:801dff4c", "overlay:STAGE0D:801eeb6c"],
+      "unsuccessful_applications": ["overlay:STAGE04:801dd734", "overlay:STAGE06:801da668", "overlay:STAGE0C:801da194", "overlay:STAGE03:801e60b0", "overlay:STAGE0B:801e5b40", "overlay:STAGE06:801ddc3c", "overlay:STAGE0D:801e58e4"],
+      "lesson": "The pattern is unsuitable for candidates whose target also changes global width, jump materialization, register allocation, or instruction count. The two 0x2928 candidates expose a separate signed-halfword correction, not a branch-only correction."
+    },
+    {
+      "batch": "compiler_codegen_diagnosis_batch_002",
+      "pattern": "global-signed-halfword",
+      "strict_successes": [],
+      "unsuccessful_applications": ["overlay:STAGE06:801e0540", "overlay:STAGE06:801e087c", "overlay:STAGE03:801e933c"],
+      "lesson": "The 0x801d291c correction is insufficient when the candidate also has unresolved global address forms, a different global such as 0x8015e24e, a second global at 0x801d292c, or call/register scheduling differences."
+    },
+    {
+      "batch": "compiler_codegen_diagnosis_batch_003",
+      "pattern": "global-signed-halfword",
+      "strict_successes": [],
+      "unsuccessful_applications": [],
+      "pending_external_validation": ["overlay:STAGE06:801ddc3c", "overlay:STAGE0D:801e58e4"],
+      "lesson": "The DAT_801d2928 extension is isolated because two cross-module siblings share the same target lh/lw discrepancy and declaration; it is not promoted until historical results confirm the declaration correction."
+    },
+    {
+      "batch": "compiler_codegen_diagnosis_batch_004",
+      "pattern": "global-signed-halfword+branch-polarity-and-delay",
+      "strict_successes": ["overlay:STAGE06:801ddc3c", "overlay:STAGE0D:801e58e4"],
+      "unsuccessful_applications": [],
+      "validated_profiles": ["gcc-2.7.2-psx-o2-g0", "gcc-2.8.0-psx-o2-g0", "gcc-2.8.1-psx-o2-g0"],
+      "lesson": "Batch 003 isolated the remaining three mismatches as branch polarity and swapped addiu bodies after the width/address correction. Batch 004 removed exactly those three words for both identities; GCC 2.95.2 still exposed an independent register-allocation mismatch. Reuse requires the same compound token signature and does not generalize to branch-only or width-only candidates with extra structure."
+    },
+    {
+      "batch": "compiler_switch_dispatch_pilot_001",
+      "pattern": "indexed-function-pointer-table-type",
+      "strict_successes": [],
+      "unsuccessful_applications": [],
+      "pending_external_validation": ["bounded 25-source queue"],
+      "lesson": "The filtered 182-row set uses jalr through indexed four-byte tables; no compiler switch jump-table jr targets were found. The pilot changes only scalar byte table declarations and decompiler byte arithmetic to evidence-backed code-pointer arrays. Modern output remains nonmatching because the modern compiler tail-call schedules these void callbacks differently; historical verification is required."
+    }
+  ]
+}

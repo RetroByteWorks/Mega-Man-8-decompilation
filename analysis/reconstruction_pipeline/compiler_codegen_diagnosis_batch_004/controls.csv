@@ -1,0 +1,5 @@
+function_key,module,address,source,matrix_source_path,control_role
+main:MAIN:80104ccc,MAIN,0x80104ccc,main,reconstruction/campaign_candidates/campaign_wave_002/main__MAIN__80104ccc.c,positive-control
+overlay:STAGE05:801dfb9c,STAGE05,0x801dfb9c,overlay,reconstruction/campaign_candidates/campaign_wave_002/overlay__STAGE05__801dfb9c.c,positive-control
+main:MAIN:80104a40,MAIN,0x80104a40,main,reconstruction/campaign_candidates/top100_wave_001/main__MAIN__80104a40.c,known-nonmatching-control
+overlay:STAGE08:801da2ec,STAGE08,0x801da2ec,overlay,reconstruction/manual_candidates/easy_campaign_single_801da2ec_001/overlay__STAGE08__801da2ec.c,known-nonmatching-control
