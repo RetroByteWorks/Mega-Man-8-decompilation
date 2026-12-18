@@ -5,7 +5,7 @@ USA PlayStation release of *Mega Man 8*. The goal is to recover readable C imple
 compiled MIPS instructions match the original functions under historically
 calibrated compiler profiles.
 
-The project currently has 413 independently verified unique functions, as
+The project currently has 500+ independently verified unique functions, as
 recorded in [`historical_verified_functions.csv`](analysis/reconstruction_pipeline/ledger/historical_verified_functions.csv).
 The count is deduplicated by `(module, virtual address)`; compiler-profile
 objects and repeated reports do not receive duplicate credit. Canonical
