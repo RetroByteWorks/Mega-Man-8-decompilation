@@ -4,6 +4,19 @@ Date: 2026-12-15
 Scope: existing main executable exports, all 15 production overlay exports, verified object-pool documents, and the cross-overlay comparison database.  
 Mutation policy: read-only. Original binaries, Ghidra projects, and production exports were not changed.
 
+## Corrected resident player model
+
+The newly supplied DuckStation evidence identifies resident address
+`0x8015e23c` as the dedicated player record. `MAIN:0x8010c184` reads its
+unsigned-byte state at `+0x02` and dispatches through the exact 65-entry table
+at `0x80138914`. The normalized input word at `+0x58` is `0x8015e294`, and
+`MAIN:0x80110810` uses it to update facing byte `+0x25`.
+
+This supersedes only the earlier claim that the Pool-B pointer at `0x801b2980`
+was the canonical player record. The Pool-B constructor, enemy-target, state-
+injection, and cleanup evidence remains preserved as a separate object-
+lifecycle branch.
+
 ## Executive result
 
 The controller input producer and generic object engine are anchored by direct assembly evidence. A credible player-object owner is now identified: a pool-B record constructed by STAGE00 `0x801df5b8`, retained at resident global `0x801b2980`, and independently targeted by resident enemy-interaction routines. Ownership confidence is high; the indirect type-2 dispatch entry and ordinary locomotion state map still require runtime confirmation.

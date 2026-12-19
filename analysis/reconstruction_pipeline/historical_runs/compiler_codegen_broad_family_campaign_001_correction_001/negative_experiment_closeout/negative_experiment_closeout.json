@@ -1,0 +1,27 @@
+{
+  "audited_objects": 40,
+  "boundary_failures": 26,
+  "boundary_qualified_nonmatches": 14,
+  "candidate_sha256_unchanged": 40,
+  "canonical_matches": 0,
+  "comparison_csv": "analysis/reconstruction_pipeline/historical_runs/compiler_codegen_broad_family_campaign_001_correction_001/negative_experiment_closeout/object_comparison.csv",
+  "compile_failures": 0,
+  "conclusion": "Unsigned literal spellings produced no measurable instruction-level improvement; all 40 candidate objects are byte-identical to their previous versions. Suspend further constant-materialization variants unless new target/source evidence appears.",
+  "experiment": "compiler_codegen_broad_family_campaign_001_correction_001",
+  "instruction_delta_distribution": {
+    "0": 40
+  },
+  "mismatch_delta_distribution": {
+    "0": 40
+  },
+  "object_failures": 0,
+  "profiles": 4,
+  "relocation_failures": 0,
+  "resolved_candidate_sha256_unchanged": 40,
+  "schema": 1,
+  "sha256_failures": 0,
+  "status": "negative-experiment-closed",
+  "strict_raw_matches": 0,
+  "total_raw_mismatches_after": 188,
+  "total_raw_mismatches_before": 188
+}

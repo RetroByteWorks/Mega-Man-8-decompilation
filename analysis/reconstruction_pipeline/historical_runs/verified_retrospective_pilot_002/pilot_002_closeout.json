@@ -1,0 +1,60 @@
+{
+  "audit_status_counts": {
+    "nonmatching": 20
+  },
+  "boundary_failures": 20,
+  "boundary_qualification_counts": {
+    "false": 20
+  },
+  "canonical_matches": 0,
+  "compile_failures": 0,
+  "compiler_configuration_fingerprints_per_profile": {
+    "gcc-2.7.2-psx-o2-g0": 1,
+    "gcc-2.8.0-psx-o2-g0": 1,
+    "gcc-2.8.1-psx-o2-g0": 1,
+    "gcc-2.95.2-psx-o2-g0": 1
+  },
+  "first_divergent_instruction_distribution": {
+    "0": 12,
+    "4": 8
+  },
+  "functions": 5,
+  "instruction_count_deltas": {
+    "-3": 6,
+    "-1": 2,
+    "2": 12
+  },
+  "ledger_expected_verified_identities": 547,
+  "object_failures": 0,
+  "objects_audited": 20,
+  "profiles": {
+    "gcc-2.7.2-psx-o2-g0": 5,
+    "gcc-2.8.0-psx-o2-g0": 5,
+    "gcc-2.8.1-psx-o2-g0": 5,
+    "gcc-2.95.2-psx-o2-g0": 5
+  },
+  "ranking_recommendation": "retain evidence-weighted ranking; add a backend-schedule risk penalty for helper-call delay-slot dependence and require boundary-qualified historical evidence before family bonuses are treated as high confidence",
+  "raw_mismatch_by_mechanism": {
+    "F0089": {
+      "max": 25,
+      "mean": 24.75,
+      "min": 24,
+      "objects": 8
+    },
+    "typed-animation-initializer": {
+      "max": 30,
+      "mean": 28.5,
+      "min": 26,
+      "objects": 12
+    }
+  },
+  "raw_mismatch_total": 540,
+  "relocation_failures": 0,
+  "schema": 1,
+  "sha256_failures": 0,
+  "source_dependency_sha_failures": 0,
+  "source_provenance_failures": 0,
+  "status": "negative-experiment-closed",
+  "strict_raw_matches": 0,
+  "unresolved_relocations": 0
+}

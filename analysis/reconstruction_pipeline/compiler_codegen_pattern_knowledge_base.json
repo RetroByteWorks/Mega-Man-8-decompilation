@@ -46,11 +46,11 @@
       "pattern_id": "pointer-lifetime-reuse",
       "status": "validated",
       "source_correction": "Introduce one local parent-pointer temporary and reuse it for all accesses.",
-      "instruction_signature": "target one lw from object+0x4c; candidate loads object+0x4c into two temporaries",
-      "successful_identities": ["overlay:STAGE03:801e5f34", "overlay:STAGE0B:801e59c4"],
-      "successful_profiles": ["gcc-2.7.2-psx-o2-g0"],
-      "compiler_behavior": "A longer C lifetime lets GCC 2.7.2 retain the pointer in a register and removes the redundant load without changing semantics.",
-      "reusable_scope": "Only candidates with the exact duplicate parent-pointer load signature and safe same-block lifetime are eligible."
+      "instruction_signature": "target one lw from object+constant; candidate loads the same object+constant into two temporaries, with the same basic-block/control-flow graph and no independent call, branch-delay, constant-width, or boundary differences",
+      "successful_identities": ["overlay:STAGE03:801e5f34", "overlay:STAGE0B:801e59c4", "overlay:STAGE0D:801f72b4"],
+      "successful_profiles": ["gcc-2.7.2-psx-o2-g0", "gcc-2.8.0-psx-o2-g0", "gcc-2.8.1-psx-o2-g0"],
+      "compiler_behavior": "A longer C lifetime lets GCC 2.7.2, 2.8.0, and 2.8.1 retain the pointer in a register and remove the redundant load without changing semantics for the straight-line STAGE0D helper. GCC 2.7.2 also matched the two simple branch-return siblings in batch 002. GCC 2.95.2 may allocate the same lifetime differently, and the newer profiles can choose a different common-return block shape even when the load correction is exact.",
+      "reusable_scope": "Require one repeated word-pointer load with identical base and displacement, a safe same-block lifetime, equal control-flow/basic-block shape apart from the redundant load, no changed call set or call arguments, no independent branch polarity or delay-slot mismatch, and a boundary delta explained only by the removed load. Reject functions whose candidate already differs in epilogue layout, call scheduling, global width/address, or branch target."
     },
     {
       "pattern_id": "global-signed-halfword+branch-polarity-and-delay",
@@ -130,12 +130,63 @@
       "lesson": "Batch 003 isolated the remaining three mismatches as branch polarity and swapped addiu bodies after the width/address correction. Batch 004 removed exactly those three words for both identities; GCC 2.95.2 still exposed an independent register-allocation mismatch. Reuse requires the same compound token signature and does not generalize to branch-only or width-only candidates with extra structure."
     },
     {
+      "batch": "compiler_codegen_pattern_batch_001",
+      "pattern": "pointer-lifetime-reuse",
+      "strict_successes": ["overlay:STAGE0D:801f72b4"],
+      "successful_profiles": ["gcc-2.7.2-psx-o2-g0", "gcc-2.8.0-psx-o2-g0", "gcc-2.8.1-psx-o2-g0"],
+      "unsuccessful_applications": ["overlay:STAGE05:801dec70"],
+      "lesson": "One local parent pointer changed the STAGE0D target from two object+0x50 loads to one reused load and produced exact raw bytes in GCC 2.7.2/2.8.0/2.8.1. The ABI candidate was not a pointer-lifetime application; its remaining store-register and epilogue differences are backend allocation/scheduling and boundary behavior."
+    },
+    {
+      "batch": "compiler_codegen_pattern_batch_002",
+      "pattern": "pointer-lifetime-reuse",
+      "strict_successes": ["overlay:STAGE08:801dff20", "overlay:STAGE0D:801eeb40"],
+      "successful_profiles": ["gcc-2.7.2-psx-o2-g0"],
+      "unsuccessful_applications": ["overlay:STAGE03:801e5f6c", "overlay:STAGE0B:801e59fc"],
+      "lesson": "The +0x4c correction succeeds when the function is a compact two-branch value return with the same control-flow shape. It fails in the object-management siblings because branch-delay argument preparation, jump placement, call scheduling, and an emitted four-byte boundary difference remain after load reuse. These are separate mechanisms and must be filtered before applying pointer-lifetime reuse."
+    },
+    {
       "batch": "compiler_switch_dispatch_pilot_001",
       "pattern": "indexed-function-pointer-table-type",
       "strict_successes": [],
       "unsuccessful_applications": [],
       "pending_external_validation": ["bounded 25-source queue"],
       "lesson": "The filtered 182-row set uses jalr through indexed four-byte tables; no compiler switch jump-table jr targets were found. The pilot changes only scalar byte table declarations and decompiler byte arithmetic to evidence-backed code-pointer arrays. Modern output remains nonmatching because the modern compiler tail-call schedules these void callbacks differently; historical verification is required."
+    },
+    {
+      "batch": "compiler_codegen_prototype_batch_001",
+      "pattern": "prototype-and-parent-lifetime / prototype-and-branch-polarity",
+      "strict_successes": [],
+      "unsuccessful_applications": [
+        "overlay:STAGE03:801e5f6c",
+        "overlay:STAGE0B:801e59fc",
+        "overlay:STAGE03:801e77f4",
+        "overlay:STAGE0B:801e7284"
+      ],
+      "modern_status": "all four compiled and assembled successfully; all four remained modern nonmatching",
+      "historical_status": "not run",
+      "lesson": "The parent-pointer pair is source-correct enough to remain historically plausible, but GCC 12 preserves the baseline mismatch through frame placement, call scheduling, and common-epilogue formation. The branch pair additionally exposes a source signedness issue (char emitted lb while the target uses lbu), followed by a modern epilogue-merging difference. Modern byte mismatch is diagnostic evidence, not a historical rejection; correct the byte type and reassess source shape before historical compilation."
+    },
+    {
+      "batch": "broad_opportunity_inventory_001",
+      "pattern": "structural-family-reuse",
+      "strict_successes": [],
+      "candidate_scope": 92,
+      "untouched_scope": 92,
+      "tier_a": 24,
+      "tier_b": 68,
+      "lesson": "Repeated normalized target structure is sufficient to prioritize paired overlay investigation, not to copy a source model blindly. Tier-A pairs must be hand-authored and modern-gated one mechanism at a time; Tier-B groups require a representative source model first. Tooling-limited unresolved-relocation rows remain a separate resolver lane."
+    },
+    {
+      "batch": "compiler_codegen_broad_family_batch_001",
+      "pattern": "byte-countdown-family / F0061-derived",
+      "strict_successes": [],
+      "pending_external_validation": [
+        "overlay:STAGE03:801db478",
+        "overlay:STAGE0B:801dba34"
+      ],
+      "modern_status": "2/2 compiled and assembled; 0/2 modern exact",
+      "lesson": "The source preserves target byte width, countdown masking, helper order, and field update order. Modern GCC tail-calls the final resident helper and conditionally allocates the frame, while the target saves s0/ra at entry and uses a shared epilogue. This is a historically plausible backend difference; external historical verification is required before promotion."
     }
   ]
 }

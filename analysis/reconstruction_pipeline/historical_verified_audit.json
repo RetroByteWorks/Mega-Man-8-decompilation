@@ -43,7 +43,8 @@
     "manual-assembly-guided": 60
   },
   "source_object_freshness": {
-    "true": 60
+    "false": 40,
+    "true": 20
   },
   "verified_function_count": 15
 }

@@ -1,0 +1,44 @@
+{
+  "boundary_improvements": 8,
+  "call_delay_slot_matches": 8,
+  "canonical_matches": 0,
+  "compile_failures": 0,
+  "corrected_boundary_failures": 6,
+  "corrected_boundary_qualified_objects": 2,
+  "corrected_raw_mismatches": 70,
+  "functions": 2,
+  "historical_profiles": 4,
+  "instruction_count_improvements": 8,
+  "object_failures": 0,
+  "objects": 8,
+  "original_raw_mismatches": 198,
+  "raw_mismatch_by_profile": {
+    "gcc-2.7.2-psx-o2-g0": {
+      "corrected": 8,
+      "delta": -40,
+      "original": 48
+    },
+    "gcc-2.8.0-psx-o2-g0": {
+      "corrected": 14,
+      "delta": -36,
+      "original": 50
+    },
+    "gcc-2.8.1-psx-o2-g0": {
+      "corrected": 14,
+      "delta": -36,
+      "original": 50
+    },
+    "gcc-2.95.2-psx-o2-g0": {
+      "corrected": 34,
+      "delta": -16,
+      "original": 50
+    }
+  },
+  "raw_mismatch_delta": -128,
+  "relocation_failures": 0,
+  "schema": 1,
+  "sha256_failures": 0,
+  "status": "bounded-correction-closed-negative",
+  "strict_raw_matches": 0,
+  "unresolved_relocations": 0
+}

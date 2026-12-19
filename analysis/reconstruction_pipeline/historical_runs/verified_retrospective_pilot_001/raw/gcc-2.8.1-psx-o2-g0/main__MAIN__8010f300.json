@@ -1,0 +1,89 @@
+{
+  "address": "0x8010f300",
+  "candidate_sha256": "e136ead58b504ca81ea7df6b6fc503f4635a11237065b6983c0b613f068a8364",
+  "instruction_count": 15,
+  "mismatch_count": 9,
+  "mismatches": [
+    {
+      "candidate": "0x94850058",
+      "mask": "0xffffffff",
+      "object_candidate": "0x94850058",
+      "offset": 0,
+      "resolved": false,
+      "target": "0x94830058"
+    },
+    {
+      "candidate": "0x30a28000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x30a28000",
+      "offset": 8,
+      "resolved": false,
+      "target": "0x30628000"
+    },
+    {
+      "candidate": "0x30a22000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x30a22000",
+      "offset": 20,
+      "resolved": false,
+      "target": "0x30622000"
+    },
+    {
+      "candidate": "0x3c030001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x3c030001",
+      "offset": 28,
+      "resolved": false,
+      "target": "0x3c020001"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 32,
+      "resolved": false,
+      "target": "0x08043ccd"
+    },
+    {
+      "candidate": "0x3c03fffe",
+      "mask": "0xffffffff",
+      "object_candidate": "0x3c03fffe",
+      "offset": 40,
+      "resolved": false,
+      "target": "0x3c02fffe"
+    },
+    {
+      "candidate": "0x34628000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x34628000",
+      "offset": 44,
+      "resolved": false,
+      "target": "0x34428000"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 48,
+      "resolved": false,
+      "target": "0xac820014"
+    },
+    {
+      "candidate": "0xac820014",
+      "mask": "0xffffffff",
+      "object_candidate": "0xac820014",
+      "offset": 52,
+      "resolved": false,
+      "target": "0x03e00008"
+    }
+  ],
+  "module": "MAIN",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/verified_retrospective_pilot_001/build/gcc-2.8.1-psx-o2-g0/main__MAIN__8010f300/main__MAIN__8010f300.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "79349a81d2fc77a1947bddc52685eddfadc2133337b81eec75636b7c9c1258c1",
+  "unresolved_relocation_count": 0
+}

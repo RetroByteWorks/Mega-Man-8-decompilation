@@ -1,0 +1,16 @@
+{
+  "compile_reused": 0,
+  "compile_work_seconds": 1.489177,
+  "elapsed_seconds": 2.58923,
+  "functions": 14,
+  "functions_per_second": 5.407012,
+  "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_verified_mechanism_inventory_pilot_001.csv",
+  "object_work_seconds": 2.015761,
+  "profile_id": "modern-gcc-12.4.0",
+  "resolve_symbols": true,
+  "reuse_enabled": true,
+  "status": {
+    "nonmatching": 14
+  },
+  "workers": 4
+}

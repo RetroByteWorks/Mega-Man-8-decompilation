@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "name": "positive_raw_exact",
+      "function_key": "main:MAIN:80104ccc",
+      "module": "MAIN",
+      "address": "0x80104ccc",
+      "target_assembly": "exports/asm/80104ccc.asm",
+      "historical_run": "analysis/reconstruction_pipeline/compiler_variant_experiment_002",
+      "profile": "gcc-2.7.2-psx-o2-g0",
+      "build_subdir": "main__MAIN__80104ccc__control__baseline",
+      "prefix": "main__MAIN__80104ccc__control__baseline",
+      "target_status": "raw-exact-positive-control"
+    },
+    {
+      "name": "boundary_qualified_nonmatch",
+      "function_key": "overlay:STAGE01:801dc898",
+      "module": "STAGE01",
+      "address": "0x801dc898",
+      "target_assembly": "overlay_exports-production/STAGE01/asm/801dc898.asm",
+      "historical_run": "analysis/reconstruction_pipeline/historical_runs/compiler_codegen_broad_family_campaign_001",
+      "profile": "gcc-2.7.2-psx-o2-g0",
+      "build_subdir": "overlay__STAGE01__801dc898",
+      "prefix": "overlay__STAGE01__801dc898",
+      "target_status": "boundary-qualified-one-word-nonmatch"
+    }
+  ],
+  "maspsx_replay_versions": ["2.56", "2.77", "2.86"],
+  "assembler": "mipsel-linux-gnu-as",
+  "assembler_flags": ["-mips1", "-G0"],
+  "expand_div_versions": ["2.56"]
+}

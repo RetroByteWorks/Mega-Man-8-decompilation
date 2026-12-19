@@ -1,0 +1,126 @@
+{
+  "compile_failures": 0,
+  "elapsed_seconds": 3.549097,
+  "functions": 2,
+  "historical_canonical_matches": 0,
+  "historical_raw_matches": 2,
+  "historical_status_counts": {
+    "profile-raw-matching": 2
+  },
+  "object_failures": 0,
+  "profile_failures": 0,
+  "profile_reports": [
+    {
+      "compile_failures": 0,
+      "compile_ready": 2,
+      "elapsed_seconds": 0.927137,
+      "expected": 2,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 0.154521,
+        "elapsed_seconds": 0.600819,
+        "functions": 2,
+        "functions_per_second": 3.32879,
+        "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_codegen_broad_family_batch_001/historical_queue.csv",
+        "object_work_seconds": 0.062984,
+        "profile_id": "gcc-2.95.2-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "nonmatching": 2
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.95.2-psx-o2-g0",
+      "report_complete": true,
+      "rows": 2
+    },
+    {
+      "compile_failures": 0,
+      "compile_ready": 2,
+      "elapsed_seconds": 0.863969,
+      "expected": 2,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 0.145282,
+        "elapsed_seconds": 0.564147,
+        "functions": 2,
+        "functions_per_second": 3.545178,
+        "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_codegen_broad_family_batch_001/historical_queue.csv",
+        "object_work_seconds": 0.057276,
+        "profile_id": "gcc-2.8.1-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "nonmatching": 2
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.8.1-psx-o2-g0",
+      "report_complete": true,
+      "rows": 2
+    },
+    {
+      "compile_failures": 0,
+      "compile_ready": 2,
+      "elapsed_seconds": 0.86066,
+      "expected": 2,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 0.139615,
+        "elapsed_seconds": 0.557504,
+        "functions": 2,
+        "functions_per_second": 3.587418,
+        "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_codegen_broad_family_batch_001/historical_queue.csv",
+        "object_work_seconds": 0.064507,
+        "profile_id": "gcc-2.8.0-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "nonmatching": 2
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.8.0-psx-o2-g0",
+      "report_complete": true,
+      "rows": 2
+    },
+    {
+      "compile_failures": 0,
+      "compile_ready": 2,
+      "elapsed_seconds": 0.854817,
+      "expected": 2,
+      "object_failures": 0,
+      "pipeline_exit": 0,
+      "pipeline_metrics": {
+        "compile_reused": 0,
+        "compile_work_seconds": 0.136779,
+        "elapsed_seconds": 0.550139,
+        "functions": 2,
+        "functions_per_second": 3.635446,
+        "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_codegen_broad_family_batch_001/historical_queue.csv",
+        "object_work_seconds": 0.067216,
+        "profile_id": "gcc-2.7.2-psx-o2-g0",
+        "resolve_symbols": true,
+        "reuse_enabled": true,
+        "status": {
+          "nonmatching": 2
+        },
+        "workers": 4
+      },
+      "profile_id": "gcc-2.7.2-psx-o2-g0",
+      "report_complete": true,
+      "rows": 2
+    }
+  ],
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_codegen_broad_family_batch_001/historical_queue.csv",
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_codegen_broad_family_batch_001",
+  "reuse": true,
+  "workers": 4
+}

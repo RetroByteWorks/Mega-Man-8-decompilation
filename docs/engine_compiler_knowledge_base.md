@@ -1576,3 +1576,150 @@ artifacts are in
 `analysis/reconstruction_pipeline/milestones/compiler_switch_dispatch_500_milestone.md`
 and `.json`; the complete object audit remains in the batch historical-run
 directory.
+
+## Compiler code-generation pattern batch 002 — 2026-12-18
+
+The four-source parent-pointer follow-up produced two strict new identities:
+`overlay:STAGE08:801dff20` and `overlay:STAGE0D:801eeb40`. All 16 historical
+objects were independently audited. The two exact GCC 2.7.2 objects had
+qualified module/address identities and ELF `FUNC` boundaries, independent
+SHA-256 agreement, one resolved relocation each, no unresolved relocations,
+and unique provenance/ledger entries. The other 14 observations remain
+nonmatching; the audit found no SHA, relocation, provenance, or duplicate
+object failures. The ledger therefore contains 544 unique identities.
+
+The parent-pointer correction is reusable only for a same-block repeated word
+pointer load with the same base and displacement, unchanged CFG and call set,
+identical call arguments, and no independent branch, delay-slot, global-width,
+epilogue, or boundary differences. It succeeded for the two compact
+branch-return functions. The two failed object-management siblings retained
+their parent-pointer improvement but still differed in call-delay argument
+preparation, jump placement, scheduling, and a four-byte emitted boundary;
+these are separate backend/source mechanisms rather than pointer-lifetime
+failures.
+
+The uncapped follow-up inventory contains 50 readable candidates: 16
+prototype/ABI, 14 register-lifetime, 10 pointer/indexing, 4 branch/delay, 2
+width, 3 other, and 1 dispatch. The former 46-row selection was 61 category
+memberships with 15 rows held by ABI/register caps; overlapping evidence is
+recorded separately in
+`analysis/reconstruction_pipeline/compiler_codegen_diagnosis_inventory_004/overlap_reconciliation.md`.
+The four-source prototype correction experiment was C89-compatible but failed
+the modern gate for all four rows, so it is not sent to historical compilation.
+No justified source correction currently supports padding a new queue to 50;
+the remaining rows require structure/prototype facts or backend scheduling
+evidence before another historical batch is prepared.
+
+## F0089 correction 001 partial-success mechanisms and mechanism-ranked pilot
+
+The preserved F0089 correction experiment is a useful partial-success control,
+not a promoted identity. Both corrected sources were compiled under all four
+historical profiles and produced eight audited objects. GCC 2.7.2 reached the
+target 29-instruction boundary for both functions and reduced each object to
+four raw mismatches. GCC 2.8.0, 2.8.1, and 2.95.2 remained one instruction
+short. Across the eight objects, raw mismatches fell from 198 in the original
+sources to 70 after the correction, and every profile/function improved its
+boundary result. The audit found zero SHA-256, relocation, unresolved-symbol,
+provenance, or uniqueness failures, but zero strict raw or canonical matches.
+
+The correction isolates four reusable source mechanisms:
+
+1. A value that remains live across a helper call must be represented by a
+   semantically live C temporary. In F0089, widening the persistent constants
+   to `u32` preserved the value in the historical register lifetime visible in
+   `s2`; the original narrow temporary did not.
+2. The target field at `+0x52` is byte-width. Expressing the store as a byte
+   write (`u8`) removes a later word-width reload/store mismatch and preserves
+   the target's `sb` semantics.
+3. Source statement order controls when a value becomes dead. Keeping the
+   byte store before the helper call made the store available for the `jal`
+   delay slot without register bindings or inline assembly.
+4. The target's call arguments and delay-slot store are one scheduling pattern,
+   not evidence that all helper-call sources should be reordered. Reuse this
+   mechanism only when the original assembly shows the same live value,
+   byte-width store, and call boundary.
+
+The four remaining GCC 2.7.2 mismatches in each F0089 object are exactly
+`ori` versus `li`/`addiu` materializations for constants 1, 6, 3, and `0x3000`.
+They are backend materialization differences, so F0089 variants and constant
+materialization experiments remain suspended.
+
+The mechanism-ranked follow-up is isolated in
+`verified_mechanism_inventory_pilot_001`. It contains 14 source-free
+identities: eight structural twins and six direct byte/global helpers. The
+selection favors explicit byte-width fields, signed halfword predicates,
+evaluation-order-sensitive merged stores, simple global-table operations, and
+call-free fixed-point arithmetic. It excludes F0089, STAGE05 typed animation
+initializers, existing sources, prior queues, and constant-only identities.
+Structural family membership is recorded as selection evidence only; it does
+not establish equivalent source code or justify promotion.
+
+## Historical compiler/assembler fidelity investigation 001
+
+The bounded stage audit used one raw-exact positive control
+(`main:MAIN:80104ccc`) and one boundary-qualified one-word nonmatch
+(`overlay:STAGE01:801dc898`). The recorded GCC 2.7.2 assembly, MASPSX output,
+and GNU-as object were compared, then the same compiler assembly was replayed
+through MASPSX 2.56, 2.77, and 2.86. All six replays succeeded and reproduced
+the recorded object byte-for-byte for their respective control. Focused MASPSX
+unit tests for literal, `$at`, NOP, and division behavior also passed.
+
+The positive control confirms that the current PSX defaults (`-O2 -G0`,
+R3000/ISA-I, soft float, little endian, PSX O32 defaults, GNU-as-compatible
+output) can produce a strict raw match. The near-match shows a different stage
+boundary: GCC emits a compact 22-instruction assembly, MASPSX inserts five
+architectural hazard/delay NOPs, and GNU as encodes the resulting sequence.
+The only qualified raw mismatch is the compiler-emitted `li v0,0x0e`, encoded
+as `addiu`, versus the target's `ori v0,zero,0x0e`; it survives all three
+MASPSX versions. This is GCC instruction selection or source-model evidence,
+not a MASPSX-release or GNU-as encoding defect.
+
+Register allocation, prologue/frame shape, evaluation order, and call
+scheduling therefore remain pre-MASPSX GCC/source phenomena. MASPSX is still
+responsible for hazard NOP insertion and pseudo expansion, and ELF section
+padding remains separate from qualified function boundaries. Do not alter
+profiles or reopen unsigned-literal experiments without a new stage-specific
+control.
+## Subsystem-oriented engine recovery 001
+
+The compiler fidelity investigation is closed and preserved in
+`analysis/reconstruction_pipeline/compiler_fidelity_investigation_001/`.
+Profiles and verification infrastructure remain unchanged; the verified ledger
+remains 547 identities. Count-driven reconstruction is suspended while engine
+subsystems are recovered from cross-linked static and runtime evidence.
+
+The first target is object allocation/lifecycle, centered on the STAGE00
+pool-B constructor `0x801df5b8`, resident pointer `0x801b2980`, pool-B frame
+loop `0x801d81b4`, and resident allocation/cleanup helpers. This chain has
+constructor, ownership, collision-target, state-injection, and cleanup signals
+independent of source similarity.
+
+The preserved main-image contents at `0x8015222c` are data-like words rather
+than direct function pointers, despite the STAGE00 loop indexing that address
+and calling the loaded word. Existing runtime observation saw the same values
+in an idle state. Consequently the pool-B type-2 handler and table-registration
+path are unresolved. `0x80116574` remains a useful candidate because it consumes
+the same `+0x54` state and clears `0x801b2980`, but it must not be named as the
+type-2 dispatch target without a runtime load/call trace.
+
+The complete subsystem dependency map and evidence-tiered recovery plan are in
+`analysis/subsystem_engine_recovery_001/`. Static facts, runtime-confirmed
+facts, and hypotheses are explicitly separated. Future source modeling should
+wait for the type-2 dispatch edge and field-state trace; matching requirements
+and compiler experiments remain suspended.
+
+## Subsystem recovery correction: resident player state table
+
+DuckStation evidence and independent MAIN disassembly identify the dedicated
+resident player record at `0x8015e23c`. Its unsigned-byte state at `+0x02` is
+dispatched by `0x8010c184` through 65 pointers beginning at `0x80138914` and
+ending at `0x80138a14`; `0x80138a18` is data outside the table. The normalized
+input word is `+0x58`, the facing byte is `+0x25`, and the movement field cluster
+is `+0x0c/+0x10/+0x14/+0x18`.
+
+The previous Pool-B evidence remains valid for a separate allocated object and
+collision/target lifecycle chain through `0x801b2980`. It must not be used as
+the resident player's identity without a pointer-equality trace. The first
+seven resident state handlers have assembly-supported behavior candidates;
+the remaining entries are intentionally left semantic-unidentified. This
+subsystem work changes no compiler profile, source, or raw matching rule.

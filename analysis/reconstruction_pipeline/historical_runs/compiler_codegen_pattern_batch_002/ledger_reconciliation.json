@@ -1,0 +1,17 @@
+{
+  "audit": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_codegen_pattern_batch_002/independent_sha_boundary_audit.csv",
+  "audit_rows": 16,
+  "deferred_nonmatching_function_keys": [
+    "overlay:STAGE03:801e5f6c",
+    "overlay:STAGE0B:801e59fc"
+  ],
+  "duplicate_audit_identities": [],
+  "duplicate_existing_rows": [],
+  "ledger_rows_after": 544,
+  "new_ledger_rows": 2,
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_codegen_pattern_batch_002",
+  "schema": 1,
+  "strict_audited_rows": 2,
+  "strict_function_count": 2,
+  "strict_policy": "identity/boundary, independent SHA-256, supported resolved relocations, and zero unresolved relocations required"
+}

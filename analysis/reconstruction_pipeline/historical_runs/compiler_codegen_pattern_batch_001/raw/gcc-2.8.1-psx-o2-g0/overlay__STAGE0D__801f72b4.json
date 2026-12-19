@@ -1,0 +1,16 @@
+{
+  "address": "0x801f72b4",
+  "candidate_sha256": "dcb07cb72fd8c595c2467805ddd9c4b730354f7359bee0e62f8aa163d0db9d34",
+  "instruction_count": 8,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "module": "STAGE0D",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/compiler_codegen_pattern_batch_001/build/gcc-2.8.1-psx-o2-g0/overlay__STAGE0D__801f72b4/overlay__STAGE0D__801f72b4.o",
+  "relocation_count": 0,
+  "relocations": [],
+  "resolved_relocation_count": 0,
+  "status": "exact",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "dcb07cb72fd8c595c2467805ddd9c4b730354f7359bee0e62f8aa163d0db9d34",
+  "unresolved_relocation_count": 0
+}

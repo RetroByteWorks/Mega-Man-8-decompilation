@@ -4,9 +4,9 @@
     "python": "3.12.3",
     "release": "6.18.58.1-microsoft-standard-WSL2",
     "seccomp": {
-      "NoNewPrivs": "0",
+      "NoNewPrivs": "1",
       "Seccomp": "2",
-      "Seccomp_filters": "1"
+      "Seccomp_filters": "2"
     },
     "system": "Linux"
   },
@@ -14,7 +14,7 @@
     {
       "bytes": 164899,
       "path": "analysis/reconstruction_pipeline/historical_2952_matrix30_status.csv",
-      "sha256": "7f521df9e8ff44e18157b7ac1111ad554d2291470cbf68a9d988c1838aad5a5a"
+      "sha256": "c610eefd4d426dcc884f88456c2d5e3f7edd0445f234982e8b0afee7258c9c41"
     },
     {
       "bytes": 1011,
@@ -34,7 +34,7 @@
     {
       "bytes": 164569,
       "path": "analysis/reconstruction_pipeline/historical_281_matrix30_status.csv",
-      "sha256": "e7cbbb676b7c911217c943a2f49103ed2e3a42ee930bf9a147d896e19cfcc1bd"
+      "sha256": "2b4b6d1860c084add972f8c34adb5a814361fc1629a5e402aa850905a09b8db4"
     },
     {
       "bytes": 1011,
@@ -54,7 +54,7 @@
     {
       "bytes": 164569,
       "path": "analysis/reconstruction_pipeline/historical_280_matrix30_status.csv",
-      "sha256": "6ff5c590b4f032a7c7c7449fccf7b7940e748f61d7301cff0fca5d5ee4df5265"
+      "sha256": "1d76881ac4d4246c5667b64ccd885d35b7153df921f7bd5f4ac3ce530adb2c16"
     },
     {
       "bytes": 1011,
@@ -74,7 +74,7 @@
     {
       "bytes": 164569,
       "path": "analysis/reconstruction_pipeline/historical_272_matrix30_status.csv",
-      "sha256": "4eba5a441ef2564612fb1ce68ec97e995ac13280ca5805378d1b48ba7d32c395"
+      "sha256": "bc9afcd04fd4ed57184833a84624c83edd871aa0e408701e9090e49da9771db8"
     },
     {
       "bytes": 1011,
@@ -99,39 +99,51 @@
   ],
   "probes": [
     {
+      "compat_syscall": 384,
       "compiler": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/.toolchain/compilers/gcc-2.95.2-psx/gcc",
       "profile_id": "gcc-2.95.2-psx-o2-g0",
-      "returncode": 0,
-      "status": "runnable",
+      "reason": "historical 32-bit compiler was rejected by the host seccomp policy on compat syscall 384",
+      "returncode": -31,
+      "signal": "SIGSYS",
+      "status": "sandbox-runtime-blocked",
       "stderr_first_line": "",
-      "stdout_first_line": "2.95.2"
+      "stdout_first_line": ""
     },
     {
+      "compat_syscall": 384,
       "compiler": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/.toolchain/compilers/gcc-2.8.1-psx/gcc",
       "profile_id": "gcc-2.8.1-psx-o2-g0",
-      "returncode": 0,
-      "status": "runnable",
+      "reason": "historical 32-bit compiler was rejected by the host seccomp policy on compat syscall 384",
+      "returncode": -31,
+      "signal": "SIGSYS",
+      "status": "sandbox-runtime-blocked",
       "stderr_first_line": "",
-      "stdout_first_line": "2.8.1"
+      "stdout_first_line": ""
     },
     {
+      "compat_syscall": 384,
       "compiler": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/.toolchain/compilers/gcc-2.8.0-psx/gcc",
       "profile_id": "gcc-2.8.0-psx-o2-g0",
-      "returncode": 0,
-      "status": "runnable",
+      "reason": "historical 32-bit compiler was rejected by the host seccomp policy on compat syscall 384",
+      "returncode": -31,
+      "signal": "SIGSYS",
+      "status": "sandbox-runtime-blocked",
       "stderr_first_line": "",
-      "stdout_first_line": "2.8.0"
+      "stdout_first_line": ""
     },
     {
+      "compat_syscall": 384,
       "compiler": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/.toolchain/compilers/gcc-2.7.2-psx/gcc",
       "profile_id": "gcc-2.7.2-psx-o2-g0",
-      "returncode": 0,
-      "status": "runnable",
+      "reason": "historical 32-bit compiler was rejected by the host seccomp policy on compat syscall 384",
+      "returncode": -31,
+      "signal": "SIGSYS",
+      "status": "sandbox-runtime-blocked",
       "stderr_first_line": "",
-      "stdout_first_line": "2.7.2"
+      "stdout_first_line": ""
     }
   ],
   "schema": 1,
-  "status": "ready",
+  "status": "sandbox-runtime-blocked",
   "tool": "run_historical_matrix"
 }

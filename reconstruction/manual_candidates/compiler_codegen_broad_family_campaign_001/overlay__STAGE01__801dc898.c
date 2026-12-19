@@ -1,0 +1,22 @@
+/* Assembly-guided manual reconstruction; broad family campaign 001.
+ * Identity: overlay:STAGE01:0x801dc898.
+ * Family: F0051; mechanism: structural-twin-linked-object-flag-update.
+ * Source semantics are supported by the original target disassembly,
+ * normalized field access, helper calls, and repeated family evidence.
+ * This is one source model, not a speculative compiler variant. */
+#include "mm8_broad_family_campaign_001_types.h"
+
+/* External targets and data remain read-only evidence. */
+extern int func_0x801093fc();
+
+void FUN_801dc898(int param_1,char param_2)
+
+{
+  char *pcVar1;
+  
+  pcVar1 = (char *)func_0x801093fc(param_1 + 0x54);
+  if (((*(char *)(param_1 + 0x58) != '\0') && (*pcVar1 != '\0')) && (pcVar1[6] == '\x0e')) {
+    pcVar1[0x52] = param_2;
+  }
+  return;
+}

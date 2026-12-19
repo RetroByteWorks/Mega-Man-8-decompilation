@@ -1,0 +1,5 @@
+method,attempted_identities,verified_successes,success_rate
+assembly-guided-manual,752,239,0.3178
+diagnosis-driven-manual-correction,19,0,0.0
+generated-export-adaptation,506,167,0.33
+other,30,9,0.3

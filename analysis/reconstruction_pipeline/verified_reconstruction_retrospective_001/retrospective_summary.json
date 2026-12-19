@@ -1,0 +1,162 @@
+{
+  "branch_count": {
+    "max": 7,
+    "median": 2,
+    "min": 1
+  },
+  "call_count": {
+    "max": 4,
+    "median": 1,
+    "min": 0
+  },
+  "common_field_offsets": {
+    "0x10": 15,
+    "0x12": 21,
+    "0x18": 21,
+    "0x20": 19,
+    "0x2000": 3,
+    "0x24": 8,
+    "0x25": 6,
+    "0x2e": 16,
+    "0x32": 3,
+    "0x38": 4,
+    "0x4c": 11,
+    "0x50": 20,
+    "0x51": 13,
+    "0x53": 5,
+    "0x54": 9,
+    "0x56": 4,
+    "0x5a": 4,
+    "0xc": 16,
+    "0xe": 13,
+    "1": 53,
+    "2": 69,
+    "3": 140,
+    "4": 19,
+    "7": 6,
+    "8": 6
+  },
+  "family_distribution_top": {
+    "F0001": 38,
+    "F0042": 2,
+    "F0122": 4,
+    "F0136": 2,
+    "F0205": 2,
+    "F0213": 2,
+    "F0295": 2,
+    "F0306": 2,
+    "F0308": 2,
+    "F0310": 2,
+    "F0364": 3,
+    "F0367": 3,
+    "F0373": 2,
+    "F0380": 3,
+    "F0383": 2,
+    "F0414": 2,
+    "F0440": 2,
+    "F0442": 3,
+    "F0449": 2,
+    "F0460": 2,
+    "F0470": 2,
+    "F0503": 4,
+    "F0508": 2,
+    "F0510": 2,
+    "F0523": 2,
+    "F0536": 2,
+    "F0587": 2,
+    "F0626": 3,
+    "F0658": 2,
+    "independent": 434
+  },
+  "field_width_distribution": {
+    "byte": 366,
+    "halfword": 60,
+    "word": 93
+  },
+  "historical_success_rates": [
+    {
+      "attempted_identities": 752,
+      "method": "assembly-guided-manual",
+      "success_rate": 0.3178,
+      "verified_successes": 239
+    },
+    {
+      "attempted_identities": 19,
+      "method": "diagnosis-driven-manual-correction",
+      "success_rate": 0.0,
+      "verified_successes": 0
+    },
+    {
+      "attempted_identities": 506,
+      "method": "generated-export-adaptation",
+      "success_rate": 0.33,
+      "verified_successes": 167
+    },
+    {
+      "attempted_identities": 30,
+      "method": "other",
+      "success_rate": 0.3,
+      "verified_successes": 9
+    }
+  ],
+  "instruction_count": {
+    "max": 31,
+    "median": 15,
+    "min": 2
+  },
+  "joined_complexity_rows": 547,
+  "joined_fingerprint_rows": 547,
+  "pilot_limit": 25,
+  "profile_distribution": {
+    "gcc-2.7.2-as256-expanddiv-best-control": 7,
+    "gcc-2.7.2-as256-noexpand": 7,
+    "gcc-2.7.2-as286-expanddiv": 7,
+    "gcc-2.7.2-as286-noexpand": 7,
+    "gcc-2.7.2-psx-o2-g0": 547,
+    "gcc-2.7.2-psx-o2-g0-as256-expanddiv": 7,
+    "gcc-2.7.2-psx-o2-g0-as256-expanddiv-validation": 2,
+    "gcc-2.8.0-psx-o2-g0": 41,
+    "gcc-2.8.0-psx-o2-g0-as277": 6,
+    "gcc-2.8.1-psx-o2-g0": 41,
+    "gcc-2.8.1-psx-o2-g0-as286": 6,
+    "gcc-2.95.2-as256-expanddiv-interaction": 5,
+    "gcc-2.95.2-as256-noexpand": 5,
+    "gcc-2.95.2-as286-expanddiv": 5,
+    "gcc-2.95.2-as286-noexpand-control": 5,
+    "gcc-2.95.2-psx-o1-g0-as286": 6,
+    "gcc-2.95.2-psx-o1-g0-as286-validation": 2,
+    "gcc-2.95.2-psx-o2-g0": 30,
+    "gcc-2.95.2-psx-o2-g0-as277": 5,
+    "gcc-2.95.2-psx-o2-g0-baseline": 5,
+    "gcc-2.95.2-psx-o2-g0-expanddiv-as286": 5,
+    "gcc-2.95.2-psx-o2-g4-as286": 6,
+    "gcc-2.95.2-psx-o2-g8-as286": 6,
+    "gcc-2.95.2-psx-o3-g0-as286": 5
+  },
+  "ranking_formula": "100 - 0.9*instructions - 2.8*branches - 2.2*calls - 0.35*excess_memory_ops - ambiguity/unanchored-family/control-flow penalties + bonuses for call-free, low-branch, evidence-qualified short functions, high subsystem confidence, and verified family anchors",
+  "schema": 1,
+  "simple_verified": {
+    "branches_le_1": 28,
+    "calls_eq_0": 58,
+    "instructions_le_18": 409
+  },
+  "source_method_distribution": {
+    "assembly-guided-manual": 358,
+    "diagnosis-driven-manual-correction": 71,
+    "generated-export-adaptation": 5,
+    "generated-export-with-typed-correction": 113
+  },
+  "subsystem_distribution": {
+    "ambiguous:animation/collision": 2,
+    "ambiguous:animation/movement": 3,
+    "ambiguous:animation/movement/object_management": 1,
+    "ambiguous:animation/object_management": 5,
+    "ambiguous:movement/object_management": 1,
+    "animation": 53,
+    "movement": 8,
+    "object_management": 81,
+    "unclassified": 393
+  },
+  "untouched_ranked_candidates": 3089,
+  "verified_identities": 547
+}

@@ -1,0 +1,40 @@
+subsystem,status,identity,role,evidence_class,evidence,missing_fact,priority
+player_controller,verified,MAIN:801019d0,controller normalization,runtime_and_static,"Reads raw 0x801b2954; maps seven masks; publishes 0x8015e294/96/98; runtime code location observed",frame scheduler and PadRead handoff,2
+player_controller,verified,MAIN:800cde68,PadInit wrapper,static,"Reaches BIOS PAD_init through 800d66f4",caller or interrupt path into raw pad publication,3
+player_controller,partial,MAIN:80120dc0;8012107c;801210c4;8011dfb8,input mapping services,static,"Initialize save restore commit and remap the seven configurable masks",button-to-mask meanings and gameplay caller,4
+player_controller,partial,MAIN:801119e0,normalized-input shared service,static,"Reads 0x8015e294 and writes orientation/position-related state",which callers are player-owned,5
+player_controller,unidentified,MAIN:indirect input scheduler,frame input caller,unresolved,"No direct static caller of 801019d0 recovered",caller PC and frame phase,1
+object_lifecycle,verified,MAIN:8010559c;801055e4;80105628;801056b4;801056f4;80105770,pool allocators,static,"Five pool bases strides and capacities are encoded by allocator loops",selector/category mapping,2
+object_lifecycle,verified,MAIN:8010582c,selector allocation dispatcher,static,"Masks selector and dispatches through maker table 0x80140474",meaning of selectors 4-255 and initialization callers,3
+object_lifecycle,verified,MAIN:80105864;801058bc,cleanup and owner-aware cleanup,static,"Clears active/header fields and optionally releases owner record",per-pool cleanup policy for active values other than 1,4
+object_lifecycle,verified,MAIN:8011ef28,pool-E update dispatcher,static,"Iterates 128 slots, copies coordinate shadows, dispatches through 0x8015029c",pool-E type meanings and overlay callback ownership,3
+object_lifecycle,verified,STAGE00:801d81b4,pool-B frame dispatcher,static_and_runtime,"Iterates 32 pool-B slots and indirect-calls table indexed by +0x06",runtime-populated table contents,1
+object_lifecycle,partial,STAGE00:801df5b8,Pool-B object constructor,static_and_runtime,"Allocates pool B type 2, stores stage +0x3c and 0x801b2980, initializes movement/animation fields",repeatable runtime type-2 handler and slot identity; not the resident player record,1
+object_lifecycle,partial,MAIN:80116574,Pool-B state-field handler candidate,static,"Consumes +0x54, uses input 0x1000, creates pool-C chain, clears 0x801b2980 on terminal path",proof it is table[2] target; no resident-player identity assigned,1
+object_lifecycle,partial,MAIN:80101c54;80140474,record bootstrap path,static,"Eight-byte records feed selector allocator and owner back-references",whether any selector creates player,4
+object_lifecycle,unidentified,MAIN:pool-B table[2],player update handler,unresolved,"0x8015222c[2] is indirect at runtime but preserved image words are data-like",registration writer or loaded table source,1
+animation,verified,MAIN:8010488c,animation resource selection,static,"Indexes animation table by +0x27 and initializes +0x28/+0x2e/+0x31/+0x32",record/table element type,3
+animation,verified,MAIN:801049c0,animation advancement,static,"Advances cursor and timing fields and writes next frame value",command encoding and completion semantics,3
+animation,partial,MAIN:0x8014ff74,animation pointer table,static,"Existing subsystem audit identifies two-level table and four-byte records",player group/index and all table entries,2
+animation,unidentified,all pools,player animation state machine,unresolved,"Shared helpers are proven but no player-specific group or state sequence is proven",group values and transitions,2
+movement_collision,verified,MAIN:80104c34;80104c58;80104ccc;80104d00,position/velocity integration,static,"Q16.16 fields and signed add/subtract operations are directly established",caller-to-pool ownership,3
+movement_collision,verified,MAIN:80104db0;801050e4;80105120,direction and velocity construction,static,"Angle sectors and sine-table velocity writes are directly established",magnitude units and caller families,4
+movement_collision,verified,MAIN:80107204;801076cc;80107d00,collision queries,static,"Environment and shape-overlap services are used by overlay physics",player-owned shape descriptor and response contract,2
+movement_collision,verified,MAIN:8010757c,pool-B interaction scan,static,"Scans active pool-B slots and applies collision response",source object and type filter semantics,2
+movement_collision,partial,STAGE03:801e4dac;801e4ef0,stage physics/collision chain,static,"Input masks acceleration clamps collision tests and gravity transition are explicit",pool membership and player ownership,4
+movement_collision,unidentified,player locomotion chain,player movement state machine,unresolved,"Generic helpers and candidate stage chains exist without a verified player call path",type-2 handler and state transitions,1
+stage00,verified,STAGE00:801d81b4,overlay entry/frame execution,static_and_runtime,"Entry address and pool loops are verified; runtime dispatch sequence observed",full table registration and per-state callbacks,1
+stage00,verified,STAGE00:801df5b8,stage initialization constructor,static,"Constructor and all field writes are exported and mapped",runtime state sequence after construction,1
+stage00,partial,STAGE00:0x801dfe30,constructor gate,static,"Called before pool-B allocation",gate condition and stage-transition caller,4
+stage00,unidentified,STAGE00 state tables,stage-local execution graph,unresolved,"Indirect tables and module-local callback ownership are not fully decoded",table addresses,2
+resident_overlay,verified,MAIN:800fc648,overlay loader,static,"Loads selected module to 0x801d8000 and stores selected callback/index",runtime table writes and callback lifetime,2
+resident_overlay,verified,MAIN:8011c944;800feb44,overlay callback invokers,static,"Invoke DAT_801c73d0 from frame/state paths",which resident loop owns each loaded callback,3
+resident_overlay,verified,MAIN:8015029c,pool-E callback table,static,"Contains resident and overlay-region handler addresses",module ownership of each overlay target,3
+resident_overlay,partial,MAIN:8015222c,pool-B callback table,static_and_runtime,"Used by STAGE00 loop; preserved image is not a direct pointer table",runtime initialization source and lifetime,1
+resident_overlay,unidentified,overlay registration paths,shared resident/overlay relationship,unresolved,"Overlay-region addresses appear in resident dispatch tables but registration writes are incomplete",per-stage ownership and reload behavior,2
+player_controller,verified,MAIN:8015e23c,resident player record,static_and_runtime,"DuckStation call stack and state helpers identify dedicated resident base; +0x02 state, +0x58 input, +0x25 facing",full structure size and field names,1
+player_controller,verified,MAIN:8010c184,player-state dispatcher,static_and_runtime,"lbu +0x02, scales state index, loads from 0x80138914, jalr",runtime state frequencies and caller publication,1
+player_controller,verified,MAIN:80138914,player-state handler table,static,"65 pointers at 0x80138914..0x80138a14; next word 0x2b2b2b2b at 0x80138a18 is outside table",semantic mapping for entries 7..64,1
+player_controller,partial,MAIN:8010c2bc;8010c3d8;8010c4dc,initial state handlers,static,"Handlers 0, 1, and 2 have direct input/field/control-flow evidence",exact source prototypes and animation contracts,1
+player_controller,partial,MAIN:8010c5b8;8010c698;8010c748;8010c834,movement/action state handlers,static,"Handlers 3..6 expose launch, collision, timer, and action branches",jump/shoot/damage semantic split,2
+movement_collision,partial,MAIN:80104c34;80104d68;8010f3d0,player helper chain,static,"State 2/3/4 call integration and collision helpers; fields +0x0c/+0x10/+0x14/+0x18 are reused",exact coordinate units and collision response ownership,1

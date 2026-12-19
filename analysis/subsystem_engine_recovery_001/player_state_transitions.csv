@@ -1,0 +1,18 @@
+from_state,to_state,condition_or_path,evidence_level,interpretation,notes
+0,1,"input directional and timer/facing branch selects walking path",static,inferred
+0,2,"input directional and timer branch selects direct movement path",static,inferred
+0,10,"player +0x42 == 0x2e and input bit 0x4000",static,inferred,action_or_special_state
+1,0,"directional input mask 0xa000 absent",static,inferred,return_to_neutral
+1,2,"walking timer expires",static,inferred,enter_direct_movement
+2,0,"directional input mask 0xa000 absent",static,inferred,return_to_neutral
+3,4,"0x8010F33C reports no continuing motion/contact",static,inferred,fall_or_landing_recovery
+4,2,"0x8010F3D0 reports contact and directional input is present",static,inferred,continue_movement
+4,5,"0x8010F3D0 reports no continuation and no directional movement selected",static,inferred,timed_neutral_or_landing
+5,0,"signed halfword +0x2e is negative",static,inferred,return_to_neutral
+5,1,"directional input and timer branch selects walking",static,inferred
+5,2,"directional input and timer branch selects direct movement",static,inferred
+6,4,"contact flags +0x5c/+0x60 or movement flag +0x72 require recovery",static,inferred,collision_or_landing
+6,9,"action path reaches state 9 through input/collision branch",static,inferred,semantic name unresolved
+6,0,"action path clears or loses its activation condition",static,inferred,return_to_neutral
+6,10,"input bit 0x4000 branch",static,inferred,slide_or_special_action candidate
+6,11,"input bit 0x1000 branch through 0x80110B3C or related action path",static,inferred,shoot_or_action candidate

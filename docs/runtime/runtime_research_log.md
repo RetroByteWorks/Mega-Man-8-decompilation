@@ -64,6 +64,40 @@ The runtime initialization and current values of `s0`, `s1`, and `s2` at the STA
 
 The static reports remain preserved. This runtime session adds a correction and unresolved questions; it does not silently rewrite their historical conclusions.
 
+## Session: 2026-12-18 — resident player-state recovery
+
+Source: manual DuckStation observations supplied for subsystem recovery, cross-checked against the original executable and existing Ghidra C exports.
+ROM and overlay: `SLUS_004.53`; resident MAIN addresses are distinguished from the loaded STAGE00 `0x801d8000` address region.
+State: player execution and state-dispatch investigation.
+
+### Verified observations
+
+- The dedicated resident player record is `0x8015e23c`; its normalized input word is at `+0x58 = 0x8015e294`.
+- `0x801019d0` normalizes controller input. Neutral is `0x0000`, right is `0x2000`, and left is `0x8000` in the observed normalized word.
+- The resident callback at `0x80100e74` resolves to STAGE00 `0x801d81b4`; STAGE00 calls `0x8010bc48` at `0x801d81e4`.
+- The player execution path includes `0x8010bce4` and `0x8010c1cc`. The dispatcher at `0x8010c184` reads the unsigned byte at player `+0x02`, scales it by four, and indexes the table at `0x80138914`.
+- The table contains 65 executable pointers for state indices `0..64`; the next word at `0x80138a18` is `0x2b2b2b2b`, so the table boundary is established.
+- `0x80110810` reads player `+0x58` and writes player `+0x25`: left clears the facing byte, right writes `0x40`, and neutral leaves it unchanged.
+- Position/velocity fields used by the movement path are `+0x0c`, `+0x10`, `+0x14`, and `+0x18`.
+
+### Static reconstruction
+
+State `0` is an idle/neutral transition handler; state `1` is a directional walking handler; state `2` is the direct movement/integration handler and calls `0x80104c34`; state `3` is a launch/jump-like handler; state `4` is a falling/landing or recovery handler; state `5` is a timed neutral/landing transition; and state `6` is an action/collision handler with `0x1000` and `0x4000` input branches. These labels are semantic inferences, not source names. The remaining 58 entries are enumerated in `analysis/subsystem_engine_recovery_001/player_state_table.csv` and remain unassigned pending stronger evidence.
+
+### Corrected ownership model
+
+The earlier Pool-B player hypothesis is revised, not discarded. `0x8015e23c` is the dedicated resident player record used by the state dispatcher and input/facing helpers. The Pool-B chain through STAGE00 `0x801df5b8`, allocator `0x80105628`, and resident global `0x801b2980` remains valid as a separate object/target/lifecycle relationship. It is not evidence that `0x801b2980` is the canonical player record.
+
+### Inferences and open questions
+
+The state labels, the meaning of `+0x43`, `+0x5c`, `+0x66`, `+0x6d`, and `+0x8a`, and the precise shooting/damage/collision substate mapping remain static-analysis hypotheses. No additional runtime breakpoint is required for the table boundary or dispatcher identity; a future trace is only needed to resolve individual semantic labels and resident-to-overlay registration.
+
+### Artifacts
+
+- `analysis/subsystem_engine_recovery_001/player_state_table.csv`
+- `analysis/subsystem_engine_recovery_001/player_behavior_evidence.csv`
+- `analysis/subsystem_engine_recovery_001/player_structure_model.md`
+
 ## Future session template
 
 Append a new section using this structure:

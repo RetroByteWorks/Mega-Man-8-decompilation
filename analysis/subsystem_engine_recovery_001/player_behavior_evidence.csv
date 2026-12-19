@@ -1,0 +1,11 @@
+behavior,handler_or_helper,evidence_kind,assembly_evidence,confidence,open_question
+input_normalization,0x801019D0,runtime_confirmed,"writes normalized current/previous/edge words; observed neutral/right/left masks",confirmed,"caller publication path"
+state_dispatch,0x8010C184,runtime_and_static,"lbu player+0x02; scaled indirect load from 0x80138914; jalr",confirmed,"per-state runtime frequency"
+idle,0x8010C2BC,static_inference,"timer and directional-input transitions; common services",medium,"whether this is full idle or a shared neutral state"
+walking,0x8010C3D8,static_inference,"adjusts integer x by facing and transitions on directional input",medium,"animation and speed field semantics"
+movement,0x8010C4DC,static_inference,"sets +0x14 to +/-0x18000 and calls 0x80104C34",high,"exact integration units and acceleration policy"
+jump,0x8010C5B8,static_inference,"initializes +0x18 and calls 0x80104D68",medium,"jump versus launch/action semantics"
+landing,0x8010C698,static_inference,"calls 0x8010F3D0 and transitions to state 2 or 5",medium,"ground-contact and fall-state contract"
+action,0x8010C834,static_inference,"checks +0x5c/+0x72 and branches on 0x4000/0x1000",medium,"shooting versus other action substate"
+damage_collision,0x8010F508/0x8010F548,static_inference,"collision bit +0x66 and contact flags change state",medium,"damage, collision, and knockback split"
+facing,0x80110810,runtime_and_static,"input +0x58 controls byte +0x25; left=0x8000, right=0x2000",confirmed,"whether neutral preserves prior facing in all states"

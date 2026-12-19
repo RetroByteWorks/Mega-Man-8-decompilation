@@ -1,0 +1,16 @@
+{
+  "compile_reused": 0,
+  "compile_work_seconds": 0.383248,
+  "elapsed_seconds": 0.496223,
+  "functions": 4,
+  "functions_per_second": 8.060889,
+  "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/compiler_codegen_pattern_batch_002/manifest.csv",
+  "object_work_seconds": 0.348916,
+  "profile_id": "modern-gcc-12.4.0",
+  "resolve_symbols": true,
+  "reuse_enabled": false,
+  "status": {
+    "nonmatching": 4
+  },
+  "workers": 4
+}

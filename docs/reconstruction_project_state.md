@@ -121,6 +121,26 @@ functions across four profiles, or 1.228355 functions/second. The modern
 20-function correction compile took 2.673826 seconds with four workers; all
 20 compiled, but none matched and all are deferred.
 
+## Current 544-function state — 2026-12-18
+
+`compiler_codegen_pattern_batch_002` was independently audited across all 16
+historical objects. Two new identities were promoted after strict module/
+address, ELF-boundary, SHA-256, resolved-relocation, provenance, and ledger
+uniqueness checks:
+`overlay:STAGE08:801dff20` and `overlay:STAGE0D:801eeb40`. The ledger now has
+544 unique identities with no duplicate keys. The two failed siblings remain
+deferred because their call-delay scheduling and emitted boundary differ even
+after parent-pointer reuse.
+
+The uncapped diagnosis inventory contains 50 readable candidates: 16
+prototype/ABI, 14 register-lifetime, 10 pointer/indexing, 4 branch/delay, 2
+width, 3 other, and 1 dispatch. A four-source prototype follow-up is
+compatibility-clean but failed the modern comparison for all four sources and
+is not queued historically. No additional source correction currently has
+enough independent evidence to justify a new historical queue; the next
+intervention is source reconstruction backed by a new modern improvement, not
+another compiler/profile variant.
+
 The correction queue import is now classified correctly: zero profile
 failures, eight source-compile failures (two common F0537 sources repeated
 under four profiles), zero object failures, and 18/20 compile-ready rows per
@@ -2711,3 +2731,224 @@ The 500-function milestone report is
 `analysis/reconstruction_pipeline/milestones/compiler_switch_dispatch_500_milestone.md`
 with machine-readable `.json` evidence. Existing pilot reports, source
 versions, SHA defect guards, and prior ledger identities remain preserved.
+
+## Broad opportunity investigation — 2026-12-18
+
+The refreshed dynamic inventory covers all 3,816 remaining eligible
+identities: 3,196 untouched and 620 previously attempted. It identifies 149
+tooling-limited/unverifiable rows, 247 attempted rows with boundary evidence
+problems, and a separate 92-identity structural-family opportunity set. The
+92 are a planning set only: 24 untouched two-overlay twins and 68 untouched
+members of recurring object-management, animation, movement, and collision
+families. No bulk source batch or historical queue was created under the
+current accuracy hold. Details are in
+`analysis/reconstruction_pipeline/broad_opportunity_inventory_001.md`.
+
+The first bounded follow-up is F0210, with two untouched overlay twins:
+`overlay:STAGE03:801db478` and `overlay:STAGE0B:801dba34`. Their
+assembly-guided C sources pass C89 compatibility and compile/assemble in the
+modern lane. Modern GCC tail-calls `FUN_801049c0` and conditionally allocates
+the frame; the target saves `s0/ra` at entry and uses a shared epilogue. This
+is retained as historically plausible backend evidence. Its isolated queue is
+`analysis/reconstruction_pipeline/compiler_codegen_broad_family_batch_001/historical_queue.csv`;
+the completed four-profile run independently audited both functions as strict
+raw-exact under GCC 2.7.2 with resolved relocations, and both identities are
+preserved in the verified ledger.
+
+## Broad family campaign 001 failure audit — 2026-12-18
+
+The 90-function broad-family queue completed across GCC 2.7.2, 2.8.0, 2.8.1,
+and 2.95.2: all 360 objects compiled and assembled, with zero canonical or
+strict raw matches. The independent object audit found 90/90 unique queue
+identities, 360/360 audited objects, 268 ELF-boundary failures, 92
+boundary-qualified objects, zero target-extraction failures, zero SHA-256
+failures, zero relocation failures, zero unresolved relocations, and zero
+duplicate object references. The ledger remains at 546 verified identities.
+
+The structural-twin group is 22 functions/88 objects, with 28
+boundary-qualified objects and mean 9.659 raw mismatches. The recurring family
+group is 68 functions/272 objects, with 64 boundary-qualified objects and mean
+42.184 raw mismatches. The full per-object classification and closest-ten
+analysis are preserved in
+`analysis/reconstruction_pipeline/historical_runs/compiler_codegen_broad_family_campaign_001/failure_investigation/`.
+
+The closest ten candidates repeat a concrete constant-materialization
+discrepancy: target `ori reg,zero,const` versus candidate `li`/`addiu
+reg,zero,const`; relocation and hash evidence is clean. The bulk source
+generator also normalized helper names to `func_0x...`, used generic old-style
+extern declarations, and omitted the typed/evaluation-order discipline used by
+the successful F0210 pilot. Structural-family membership is not treated as
+source equivalence.
+
+Bulk reconstruction is suspended. A bounded correction queue contains only
+the ten closest identities (F0051, F0372, F0559, F0505), changing only the
+implicated literal spellings to explicit unsigned integer constants. It passes
+C89 compatibility and modern compilation 10/10; it has not been historically
+verified or promoted. Its exact external command is recorded in the campaign
+status report.
+
+## Broad family correction 001 closeout — 2026-12-18
+
+Correction 001 is closed as a negative experiment. Its 40 historical objects
+across four profiles produced zero strict raw matches, 26 boundary failures,
+and 14 boundary-qualified nonmatches. All compile/object, SHA-256, and
+relocation checks passed. The corrected and previous objects have identical
+candidate and resolved SHA-256 values for all 40 objects, identical
+instruction counts, and 188 total raw mismatches before and after. Further
+constant-materialization variants are suspended unless new evidence emerges.
+The complete comparison is in
+`analysis/reconstruction_pipeline/historical_runs/compiler_codegen_broad_family_campaign_001_correction_001/negative_experiment_closeout/`.
+
+## Verified reconstruction retrospective and pilot — 2026-12-18
+
+The retrospective covers all 547 verified identities after promoting
+`main:MAIN:80113dfc`. Its independent audit passed module/address provenance,
+ELF boundary, relocation, SHA-256, source provenance, and ledger uniqueness;
+the identity is strict raw-exact under GCC 2.7.2 PSX `-O2 -G0` using the
+fixed-stride byte-pool scan mechanism. The retrospective records original
+instruction/branch/call complexity, source methods, profile distribution,
+family/subsystem membership, field widths/offsets, global references, and
+mechanism success rates in
+`analysis/reconstruction_pipeline/verified_reconstruction_retrospective_001/`.
+The ranking excludes ledger identities, prior historical artifacts, and active
+queues. It prioritizes low-complexity direct semantics, call-free/simple
+control flow, and independently proven mechanisms; structural similarity is
+only a minor anchor signal.
+
+Pilot 001 closed with one strict raw-exact identity, 24 boundary failures, and
+11 boundary-qualified nonmatching objects among the other eight identities.
+The instruction-count investigation found that prototypes, signedness,
+evaluation order, register lifetimes, delay-slot scheduling, and historical
+optimizer behavior matter more than short counts alone. The closeout is in
+`analysis/reconstruction_pipeline/historical_runs/verified_retrospective_pilot_001/pilot_closeout.md`.
+
+Pilot 002 contained five new, independently reconstructable animation
+candidates grouped by the F0089 typed-object initializer and typed byte-lookup
+initializer mechanisms. All passed historical C89 compatibility and modern
+compilation. Its queue was
+`analysis/reconstruction_pipeline/historical_verification_queue_verified_retrospective_pilot_002.csv`.
+
+## Verified retrospective pilot 002 forensic closeout — 2026-12-18
+
+Pilot 002 historical execution is complete and closed as a negative
+experiment. Its independent audit covers 20 objects from five identities
+across GCC 2.7.2, 2.8.0, 2.8.1, and 2.95.2. All 20 compiled and assembled;
+all are nonmatching, with zero strict raw or canonical matches. There are 20
+boundary failures, zero SHA-256 failures, zero relocation failures, zero
+unresolved relocations, and zero source-provenance or dependency-hash
+failures. The total is 540 raw mismatches.
+
+The F0089 pair diverges first at instruction 4: GCC 2.7.2 emits 28 versus the
+29-instruction target, while the other profiles emit 26. The typed STAGE05
+initializers diverge at instruction 0, emit two extra instructions, and use a
+larger frame because the source temporary remains live across the helper call.
+The F0089 pair is the only mechanism approved for one bounded diagnosis-driven
+correction. That bounded correction was executed separately; typed
+animation-initializer variants remain suspended.
+
+Detailed evidence is in
+`analysis/reconstruction_pipeline/historical_runs/verified_retrospective_pilot_002/pilot_002_closeout.md` and
+`pilot_002_forensic_audit.csv`. The ledger remains 547 unique verified
+identities. Compiler matrix, integration gate, and ledger integrity checks
+pass.
+
+## F0089 correction 001 closeout — 2026-12-18
+
+One corrected source per F0089 function was compiled across all four historical
+profiles. The correction preserved the original candidates and changed only
+the evidence-supported constant lifetimes, offset-0x52 byte width, and source
+order needed for the helper-call delay slot. All 8 objects compiled and
+assembled; there were zero strict raw or canonical matches. GCC 2.7.2 emitted
+the exact 29-instruction boundary for both overlays, with the target delay-slot
+store and four remaining `ori` versus `li/addiu` raw mismatches per object.
+The other profiles remained one instruction short. The independent audit found
+2 boundary-qualified nonmatches, 6 boundary failures, zero SHA-256 failures,
+zero relocation failures, and zero unresolved relocations. Raw mismatches fell
+from 198 to 70 across the preserved baseline comparison.
+
+The remaining materialization difference is treated as compiler/backend
+behavior, not a justified C expression correction. Further F0089 variants are
+suspended unless new evidence emerges. Details are in
+`analysis/reconstruction_pipeline/historical_runs/verified_retrospective_pilot_002_correction_001/f0089_correction_closeout.md`.
+
+## Verified-mechanism inventory pilot 001 — 2026-12-18
+
+The F0089 partial-success mechanisms for persistent register lifetime,
+byte-width field access, evaluation order, and call delay-slot store scheduling
+are documented in `docs/engine_compiler_knowledge_base.md`. F0089 variants,
+constant-materialization variants, and the three STAGE05 typed animation
+initializers remain suspended.
+
+The bounded follow-up queue is
+`analysis/reconstruction_pipeline/historical_verification_queue_verified_mechanism_inventory_pilot_001.csv`.
+It contains 14 source-free identities grouped into structural twins and direct
+byte/global helpers. All 14 compiled under the modern lane and all four
+historical profiles, producing 56 objects. No strict raw or canonical match
+was found. The independent audit found 34 boundary failures and 22
+boundary-qualified nonmatches, with zero SHA, relocation, unresolved
+relocation, provenance, or duplicate-object failures. No identity was
+promoted; the historical ledger remains 547 unique module/address identities.
+
+The selection and closeout are recorded in
+`analysis/reconstruction_pipeline/verified_mechanism_inventory_pilot_001/`.
+The 22 qualified objects do not share one correction justified by
+instruction-level evidence, so no correction queue or speculative source
+variant was opened from this pilot.
+
+## Historical compiler and assembler fidelity investigation 001 — 2026-12-18
+
+Bulk reconstruction is suspended. The bounded investigation compared recorded
+GCC assembly, MASPSX output, final GNU-as objects, and target assembly for one
+raw-exact positive control and one boundary-qualified one-word nonmatch. It
+also replayed both GCC assembly outputs through MASPSX 2.56, 2.77, and 2.86;
+all six replays succeeded and reproduced their recorded object bytes. Focused
+MASPSX tests passed 86/86.
+
+The near-match's five architectural NOPs originate in MASPSX hazard/delay-slot
+processing. Its sole qualified raw mismatch (`ori` target versus compiler
+`li`/GNU-as `addiu`) is already present in GCC assembly and is unchanged by
+MASPSX version. Register allocation, frame shape, evaluation order, and call
+scheduling remain pre-MASPSX GCC/source phenomena. GNU-as and MASPSX profile
+changes are not supported as corrections by this evidence.
+
+The full report is
+`analysis/reconstruction_pipeline/compiler_fidelity_investigation_001/compiler_fidelity_report.md`;
+the control manifest and machine-readable stage audit are in the same
+directory. No profiles, verification scripts, sources, or the 547-row ledger
+were changed.
+## Subsystem-oriented engine recovery 001 — 2026-12-18
+
+The historical compiler fidelity investigation is closed and preserved under
+`analysis/reconstruction_pipeline/compiler_fidelity_investigation_001/` and in
+the compiler knowledge base. Compiler profiles, the verification pipeline, and
+the 547-row verified ledger remain unchanged.
+
+Count-driven reconstruction campaigns are suspended. The active recovery pass
+is subsystem-oriented, beginning with object allocation/lifecycle and its
+high-confidence STAGE00 player-object ownership branch. The dependency map and
+actionable plan are in
+`analysis/subsystem_engine_recovery_001/recovery_plan.md`, with row-level
+machine-readable evidence in `dependency_map.csv`.
+
+The first static result is that `STAGE00:801d81b4` indexes pool-B dispatch via
+`0x8015222c`, while the preserved main-image words at that address are
+data-like (`0x005e005f`, `0x005f0060`, and similar), not function pointers.
+Existing runtime observation saw the same values while idle. The type-2 handler
+and table-registration path therefore remain unresolved; `MAIN:80116574` is a
+candidate only, not a promoted association.
+
+Subsystem priorities are now: object allocation/lifecycle and player ownership;
+player input publication and scheduler linkage; animation table/command
+semantics; movement/collision ownership; STAGE00 state-table execution; and
+resident-to-overlay callback registration. Runtime-confirmed observations are
+kept separate from static hypotheses. No reconstruction queue was opened and
+no source or profile was modified.
+
+The resident player identity is now independently supported by DuckStation
+call-stack evidence and the original MAIN disassembly: base `0x8015e23c`,
+dispatcher `0x8010c184`, and a 65-entry state-handler table at `0x80138914`
+ending before `0x80138a18`. The Pool-B constructor/global chain is preserved as
+a separate object/target/lifecycle branch and is no longer labeled as the
+canonical resident player record. Static state-table artifacts are in
+`analysis/subsystem_engine_recovery_001/`; no source, compiler profile, or
+verification queue was changed.

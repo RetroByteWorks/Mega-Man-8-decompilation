@@ -7,3 +7,17 @@ MO-005,2026-12-15,0x80152230,0x005F0060,idle gameplay memory inspection,verified
 MO-006,2026-12-15,0x80152234,0x00730073,idle gameplay memory inspection,verified_observation,manual DuckStation observation,not a direct executable pointer
 MO-007,2026-12-15,0x80152238,0x00620063,idle gameplay memory inspection,verified_observation,manual DuckStation observation,not a direct executable pointer
 MO-008,2026-12-15,0x801D81B4,valid function prologue,STAGE00 overlay code,verified_observation,manual DuckStation observation,confirm overlay identity before using overlay-relative addresses
+MO-009,2026-12-18,0x8015E23C,dedicated resident player record,player execution path,verified_observation,manual DuckStation observation,retain as resident player base and distinguish from Pool-B target object
+MO-010,2026-12-18,0x8015E294,normalized input word at player+0x58,0x801019D0 and facing helper,verified_observation,manual DuckStation observation,neutral=0x0000 right=0x2000 left=0x8000
+MO-011,2026-12-18,0x80100E74,resident callback resolves to STAGE00:0x801D81B4,player call stack,verified_observation,manual DuckStation observation,retain module-qualified identity
+MO-012,2026-12-18,0x801D81E4,STAGE00 call to 0x8010BC48,player execution path,verified_observation,manual DuckStation observation,correlate with 0x8010BCE4 dispatch edge
+MO-013,2026-12-18,0x8010C184,player-state dispatcher entry,player execution path,verified_observation,manual DuckStation observation,indexes unsigned byte player+0x02
+MO-014,2026-12-18,0x80138914,player-state handler table base,original executable extraction,verified_observation,static executable audit,65 entries through 0x80138A14; next word is data
+MO-015,2026-12-18,0x8010C2BC,state 0 handler,table index 0,static_inference,original executable and Ghidra export,idle/neutral transition label is provisional
+MO-016,2026-12-18,0x8010C3D8,state 1 handler,table index 1,static_inference,original executable and Ghidra export,walking transition label is provisional
+MO-017,2026-12-18,0x8010C4DC,state 2 handler,table index 2,static_inference,original executable and Ghidra export,calls 0x80104C34 and uses +0x14 velocity
+MO-018,2026-12-18,0x80110810,facing helper,player+0x58 input and +0x25 facing,verified_observation,original executable and Ghidra export,left clears facing and right writes 0x40
+MO-019,2026-12-18,0x8015E24C,player position/velocity field cluster,+0x0C/+0x10/+0x14/+0x18,static_evidence,original executable and Ghidra export,exact field roles remain partly inferred
+MO-020,2026-12-18,0x8010BCE4,player execution indirect dispatch edge,STAGE00/player call stack,verified_observation,manual DuckStation observation,retain as execution-path evidence
+MO-021,2026-12-18,0x8010C1CC,state table jalr,dispatcher instruction,verified_observation,original executable disassembly,loads pointer from 0x80138914 plus state*4
+MO-022,2026-12-18,0x801B2980,Pool-B object/target pointer,separate lifecycle chain,corrected_hypothesis,static exports plus runtime correction,not canonical resident player pointer
