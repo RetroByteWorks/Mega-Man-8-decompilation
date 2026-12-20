@@ -1,0 +1,70 @@
+{
+  "address": "0x801e8fb8",
+  "candidate_sha256": "c5afb856de88c446b668e27cda21fd7a9d300650dda71585a972206cca1e8eb5",
+  "instruction_count": 27,
+  "mismatch_count": 5,
+  "mismatches": [
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020001",
+      "offset": 64,
+      "resolved": false,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0x00000000",
+      "mask": "0xffffffff",
+      "object_candidate": "0x00000000",
+      "offset": 80,
+      "resolved": false,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0xa2030039",
+      "mask": "0xffffffff",
+      "object_candidate": "0xa2030039",
+      "offset": 84,
+      "resolved": false,
+      "target": "0xa2020039"
+    },
+    {
+      "candidate": "0x03e00008",
+      "mask": "0xffffffff",
+      "object_candidate": "0x03e00008",
+      "offset": 96,
+      "resolved": false,
+      "target": "0x27bd0018"
+    },
+    {
+      "candidate": "0x27bd0018",
+      "mask": "0xffffffff",
+      "object_candidate": "0x27bd0018",
+      "offset": 100,
+      "resolved": false,
+      "target": "0x03e00008"
+    }
+  ],
+  "module": "STAGE03",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/subsystem_fresh_untouched_001/build/gcc-2.8.1-psx-o2-g0/overlay__STAGE03__801e8fb8/overlay__STAGE03__801e8fb8.o",
+  "relocation_count": 1,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 12,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801049c0",
+      "section": ".rel.text",
+      "symbol": "FUN_801049c0",
+      "symbol_section": 0,
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    }
+  ],
+  "resolved_relocation_count": 1,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "d83933173a36c238477892ee47fbb1a8e3ea7ddad516217e38b7eb8386f71705",
+  "unresolved_relocation_count": 0
+}

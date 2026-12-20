@@ -1,0 +1,146 @@
+{
+  "address": "0x801f3400",
+  "candidate_sha256": "1f1d95bcf48a4305ffe2eb4da9710f4e4142f3048fabe5b0ed7bbd876204636a",
+  "instruction_count": 31,
+  "mismatch_count": 4,
+  "mismatches": [
+    {
+      "candidate": "0x24050400",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24050400",
+      "offset": 60,
+      "resolved": false,
+      "target": "0x34050400"
+    },
+    {
+      "candidate": "0x2405000b",
+      "mask": "0xffffffff",
+      "object_candidate": "0x2405000b",
+      "offset": 76,
+      "resolved": false,
+      "target": "0x3405000b"
+    },
+    {
+      "candidate": "0x24020001",
+      "mask": "0xffffffff",
+      "object_candidate": "0x24020001",
+      "offset": 80,
+      "resolved": false,
+      "target": "0x34020001"
+    },
+    {
+      "candidate": "0x240501a9",
+      "mask": "0xffffffff",
+      "object_candidate": "0x240501a9",
+      "offset": 100,
+      "resolved": false,
+      "target": "0x340501a9"
+    }
+  ],
+  "module": "STAGE0D",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/subsystem_fresh_untouched_001/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE0D__801f3400/overlay__STAGE0D__801f3400.o",
+  "relocation_count": 8,
+  "relocations": [
+    {
+      "mask": "0x0000ffff",
+      "offset": 24,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801d2928",
+      "section": ".rel.text",
+      "symbol": "DAT_801d2928",
+      "symbol_section": 0,
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 28,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801d2928",
+      "section": ".rel.text",
+      "symbol": "DAT_801d2928",
+      "symbol_section": 0,
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 36,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801d292a",
+      "section": ".rel.text",
+      "symbol": "DAT_801d292a",
+      "symbol_section": 0,
+      "type": 5,
+      "type_name": "R_MIPS_HI16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x0000ffff",
+      "offset": 40,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801d292a",
+      "section": ".rel.text",
+      "symbol": "DAT_801d292a",
+      "symbol_section": 0,
+      "type": 6,
+      "type_name": "R_MIPS_LO16",
+      "unresolved": false
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 48,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x80104db0",
+      "section": ".rel.text",
+      "symbol": "FUN_80104db0",
+      "symbol_section": 0,
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 64,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x80105120",
+      "section": ".rel.text",
+      "symbol": "FUN_80105120",
+      "symbol_section": 0,
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 84,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x8010488c",
+      "section": ".rel.text",
+      "symbol": "FUN_8010488c",
+      "symbol_section": 0,
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 96,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x8010544c",
+      "section": ".rel.text",
+      "symbol": "FUN_8010544c",
+      "symbol_section": 0,
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    }
+  ],
+  "resolved_relocation_count": 8,
+  "status": "nonmatching",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "f18efd077a21cbf6f8f2df9e8472e144b5f1cb4bcec6340efef7cf1abf2c6897",
+  "unresolved_relocation_count": 0
+}

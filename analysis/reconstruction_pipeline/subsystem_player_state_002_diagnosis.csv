@@ -1,0 +1,6 @@
+function_key,module,address,attempts,diagnosis_category,evidence,correction_status,next_action
+main:MAIN:8010f33c,MAIN,0x8010f33c,1,constant-materialization,"One target ori versus candidate li/addiu return encoding; previous literal and flag experiments are negative",deferred,"No source variant without new compiler-stage evidence"
+main:MAIN:8010ca04,MAIN,0x8010ca04,1,constant-materialization,"Two target ori versus candidate li/addiu encodings for 0xe and 1; fields/calls/relocations supported",deferred,"No source variant without new compiler-stage evidence"
+main:MAIN:80110c78,MAIN,0x80110c78,1,constant-materialization,"Three state constants differ only in target ori versus candidate li/addiu materialization",deferred,"No source variant without new compiler-stage evidence"
+main:MAIN:8010f3d0,MAIN,0x8010f3d0,1,constant-materialization-and-register-allocation,"Two immediate encodings differ and historical register choice varies; no confirmed type/layout/prototype defect",deferred,"No source variant without new compiler-stage evidence"
+main:MAIN:8010c930,MAIN,0x8010c930,2,return-prototype-width,"80107204 implementation and callers establish an unsigned-byte return; correction adds target byte mask and preserves int argument ABI",generated-nonmatching,"Run the preserved queue externally; no third attempt without new evidence"

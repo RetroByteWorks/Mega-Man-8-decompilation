@@ -1,0 +1,2 @@
+function_key,module,address,attempt,source_path,correction_basis,result,raw_status,historical_status,next_action
+main:MAIN:8010c930,MAIN,0x8010c930,2,reconstruction/manual_candidates/subsystem_player_state_002/main__MAIN__8010c930.c,"Changed only the 80107204 return declaration from int(int,int) to u8(int,int), preserving the existing argument ABI after s16 parameters introduced unsupported narrowing",nonmatching,nonmatching,profile-nonmatching,"Retain correction as a second-attempt nonmatch; do not attempt a third correction without new evidence"

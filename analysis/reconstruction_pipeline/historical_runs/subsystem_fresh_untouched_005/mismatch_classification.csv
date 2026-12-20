@@ -1,0 +1,21 @@
+function_key,family_id,primary_mismatch,secondary_evidence,attempt_action
+overlay:STAGE0A:801da7b4,F0038,constant-materialization,ori-versus-addiu raw words at three constants,defer; no retry
+overlay:STAGE01:801db278,F0038,constant-materialization,ori-versus-addiu raw words at three constants,defer; no retry
+overlay:STAGE0D:801dc94c,F0132,boundary-and-register-lifetime,child/global-counter order changes emitted shape,defer; no retry
+overlay:STAGE01:801e30f8,F0132,boundary-and-register-lifetime,child/global-counter order changes emitted shape,defer; no retry
+overlay:STAGE0B:801dba9c,F0211,branch-polarity-and-control-flow,local helper path and branch encoding differ,defer; no retry
+overlay:STAGE03:801db4e0,F0211,branch-polarity-and-control-flow,local helper path and branch encoding differ,defer; no retry
+overlay:STAGE0D:801e608c,F0483,constant-materialization,ori-versus-addiu raw words at effect constants,defer; no retry
+overlay:STAGE06:801de3e4,F0483,constant-materialization,ori-versus-addiu raw words at effect constants,defer; no retry
+overlay:STAGE03:801db61c,F0214,prototype-and-argument-order,saved argument registers and fixed-point evaluation diverge,defer; no retry
+overlay:STAGE0B:801dbbd8,F0214,prototype-and-argument-order,saved argument registers and fixed-point evaluation diverge,defer; no retry
+overlay:STAGE01:801e1350,F0107,prototype-and-argument-order,saved argument registers and fixed-point evaluation diverge,defer; no retry
+overlay:STAGE0D:801db490,F0107,prototype-and-argument-order,saved argument registers and fixed-point evaluation diverge,defer; no retry
+overlay:STAGE03:801dd564,F0231,constant-materialization,ori-versus-addiu state constants,defer; no retry
+overlay:STAGE0B:801dcbac,F0231,constant-materialization,ori-versus-addiu state constants,defer; no retry
+overlay:STAGE0B:801e6e0c,F0345,control-flow-and-timer-scheduling,spawn/countdown path emitted shorter than target,defer; no retry
+overlay:STAGE03:801e737c,F0345,control-flow-and-timer-scheduling,spawn/countdown path emitted shorter than target,defer; no retry
+overlay:STAGE04:801e42a8,F0415,control-flow-and-timer-scheduling,state/timer branches emitted shorter than target,defer; no retry
+overlay:STAGE0D:801e2f04,F0415,control-flow-and-timer-scheduling,state/timer branches emitted shorter than target,defer; no retry
+overlay:STAGE03:801db6d0,F0215,field-width-and-fixed-point-semantics,child-link and signed mirror offset ordering diverge,defer; no retry
+overlay:STAGE0B:801dbc8c,F0215,field-width-and-fixed-point-semantics,child-link and signed mirror offset ordering diverge,defer; no retry

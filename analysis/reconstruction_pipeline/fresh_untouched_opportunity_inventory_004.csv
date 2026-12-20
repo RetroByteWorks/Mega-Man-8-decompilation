@@ -1,0 +1,21 @@
+rank,function_key,module,address,family_id,assembly_instruction_count,selection_basis,attempt_count,ledger_status
+1,overlay:STAGE01:801e2318,STAGE01,0x801e2318,F0120,40,untouched structural twin with byte-state dispatch and verified animation contracts,0,untouched
+2,overlay:STAGE0D:801dbb6c,STAGE0D,0x801dbb6c,F0120,40,untouched structural twin of STAGE01:801e2318,0,untouched
+3,overlay:STAGE04:801e3d84,STAGE04,0x801e3d84,F0408,41,untouched related-record signed-state guard,0,untouched
+4,overlay:STAGE0D:801e29e0,STAGE0D,0x801e29e0,F0408,41,untouched structural twin of STAGE04:801e3d84,0,untouched
+5,overlay:STAGE07:801de298,STAGE07,0x801de298,F0566,43,untouched movement/animation/timer family,0,untouched
+6,overlay:STAGE0D:801f4250,STAGE0D,0x801f4250,F0566,43,untouched structural twin of STAGE07:801de298,0,untouched
+7,overlay:STAGE06:801dd95c,STAGE06,0x801dd95c,F0475,44,untouched related-record timer family,0,untouched
+8,overlay:STAGE0D:801e5604,STAGE0D,0x801e5604,F0475,44,untouched structural twin of STAGE06:801dd95c,0,untouched
+9,overlay:STAGE01:801e36fc,STAGE01,0x801e36fc,F0139,30,untouched local-dispatch family,0,untouched
+10,overlay:STAGE0A:801e0828,STAGE0A,0x801e0828,F0139,30,untouched structural twin of STAGE01:801e36fc,0,untouched
+11,overlay:STAGE07:801dd4c4,STAGE07,0x801dd4c4,F0546,39,untouched lifecycle/related-record family,0,untouched
+12,overlay:STAGE0D:801f347c,STAGE0D,0x801f347c,F0546,39,untouched structural twin of STAGE07:801dd4c4,0,untouched
+13,overlay:STAGE04:801e344c,STAGE04,0x801e344c,F0403,51,untouched fixed-point-copy family,0,untouched
+14,overlay:STAGE0D:801e20a8,STAGE0D,0x801e20a8,F0403,51,untouched structural twin of STAGE04:801e344c,0,untouched
+15,overlay:STAGE0D:801f6d28,STAGE0D,0x801f6d28,,41,untouched lifecycle initializer with direct helper contracts,0,untouched
+16,overlay:STAGE05:801e3ba0,STAGE05,0x801e3ba0,,29,untouched byte-flag animation/visibility branch,0,untouched
+17,overlay:STAGE05:801e8a00,STAGE05,0x801e8a00,,30,untouched lifecycle predicate with direct helpers,0,untouched
+18,overlay:STAGE05:801e4174,STAGE05,0x801e4174,,35,untouched explicit field/mask contract,0,untouched
+19,overlay:STAGE07:801dec50,STAGE07,0x801dec50,,50,untouched lifecycle initializer with explicit table access,0,untouched
+20,overlay:STAGE02:801e63b8,STAGE02,0x801e63b8,,62,untouched fixed-point directional update,0,untouched

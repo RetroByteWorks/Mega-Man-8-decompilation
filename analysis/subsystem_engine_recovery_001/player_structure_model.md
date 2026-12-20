@@ -17,6 +17,8 @@ chain rooted at `0x801b2980`.
 | `+0x18` | word/long | vertical velocity or gravity-integrated component | states 0, 3, and 4 use it |
 | `+0x25` | byte | facing flag | `0x80110810` writes `0` for left and `0x40` for right |
 | `+0x58` | halfword | normalized controller input | `0x801019d0`, runtime address `0x8015e294` |
+| `+0x68` | unsigned byte | countdown-associated alternate-selection latch | Runtime investigation 001 observed `1` on the countdown path and `80110344`/`80110398` confirm its selection and completion roles; exact gameplay semantics remain unresolved |
+| `+0x69` | unsigned byte | stored base animation-selection candidate | Runtime investigation 003 observed the incoming `80110344` selector stored in the delay slot before the `+0x68`-controlled increment; it is not yet proven to supply the `80110398` completion argument |
 
 ## Working fields requiring more evidence
 

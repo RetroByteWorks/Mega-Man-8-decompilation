@@ -1,0 +1,11 @@
+rank,function_key,module,address,evidence_tier,prior_attempts,verified_ledger,assembly_target,structure_access,shared_dependencies,selection_basis,decision
+1,main:MAIN:80110bec,MAIN,0x80110bec,high-direct-static,0,false,yes,target +0x54 state byte,801b2980; 801076cc,Direct collision writer and confirmed target field; bounded source model,select
+2,main:MAIN:80110c78,MAIN,0x80110c78,high-direct-static,0,false,yes,target +0x54 state byte,801b2980; 801076cc,Direct terminal interaction writer and confirmed player fields; bounded source model,select
+3,main:MAIN:801019d0,MAIN,0x801019d0,high-direct-static,0,false,yes,input globals; edge-state globals,none beyond globals,Direct input normalization and exact global offsets; bounded source model,select
+4,main:MAIN:80110f2c,MAIN,0x80110f2c,high-direct-static,0,false,yes,+0x14/+0x18/+0x1c/+0x20,80104c58,Direct acceleration/clamp logic over confirmed fields; bounded source model,select
+5,main:MAIN:8010e8f8,MAIN,0x8010e8f8,high-structural,0,false,yes,+0x20/+0x50/+0x54,8010e7f8; 80104c58,Confirmed motion helper chain and floor/state fields; bounded source model,select
+6,main:MAIN:8010f33c,MAIN,0x8010f33c,high-structural,0,false,yes,+0x20/+0x40/+0x50/+0x66/+0x7c,80110810; 8010f300; 80104c58,Confirmed falling/contact sequence; semantics of state result remain explicitly provisional,select
+7,main:MAIN:8010f3d0,MAIN,0x8010f3d0,high-structural,0,false,yes,+0x20/+0x40/+0x50/+0x66/+0x7c,80110810; 8010f300; 80104c58,Confirmed recovery/contact sequence; terminal branch is assembly-supported,select
+8,main:MAIN:8010ca04,MAIN,0x8010ca04,medium-direct-static,0,false,yes,+0x02/+0x03/+0x04/+0x58/+0x66/+0x78,801048dc; 801049c0; 8010c930; 80104c34,Paired action helper with multiple confirmed accesses; select below simpler helpers
+9,main:MAIN:8010c930,MAIN,0x8010c930,medium-direct-static,0,false,yes,+0x02/+0x03/+0x10/+0x26/+0x32/+0x58,801048dc; 801049c0; 8010ca04; 80104c34,Paired action helper with confirmed accesses; select below simpler helpers
+10,main:MAIN:8010c698,MAIN,0x8010c698,medium-state-entry,0,false,yes,+0x02/+0x03/+0x43/+0x58/+0x95,80110344; 8010f3d0; 80110398; 8010f634; 8010f570; 80110b3c; 80110c78,Recovered table entry 4; retain as a bounded state-handler pilot, not a semantic confirmation,select

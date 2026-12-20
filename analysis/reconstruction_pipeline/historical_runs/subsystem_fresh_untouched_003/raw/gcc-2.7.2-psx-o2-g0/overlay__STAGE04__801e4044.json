@@ -1,0 +1,65 @@
+{
+  "address": "0x801e4044",
+  "candidate_sha256": "d7d080484543999bde8c7b5afe5a75d86198e6888d0ce2c3fc649523327e1b06",
+  "instruction_count": 20,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "module": "STAGE04",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/subsystem_fresh_untouched_003/build/gcc-2.7.2-psx-o2-g0/overlay__STAGE04__801e4044/overlay__STAGE04__801e4044.o",
+  "relocation_count": 4,
+  "relocations": [
+    {
+      "mask": "0x03ffffff",
+      "offset": 12,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801049c0",
+      "section": ".rel.text",
+      "symbol": "FUN_801049c0",
+      "symbol_section": 0,
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 36,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801e4094",
+      "section": ".rel.text",
+      "symbol": "FUN_801e4094",
+      "symbol_section": 0,
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 44,
+      "resolution_source": "local-section-offset",
+      "resolved_address": "0x801e4080",
+      "section": ".rel.text",
+      "symbol": "",
+      "symbol_section": 1,
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    },
+    {
+      "mask": "0x03ffffff",
+      "offset": 52,
+      "resolution_source": "symbol-address-suffix",
+      "resolved_address": "0x801e420c",
+      "section": ".rel.text",
+      "symbol": "FUN_801e420c",
+      "symbol_section": 0,
+      "type": 4,
+      "type_name": "R_MIPS_26",
+      "unresolved": false
+    }
+  ],
+  "resolved_relocation_count": 4,
+  "status": "exact_with_resolved_relocations",
+  "symbol_resolution_enabled": true,
+  "target_sha256": "7abcd17fbcfa085395321aeb05039faf7c7741cce5c7bce463d9f5aaa9b955c4",
+  "unresolved_relocation_count": 0
+}

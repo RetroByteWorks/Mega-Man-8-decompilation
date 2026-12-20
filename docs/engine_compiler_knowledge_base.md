@@ -1723,3 +1723,339 @@ the resident player's identity without a pointer-equality trace. The first
 seven resident state handlers have assembly-supported behavior candidates;
 the remaining entries are intentionally left semantic-unidentified. This
 subsystem work changes no compiler profile, source, or raw matching rule.
+
+### Confirmed collision-query return contract
+
+The implementation at `MAIN:80107204` and its callers establish a confirmed
+unsigned-byte return contract. The function masks its table result to `0x3f`
+before returning; callers at `801064fc`, `8010661c`, `80106740`, `8010687c`,
+`8010c930`, `80117b44`, `80119058`, `8011c390`, `80123f38`, `8012a5b4`,
+`8012ad70`, and `80112480` consume it as a small non-negative value, with
+several callers explicitly applying `andi v0, v0, 0xff` or using unsigned
+comparisons. The ABI-compatible declaration used by the player correction
+pilot is therefore `u8 FUN_80107204(int x, int y)`: the implementation narrows
+both arguments internally to signed 16-bit coordinates, while the returned
+value is byte-width and unsigned.
+
+This contract is independently supported by the target implementation, the
+caller masks/comparisons, and the existing collision-query candidate. It
+corrected the missing post-call byte normalization in `8010c930`, reducing the
+preferred GCC 2.7.2 raw mismatch count from 18 to 3 and restoring its 53-word
+candidate boundary, but did not resolve the remaining constant-materialization
+mismatches. Do not infer additional field or ownership semantics from this
+prototype, and do not reopen deferred constant-materialization cases on its
+basis.
+
+### Player-helper pilot 001 audit: shared blockers
+
+The independent audit of `subsystem_player_helpers_001` covered 20 historical
+profile rows across five untouched helpers. All 40 relocations resolved and no
+strict raw match was found; only 8 rows passed independent identity/boundary
+validation. The detailed per-function table and raw evidence are in
+`analysis/reconstruction_pipeline/subsystem_player_helpers_001_independent_audit_report.md`.
+
+The results reinforce three cross-pilot conclusions. First, `ori` versus
+`addiu` constant materialization remains a historical compiler/code-generation
+pattern and is not evidence for changing literal spelling or compiler flags.
+Second, the position halfwords at `+0x0e/+0x12` cannot yet be assigned one
+globally correct C signedness: helper targets use both `lh` and `lhu` forms at
+those offsets, so future modeling must preserve raw halfword storage and make
+signedness explicit at each evidence-supported use. Third, delay-slot placement,
+temporary lifetime, store/reload order, and branch shape remain recurring
+source-level causes even when structure offsets and helper relocations are
+correct.
+
+The highest-value missing facts are the runtime meanings of player bytes
+`+0x68/+0x69/+0x6c/+0x72/+0x77/+0x78`, the signed width/update source of
+`0x801b2988`, the runtime mapping of state-table entries 7--64, and any pointer
+relationship between resident base `0x8015e23c` and the separate Pool-B chain at
+`0x801b2980`. These are targeted DuckStation questions, not authorization for
+speculative source variants or additional historical queues.
+
+### Player subsystem recovery phase 002
+
+Phase 002 static research is recorded in
+`analysis/subsystem_engine_recovery_002/player_subsystem_recovery_phase_002.md`.
+It preserves the phase-001 player structure, helper contracts, 65-entry table
+boundary, and separate resident/Pool-B ownership model.
+
+The unresolved player bytes `+0x68`, `+0x69`, `+0x6c`, `+0x72`, `+0x77`, and
+`+0x78` are byte-width accesses. The strongest current contracts are a
+`+0x68/+0x6c` animation timing pair, a `+0x69` animation/transition selector,
+and a `+0x78` transition/facing gate. `+0x72` and `+0x77` remain guarded bytes
+with no confirmed writer in the available exports. These are not promoted
+field names.
+
+The fixed-point fields at `+0x0e` and `+0x12` must retain access-specific
+semantics. Target code uses `lh` for signed threshold/collision comparisons and
+`lhu` for raw copies, masks, and alignment. Do not force a single C signedness
+for either offset.
+
+`DAT_801B2988` is a 16-bit global with signed-halfword reader semantics in
+MAIN, STAGE00, and STAGE06. STAGE06 `801e4d38` writes it with `sh` at
+`801e4e10`/`801e4e50` from a selector-indexed table; `801e4ce8` deliberately
+uses `lhu` for one copy and `lh` for its `0xed0` comparison. No resident MAIN
+initializer was found, so the first writer and boot value remain runtime
+questions.
+
+Entries 7--64 of the player table are now classified by observable dispatch,
+field, helper, and transition behavior in the phase-002 report. Repeated table
+aliases and shared helper bodies are not additional functions or gameplay
+identities. This research phase is static-only: no source variants, historical
+queues, compiler-profile changes, or ledger changes are authorized by these
+findings.
+
+### DuckStation investigation 001: player timing latch
+
+The first phase-002 runtime observation used the resident record at
+`0x8015e23c`. `MAIN:80110324` stored `0x0c` at `+0x6c` (`0x8015e2a8`), and
+`80110328/8011032c` stored `1` at `+0x68` (`0x8015e2a4`). The decrement path
+at `801103e4` was observed with `v0=5` and seven breakpoint hits. Completion
+reached `80110404`, which clears `+0x68` in the delay slot of `jal 801048dc`
+at `80110400`; the path subsequently calls `801049c0`.
+
+This promotes only the following field contracts: `+0x68` is a
+countdown-associated control latch, and `+0x6c` is an unsigned byte countdown
+initialized to 12 on the observed path. The observations do not establish
+exact gameplay semantics, input-mask identity, `+0x69` argument provenance, or
+once-per-frame timing. They improve the source model for `80110280` and
+`80110398`, anchor the latch test in `80110344`, and constrain the read in
+`80110b3c`; they do not justify source edits, prototype changes, or new
+compiler attempts.
+
+The next bounded runtime question is the shared `+0x78` transition/facing
+gate. Use a single watchpoint at `0x8015e2b4`; if the debugger does not report
+the writer, add execution breakpoints at `MAIN:80110bc4`, `8010cab0`, and
+`8010e1a0`. Capture the writing PC, player state, normalized input, and
+`+0x68/+0x6c/+0x77/+0x78` values during one intro-stage transition. This is
+intended to distinguish a pending-facing latch from a broader transition flag
+without changing the confirmed structure model.
+
+### Blocked `+0x78` follow-up
+
+The targeted `+0x78` breakpoints did not trigger. Static tracing shows that
+`80110bc4` is guarded by player `+0xa1 == 0`, `+0x72 != 0`, and input word
+`+0x58 & 0x1000 != 0`; no tested intro-stage invocation is proven to satisfy
+all three. `8010cab0` is reached through the mutually recursive
+`8010c930`/`8010ca04` pair and additionally requires the terminal
+`+0x66 & 0x80` path. `8010e1a0` is a state-63 motion-threshold cleanup reached
+only when the computed speed byte reaches `0xc1` or higher. These are machine
+conditions only; no physical-button semantics are assigned.
+
+The complete MAIN body also contains state-initialization/cleanup stores at
+`8010c870`, `8010c8e4`, `8010ce3c`, `8010ce74`, `8010cf00`, `8010d228`, and
+`8010eac0`. The earlier `8010ce78` stop was the branch after the delay-slot
+clear at `8010ce74`, not a writer. That state-43 initialization clears
+`+0x6c` at `8010cee0` and `+0x68` at `8010cee4`, adding a second reset family
+to the runtime-confirmed countdown/latch model.
+
+`+0x78` is deferred pending a reproducible trigger. The next bounded runtime
+investigation is `+0x69` provenance, using the previously successful intro
+stage action sequence, a watchpoint at `0x8015e2a5`, or fallback breakpoint
+`MAIN:80110378`. This can resolve the shared selector behavior in
+`80110344/80110398/8010dea0/8010df88` without reopening the blocked `+0x78`
+question.
+
+## Shared animation subsystem recovery 001 — 2026-12-20
+
+Static recovery of `MAIN:8010488c`, `MAIN:801048dc`, and `MAIN:801049c0` is
+recorded in
+`analysis/animation_subsystem_shared_001/investigation_report.md`.
+
+The three helpers share the two-level table at `0x8014ff74` and the animation
+surface at object offsets `+0x27`, `+0x28`, `+0x2e`, `+0x30`, `+0x31`, and
+`+0x32`:
+
+- `8010488c(a0, a1)` selects a four-byte record using the `+0x27` group and
+  selector byte, then initializes the cursor, raw halfword, and both metadata
+  bytes.
+- `801048dc(a0, a1, a2)` selects the same record family, walks a byte-counted
+  sign-tagged sequence, and reloads the cursor, raw halfword, selector, and
+  `+0x32` while preserving `+0x31`.
+- `801049c0(a0)` decrements the unsigned `+0x31` timer and, when it reaches
+  zero, advances or sign-directed-adjusts the cursor and reloads the record
+  fields.
+
+The first record halfword is copied with `lhu` by the selectors but consumed
+with signed `lh` in the advancement logic. Preserve raw storage and use-site
+signedness; do not impose one global C signedness from the helper family alone.
+The sign-directed pointer arithmetic is an observed sequence-control
+mechanism, not a confirmed gameplay command name.
+
+Direct-call scanning found `8010488c` in 1,348 caller identities / 1,855 sites
+and `801049c0` in 1,137 / 1,239 across MAIN and every overlay. `801048dc`
+appears in 122 / 144 across MAIN and every overlay except STAGE09. The report
+contains module-level counts, exact MAIN caller identities, and bounded
+inventory commands for the overlay caller identities. These contracts improve
+the diagnosis of prior player, enemy, and object nonmatches, but do not
+authorize source rewrites, compiler experiments, queue creation, or ledger
+promotion. Runtime is only needed for gameplay-semantic names, not for the
+recovered ABI and field behavior.
+
+### DuckStation investigation 003: base animation selector and latch branch
+
+The third runtime investigation anchored both `80110344` branch outcomes at
+resident player base `0x8015e23c`:
+
+- In the tested forward-walk sequence, caller `8010c404` reached `80110378`
+  with `a1=0x1a`, `v0=0`, and `v1=0x1a`. The delay slot stored `0x1a` at
+  `+0x69` (`0x8015e2a5`), and `80110380` still saw `a1=0x1a` before
+  `8010488c`.
+- In the tested jump-and-shoot sequence, caller `8010c6c0` reached `8011037c`
+  with `v0=1`, `a1=6`, and `v1=6`. The preceding delay-slot store had already
+  written `6` to `+0x69`; `8011037c` then incremented the local argument to
+  `7` before the animation helper call.
+
+The evidence supports `+0x69` as a stored base animation-selection candidate
+and `+0x68` as the countdown-associated alternate-selection latch. It does not
+support the claim that `+0x69` directly supplies the completion argument used by
+`80110398`: the examined completion path constructs its own local argument and
+does not load `+0x69` directly. The action labels are reproduction labels only;
+they do not establish gameplay semantics or an input-mask identity.
+
+The existing `80110344` C candidate already stores the selected byte before the
+`+0x68` test and increments only the local helper argument when the latch is
+nonzero. The new runtime evidence validates that source shape but does not
+justify a second source attempt. Its first attempt remains deferred for the
+previously audited constant-materialization and delay-slot scheduling blocker.
+No related helper receives a source or prototype correction from this result
+alone. This preserves the three-attempt rule and the distinction between
+runtime-confirmed contracts and compiler-emission hypotheses.
+
+### Animation contract correction 001: independently verified prototype pattern
+
+The isolated correction pilot historical_verification_queue_subsystem_animation_pilot_001_correction_001.csv produced two independently audited strict raw matches: overlay:STAGE03:801e732c and overlay:STAGE0B:801e6dbc, both under the provisional preferred profile gcc-2.7.2-psx-o2-g0. The audit covered all eight profile objects, not just the two matching rows; six objects from GCC 2.8.0, GCC 2.8.1, and GCC 2.95.2 remained nonmatching because their ELF function symbol was 76 bytes versus the 80-byte target boundary and their resolved raw comparison had two mismatching words.
+
+The reusable source-level pattern is evidence-supported and narrow:
+
+- replace an old-style extern int FUN_801049c0(); declaration with extern void FUN_801049c0(int); when the caller visibly passes its animation record and discards the return value;
+- preserve the existing record expression, control flow, fields, and evaluation order;
+- do not infer a new timer width, constant form, or structure field from this pattern;
+- require independent ELF-boundary, SHA-256, relocation, and raw-byte audit before promotion.
+
+For the two exact objects, the corrected source emitted the target 20-word sequence, 24-byte stack frame, saved s0/ra layout, and explicit move a0,s0 delay-slot setup before the animation helper calls. The strict matches required five resolved MIPS relocations and zero unresolved fields. This pattern may be applied to other direct animation callers below the three-attempt limit, including identities that occur in an older queue which was never externally executed; queue presence alone is not an attempt or a reason to exclude the identity.
+
++### Animation correction applicability guards after pilot 002
+
+Pilot 002 independently audited 80 objects across 20 identities and four profiles. It produced zero strict raw matches. Among 64 identity/profile pairs with an executed historical baseline, instruction counts were unchanged in all 64, raw mismatches improved in 17 and were unchanged in 47, and none regressed. Stack layout, branch-delay classification, and calling-convention classification were unchanged. Two GCC 2.95.2 objects changed register allocation, and nine GCC 2.95.2 token streams changed, but helper-call argument preparation and record-pointer delay slots did not change.
+
+The prototype correction is therefore guarded. Apply it only when the call is direct, its explicit argument count and order are already established, the return value is provably discarded, the record pointer is preserved as required, and the caller's fields, branches, tables, and evaluation order are independently supported. Do not apply it to true zero-argument calls, two-argument calls to the three-argument 801048DC contract, indirect calls, return-value consumers, or handlers with unresolved structure accesses. The pilot-001 exact wrappers had a preserved record in s0, short predicate/branch control flow, no new field hypotheses, and a target-sized GCC 2.7.2 body; those are structural prerequisites, not optional similarities.
+
+The complete static caller inventory is larger than the local source-backed inventory. The assembly exports count 1,348 / 1,855 for 8010488C, 122 / 144 for 801048DC, and 1,137 / 1,239 for 801049C0. The local scan found 333 manual C files and 180 deduplicated identities, with 73 identities represented by multiple source variants. The gap is mostly unreconstructed callers, plus assembly-only, aliased, indirect, and otherwise non-textual helper references. The 180 count is reconstruction coverage, never a replacement for the static caller inventory.
+### Fresh untouched subsystem pilot 001 selection
+
+Animation prototype pilot 002 correction 001 is closed as an independently audited non-promotion: 80/80 objects reached raw comparison, strict and canonical matches were both zero, unresolved relocations and SHA failures were zero, and 58 objects had an identity-boundary failure. Among 64 objects with an executed baseline, 17 raw mismatch counts improved, 47 were unchanged, and none regressed. Its applicability guards remain active.
+
+The fresh MAIN/all-overlay inventory ranks untouched identities only after excluding verified rows, prior attempts, pending queues, explicit blockers, ambiguous boundaries/subsystems, SDK artifacts, and unresolved indirect calls. The first bounded pilot uses 20 assembly-guided C89 sources with direct recovered animation, movement, or object-helper contracts. They remain pending historical verification; no ledger identity is promoted from modern results.
+### Fresh untouched subsystem pilot 001 audit and pilot 002 ranking
+
+The fresh untouched pilot 001 independently verified overlay:STAGE03:801dc174 and overlay:STAGE08:801d8558 under GCC 2.7.2. Both are 21 instructions / 84 bytes with four resolved relocations, zero unresolved relocations, zero raw mismatches after resolution, and equal resolved SHA-256 values. Their reusable pattern is a lifecycle byte branch into module-local state helpers followed by the confirmed FUN_80104A68(object) call. This pattern requires the same direct object contract and must not be generalized to unrelated animation-only handlers.
+
+The other 18 identities remain one-attempt nonmatches. Their primary blockers are recorded in the pilot report: boundary/emitted-count differences, constant materialization and evaluation order, byte-width/prototype handling, fixed-point or related-record field semantics, helper argument preparation, and source branch scheduling. They are excluded from the next pilot unless new evidence justifies a retry under the three-attempt rule.
+
+Pilot 002 ranking begins with untouched residual identities from the existing ranked inventory and weights the independently verified F0217 lifecycle/visibility family, direct confirmed helper contracts, explicit structure accesses, and simple control flow. It contains no pilot-001 identity and no previously attempted candidate.
+### Untouched batch comparison and lifecycle-branch selection guard
+
+Untouched batches 001 and 002 each verified 2/20 identities, for 4/40 strict matches overall. All four were GCC 2.7.2 matches of the same F0217 pattern: a lifecycle-byte branch into module-local helpers converging on the verified FUN_80104A68(object) call, with a 21-instruction / 84-byte boundary and four fully resolved relocations. The other 36 direct animation-helper candidates failed, so a generic animation call is not a sufficient selection feature.
+
+Future ranking gives priority to object-management candidates with multiple confirmed shared contracts, especially related-record operations combining animation, visibility, and movement helpers. Short lifecycle branches remain preferred, but candidates lacking confirmed related-record field semantics or helper argument contracts stay below the high-confidence tier. Failed identities remain excluded unless new evidence justifies a retry under the three-attempt rule.
+
+### Fresh untouched subsystem pilot 003 audit and pilot 004 guard
+
+Fresh untouched pilot 003 independently audited 80 historical objects and
+promoted eight strict raw matches: `STAGE09:801db6f0` and `STAGE0D:801f47b0`
+(F0656), `STAGE04:801e4044` and `STAGE0D:801e2ca0` (F0412),
+`STAGE07:801dd89c` and `STAGE0D:801f3854` (F0551), and
+`STAGE07:801ddb40` and `STAGE0D:801f3af8` (F0555). All were GCC 2.7.2
+profile matches with valid ELF boundaries, complete relocation resolution,
+zero resolved raw mismatches, and equal resolved SHA-256 values. There were no
+canonical-only promotions, SHA failures, relocation failures, unresolved
+relocations, duplicate identities, or compile/object-tool failures.
+
+The higher 8/20 rate was structural: four paired overlay families had repeated
+control-flow templates, explicit byte/halfword widths, direct helper contracts,
+preserved delay-slot argument preparation, and no indirect calls. F0656's exact
+pattern is a related-record copy plus animation/visibility/movement operation;
+F0412 is a short signed-state and related-byte lifecycle guard; F0551 and F0555
+are byte-state helper branches converging on `FUN_80104A68(object)`. These are
+selection guards, not generic templates for unrelated handlers.
+
+There are no remaining untouched members of F0217, F0656, F0412, F0551, or
+F0555. All members in those families are either strict verified anchors or are
+represented in the promoted set. The 12 batch-003 nonmatches retain their
+individual profile rows and one-attempt histories and are not requeued.
+
+Pilot 004 is bounded to 20 genuinely untouched identities. It prioritizes
+untouched structural twins F0120, F0408, F0566, F0475, F0139, F0546, and F0403,
+then selects five individual functions with direct field/helper evidence. The
+selection requires available assembly, no prior attempts or manifests, no
+ledger identity, resolved direct calls, and explicit field/control-flow
+evidence. C89 and modern compilation passed for all 20; modern nonmatches remain
+pending historical verification and are not promotions. The queue is isolated
+under `historical_runs/subsystem_fresh_untouched_004/` and must be audited from
+the raw manifest before any promotion.
+
+### Fresh untouched subsystem pilot 004 audit and pilot 005 selection guard
+
+Pilot 004 independently audited 80 historical objects and promoted five strict
+raw identities: `STAGE01:801e2318` and `STAGE0D:801dbb6c` (F0120),
+`STAGE01:801e36fc` and `STAGE0A:801e0828` (F0139), and
+`STAGE05:801e3ba0`. All five were GCC 2.7.2 results with exact ELF function
+boundaries, independent resolved SHA-256 equality, complete relocation
+resolution, and zero resolved raw mismatches. The profile CSV reported these
+rows as nonmatching, so promotion relied on the independent raw-manifest audit
+and preserved the profile-level reports.
+
+F0120 and F0139 demonstrate a second reusable mechanism beyond F0217 and the
+batch-003 related-record families: a short byte-state dispatch into a local
+helper, followed by a confirmed animation predicate and a visibility/animation
+choice. F0120 uses object byte `+0x02`; F0139 uses object byte `+0x01`.
+`STAGE05:801e3ba0` demonstrates a compatible standalone flag branch on byte
+`+0x07` followed by local state work, `FUN_80104A68(object)`, and the confirmed
+predicate. These patterns require direct calls, explicit unsigned byte access,
+preserved call argument order/delay slots, and no indirect calls. They do not
+justify changing unrelated prototypes, field types, or constant forms.
+
+Across fresh untouched batches 001–004, strict success was 2/20, 2/20, 8/20,
+and 5/20 respectively: 17/80 identities overall. The demonstrated successful
+families are F0217, F0656, F0412, F0551, F0555, F0120, F0139, plus the
+single compatible `STAGE05:801e3ba0` mechanism. Generic shared-helper calls
+remain insufficient; paired overlay structure, explicit field widths,
+simple control flow, and stable delay-slot preparation are the selection
+guards.
+
+There are no remaining untouched F0120 or F0139 members. All 15 pilot-004
+nonmatches retain their profile results and three-attempt histories and are
+excluded from speculative retries. Pilot 005 therefore selects 20 new
+untouched identities from paired families F0038, F0132, F0211, F0483, F0214,
+F0107, F0231, F0345, F0415, and F0215. Their evidence is explicit allocator,
+lifecycle, fixed-point, child-link, or state-transition structure; the queue
+contains no verified or previously attempted identity.
+
+### Fresh untouched subsystem pilot 005 audit
+
+Pilot 005 independently audited 80 historical objects and produced zero strict
+matches. All objects compiled and reached raw comparison under all four
+profiles; the failure was reconstruction/code-generation, not a missing
+profile, relocation failure, or object-tool failure. Sixty-six objects had an
+emitted boundary/instruction-count failure, while the remaining 14 had valid
+boundaries but genuine raw mismatches. SHA checks, relocations, and unresolved
+relocation counts were clean.
+
+The 14 boundary-valid failures expose the current limits of structural-family
+selection. F0038, F0483, and F0231 differ at exact constant words (`ori`
+materialization in the target versus signed-immediate materialization in the
+candidate). F0211 differs in branch polarity and local helper path layout.
+F0214 and F0107 diverge in saved argument registers, prototype/argument order,
+and signed fixed-point evaluation. F0345 and F0415 emit different lifecycle
+branch/timer shapes. F0215 still lacks enough signedness, field-width, and
+child-link ordering evidence. These are not justified by new compiler flags or
+unsigned-literal formatting experiments.
+
+Pilot 005 sources, results, and attempt histories are preserved. No identity was
+promoted and the ledger remains at 567. The dynamic inventory now records the
+completed attempts and excludes these functions from speculative retries. The
+next session should perform static diagnosis of the low-mismatch constant and
+branch cases first, then revisit prototype or field-layout questions only when
+new assembly evidence supports a correction. No new historical batch should be
+opened merely to test the existing hypotheses.

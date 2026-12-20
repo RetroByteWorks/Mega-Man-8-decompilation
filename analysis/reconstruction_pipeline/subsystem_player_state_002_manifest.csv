@@ -1,0 +1,2 @@
+function_key,module,address,source,matrix_source_path,matrix_source_type,family_id,source_provenance,selection_basis,modern_canonical_status,modern_raw_status,historical_status
+main:MAIN:8010c930,MAIN,0x8010c930,main,reconstruction/manual_candidates/subsystem_player_state_002/main__MAIN__8010c930.c,assembly-guided-player-state-prototype-correction,,Assembly-guided manual reconstruction,Confirmed u8 return contract for 80107204 from implementation and independent callers; one correction only,pending,pending,pending

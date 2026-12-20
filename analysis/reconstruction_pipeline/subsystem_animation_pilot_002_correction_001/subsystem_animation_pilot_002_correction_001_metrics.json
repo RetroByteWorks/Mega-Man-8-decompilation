@@ -1,0 +1,16 @@
+{
+  "compile_reused": 19,
+  "compile_work_seconds": 1.247629,
+  "elapsed_seconds": 2.041375,
+  "functions": 20,
+  "functions_per_second": 9.79732,
+  "manifest": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/subsystem_animation_pilot_002_correction_001_manifest.csv",
+  "object_work_seconds": 1.382796,
+  "profile_id": "modern-gcc-12.4.0",
+  "resolve_symbols": true,
+  "reuse_enabled": true,
+  "status": {
+    "nonmatching": 20
+  },
+  "workers": 4
+}

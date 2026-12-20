@@ -1,0 +1,21 @@
+{
+  "compile_failures": 0,
+  "completed_queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_subsystem_fresh_untouched_003_completed.csv",
+  "elapsed_seconds": 18.285127,
+  "functions": 20,
+  "historical_canonical_matches": 0,
+  "historical_raw_matches": 8,
+  "historical_status_counts": {
+    "profile-nonmatching": 12,
+    "profile-raw-matching": 8
+  },
+  "historically_verified": 8,
+  "object_failures": 0,
+  "preserves_profile_reports": true,
+  "profile_count": 4,
+  "profile_failures": 0,
+  "queue": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_verification_queue_subsystem_fresh_untouched_003.csv",
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/subsystem_fresh_untouched_003",
+  "throughput_functions_per_second": 1.0937851293020826,
+  "unique_source_compile_failures": []
+}

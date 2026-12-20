@@ -2952,3 +2952,27 @@ a separate object/target/lifecycle branch and is no longer labeled as the
 canonical resident player record. Static state-table artifacts are in
 `analysis/subsystem_engine_recovery_001/`; no source, compiler profile, or
 verification queue was changed.
+
+## 2026-12-20 continuation checkpoint
+
+Fresh untouched subsystem pilot 005 was independently audited today. All 80
+historical objects reached comparison; zero strict matches were promoted. The
+audit found 66 boundary/emitted-count failures and 14 boundary-valid raw
+nonmatches, with no SHA, relocation, unresolved-relocation, duplicate,
+compile, or object-tool failures. The verified ledger remains at 567 unique
+identities, and all pilot-005 sources, reports, and attempt histories are
+preserved.
+
+The main bottlenecks are now explicit: historical constant materialization
+(`ori` versus `addiu`), source branch polarity/local helper layout, prototype
+and argument-register order, lifecycle/timer control-flow shape, and unresolved
+signed fixed-point/child-link field semantics. These findings are recorded in
+`analysis/reconstruction_pipeline/historical_runs/subsystem_fresh_untouched_005/independent_audit_report.md`
+and `mismatch_classification.csv`.
+
+Recommended starting point for the next session: static diagnosis of F0038,
+F0483, F0231, and F0211 using their exact raw mismatch words and target
+assembly. Do not reopen compiler-materialization experiments or create another
+historical queue until a source-level correction is independently justified and
+the three-attempt rule permits it. No new reconstruction batch was prepared or
+executed today.

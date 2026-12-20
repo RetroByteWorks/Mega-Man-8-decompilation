@@ -1,0 +1,10 @@
+{
+  "address": "0x801e1670",
+  "instruction_count": 0,
+  "module": "STAGE0A",
+  "object_path": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/reconstruction/build/subsystem_animation_pilot_002_correction_001/overlay__STAGE0A__801e1670/overlay__STAGE0A__801e1670.o",
+  "reason": "[Errno 2] No such file or directory: '/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/reconstruction/build/subsystem_animation_pilot_002_correction_001/overlay__STAGE0A__801e1670/overlay__STAGE0A__801e1670.o'",
+  "relocation_count": 0,
+  "status": "blocked",
+  "unresolved_relocation_count": 0
+}

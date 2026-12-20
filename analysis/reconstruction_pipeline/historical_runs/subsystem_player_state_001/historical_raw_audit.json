@@ -1,0 +1,24 @@
+{
+  "all_historical_matches_raw_exact": true,
+  "baseline_elapsed_seconds": 8.962187,
+  "baseline_functions_per_second": 1.1157990789524923,
+  "comparison_classification_counts": {
+    "genuine-instruction-mismatch-with-relocations": 39,
+    "raw-exact-relocation-or-canonical-only": 1
+  },
+  "functions": 10,
+  "historical_canonical_matching_functions": 0,
+  "historical_raw_matching_functions": 1,
+  "historical_verified_raw_status_counts": {
+    "exact_with_resolved_relocations": 1
+  },
+  "historically_verified_functions": 1,
+  "modern_raw_exact_historical_nonmatch_count": 0,
+  "modern_raw_exact_historical_nonmatches": [],
+  "profile_rows": 40,
+  "profiles": 4,
+  "raw_audit_csv": "analysis/reconstruction_pipeline/historical_runs/subsystem_player_state_001/historical_raw_audit.csv",
+  "raw_policy": "metadata only; target bytes are read from the external manifest and never copied",
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/subsystem_player_state_001",
+  "schema": 1
+}

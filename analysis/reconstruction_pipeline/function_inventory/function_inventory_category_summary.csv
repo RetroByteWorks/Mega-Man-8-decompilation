@@ -1,4 +1,4 @@
 classification,function_count,high_confidence,medium_confidence,low_confidence,verified_ledger_count,pending_queue_count
-EASY,638,552,86,0,544,7
-NEEDS_RESEARCH,3573,256,1257,2060,0,0
+EASY,630,575,55,0,567,7
+NEEDS_RESEARCH,3581,343,1219,2019,0,0
 UNVERIFIABLE,149,149,0,0,0,0

@@ -1,0 +1,27 @@
+{
+  "audit": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/subsystem_fresh_untouched_003/independent_sha_boundary_audit.csv",
+  "audit_rows": 80,
+  "deferred_nonmatching_function_keys": [
+    "overlay:STAGE01:801dd9fc",
+    "overlay:STAGE01:801e0b50",
+    "overlay:STAGE01:801e0bd4",
+    "overlay:STAGE03:801dd434",
+    "overlay:STAGE03:801e57e0",
+    "overlay:STAGE05:801e1f28",
+    "overlay:STAGE08:801e011c",
+    "overlay:STAGE0B:801dca7c",
+    "overlay:STAGE0B:801e5270",
+    "overlay:STAGE0D:801dac90",
+    "overlay:STAGE0D:801deafc",
+    "overlay:STAGE0D:801eed3c"
+  ],
+  "duplicate_audit_identities": [],
+  "duplicate_existing_rows": [],
+  "ledger_rows_after": 562,
+  "new_ledger_rows": 8,
+  "results_dir": "/mnt/c/Users/Ricardo/Documents/Mega-Man-8-decompilation/analysis/reconstruction_pipeline/historical_runs/subsystem_fresh_untouched_003",
+  "schema": 1,
+  "strict_audited_rows": 8,
+  "strict_function_count": 8,
+  "strict_policy": "identity/boundary, independent SHA-256, supported resolved relocations, and zero unresolved relocations required"
+}
